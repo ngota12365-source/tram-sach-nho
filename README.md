@@ -1,0 +1,45 @@
+# Trạm Sách Nhỏ
+
+[Truy cập bản demo trên GitHub Pages](https://ngota12365-source.github.io/tram-sach-nho/)
+
+Dùng tài khoản mẫu có sẵn để thử đặt hàng và đọc ebook. Dữ liệu được lưu riêng trong từng trình duyệt. Vui lòng dùng thông tin mẫu và không chuyển tiền thật.
+
+Nhánh `main` chứa mã nguồn. GitHub Pages xuất bản từ thư mục gốc của nhánh `gh-pages`. Để cập nhật bản demo, chạy `npm run build` rồi đẩy nội dung thư mục `dist` lên `gh-pages`.
+
+Cửa hàng demo bằng React và Vite cho sách giấy và ebook, lấy cảm hứng từ bố cục trang chủ [Fahasa](https://www.fahasa.com/).
+
+Chạy `npm ci` khi cài mới. Dùng `npm run dev -- --host 127.0.0.1 --port 4173` rồi mở [Trạm Sách Nhỏ](http://127.0.0.1:4173/). Dùng `npm run build` để tạo thư mục dist.
+
+| Khu vực | Đường dẫn hoặc thao tác | Mã nguồn |
+| --- | --- | --- |
+| Trang chủ và giới thiệu | Trang chính và #about | src/Store.jsx, src/ShopInfo.jsx |
+| Danh mục, tìm kiếm | /#name=Ebook hoặc /#name=Văn+học&q= | src/Store.jsx |
+| Dữ liệu chi tiết | #book=1001&format=print | src/Product.jsx |
+| Giỏ hàng và thanh toán | /#cart và /#checkout | src/OrderPage.jsx |
+| Hồ sơ, sổ địa chỉ, đơn hàng, thư viện và ví mã | /#account | src/Account.jsx |
+| Lời mời, lật thẻ và đổi điểm | /#invite, /#game, /#rewards | src/Game.jsx |
+| Đọc thử và xác nhận đơn | Hộp thoại trong trang hiện tại | src/ShopDialog.jsx |
+| Thư viện và trang đọc | /#library và /#read=901 | src/Reader.jsx, src/access.js, src/stories.js |
+| Mã QR cho bản chạy cục bộ | /#payment-settings | src/PaymentQR.jsx |
+| Trạng thái trên trình duyệt | localStorage với khóa tram.* | src/main.jsx |
+| Sách, mức giá và nội dung đọc thử | 30 đầu sách | src/catalog.json, src/data.js |
+
+Chân trang nhúng Google Maps theo địa chỉ 1000 Trần Hưng Đạo, Quy Nhơn, Gia Lai. Bản đồ cần kết nối mạng.
+
+Giá, khuyến mãi, danh sách xếp hạng và phí vận chuyển là dữ liệu minh họa. Tài khoản là hồ sơ khách cục bộ. Không có máy chủ xử lý đơn, xác thực, thanh toán thật hay bản toàn văn của sách thương mại. Dữ liệu liên hệ trong biểu mẫu không được lưu vào lịch sử đơn.
+
+Danh mục hiện tại sử dụng 30 đầu sách thuộc 5 nhóm trong tài liệu “Thông tin trang web.docx”. Mỗi sách có giá bản giấy và ebook riêng cùng hai chương đọc thử. Các ảnh gốc của tài liệu được lưu trong `public/catalog`. Bản đang dùng trên web được chỉ định tại `src/catalog.json`. Xem [nguồn ảnh bìa và độ phân giải](docs/catalog-sources.json) để đối chiếu với ảnh gốc. Logo Trạm Sách Nhỏ ghép biểu tượng nền trong suốt với chữ Lora. [Logo ngang PNG](docs/tram-sach-nho.png) dùng được ngoài trang web. Dữ liệu cũ trong `src/previousBooks.js` và `src/notes.js` giúp giữ lịch sử đơn hàng và thư viện của phiên bản trước.
+
+Đơn chỉ chọn ebook yêu cầu họ tên và email. Đơn có sách giấy cần số điện thoại và địa chỉ. Phí giao hàng mẫu 25.000 đ, miễn từ 200.000 đ trước khi áp mã NOEL10. Mã giảm 10.000 đ cho đơn từ 100.000 đ. Tồn kho sách giấy lấy số mẫu trừ lượng đã đặt trên trình duyệt. Chọn sách trong giỏ chưa làm giảm tồn kho.
+
+Trình duyệt mới mở sẵn hồ sơ mẫu Nguyễn Minh Anh. Đăng xuất để tạo tài khoản khác hoặc chọn Dùng tài khoản mẫu để quay lại. Tài khoản đăng ký riêng có thể đổi mật khẩu. Dữ liệu demo nằm trong localStorage trên cùng trình duyệt và địa chỉ web, không có máy chủ xác thực hay đồng bộ thiết bị. Hồ sơ khách tách riêng với tài khoản mẫu.
+
+Lần đầu mở trang chủ có lời mời tham gia trò lật thẻ. Mở /#invite để xem lại. Mỗi ván ghép đủ sáu cặp được 50 điểm. Phiếu 10.000 đ, 25.000 đ và 40.000 đ lần lượt cần 50, 100, 150 điểm. Mã dùng một lần trên đơn đủ mệnh giá và không cộng dồn với NOEL10.
+
+## Mã QR và đơn chờ xử lý
+
+Trên bản chạy bằng Vite tại localhost hoặc 127.0.0.1, mở [Cài đặt mã QR](http://127.0.0.1:4173/#payment-settings) để chọn ảnh nhận tiền MoMo và ATM. Dùng mã tĩnh không có số tiền cố định. Mỗi ảnh PNG, JPEG hoặc WebP tối đa 1,5 MB, lưu riêng cho trình duyệt và địa chỉ web hiện tại. Bản dựng phát hành không có trang cài đặt này. Nếu muốn đóng gói ảnh công khai cùng ứng dụng, đặt một ảnh cho mỗi phương thức trong `src/payment-qr/` với tên `momo.png` và `atm.png` trước khi chạy `npm run build`. Có thể dùng đuôi jpg, jpeg hoặc webp. Ảnh trong mã nguồn được ưu tiên.
+
+Mã tĩnh giữ nguyên khi đổi số lượng hoặc áp mã giảm giá. Trang thanh toán hiển thị riêng số tiền và nội dung chuyển khoản. Bản demo không yêu cầu chuyển tiền và không xác minh giao dịch. Mọi đơn mới đều ở mục Đang chờ xử lý. Đơn có ebook hiển thị thời gian dự kiến 5 phút. Không có bộ đếm tự mở khóa hay máy chủ xét duyệt. Hủy đơn chờ sẽ trả lại tồn kho và mã thưởng.
+
+Tài khoản mẫu có sẵn ba truyện ngắn được viết và minh họa cho demo. Thư viện vẫn giữ các ghi chú của sách đã mở từ phiên bản cũ. Trang đọc lưu trang gần nhất, cỡ chữ, chế độ tối và dấu trang theo hồ sơ. Dữ liệu mô phỏng nằm ở phía trình duyệt, không dùng cho phân phối ebook có bản quyền.

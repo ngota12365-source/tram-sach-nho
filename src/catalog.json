@@ -1,0 +1,922 @@
+[
+  {
+    "id": 1001,
+    "code": "VH001",
+    "title": "SỐ ĐỎ",
+    "category": "Văn học",
+    "cover": "/catalog/VH001.webp",
+    "fields": {
+      "Tác giả": "Vũ Trọng Phụng",
+      "Nhà xuất bản": "NXB Kim Đồng",
+      "Năm xuất bản": "2025",
+      "ISBN": "978-604-2-10672-6",
+      "Kích thước": "13 × 19 cm",
+      "Số trang": "288 trang",
+      "Trọng lượng": "230 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 60000,
+    "digital": 33000,
+    "description": "Số Đỏ là tiểu thuyết trào phúng nổi tiếng của Vũ Trọng Phụng, phản ánh xã hội Việt Nam thành thị những năm 1930–1940. Tác phẩm kể về Xuân Tóc Đỏ, một người xuất thân bình dân nhưng nhờ hàng loạt tình huống ngẫu nhiên lại bước chân vào tầng lớp thượng lưu. Bằng tiếng cười châm biếm sâu sắc, tác giả phơi bày những thói giả dối, sính ngoại, chạy theo danh vọng và sự lố bịch của một bộ phận xã hội đương thời.",
+    "sample": [
+      [
+        "Chương 1: Xuân Tóc Đỏ và bước ngoặt cuộc đời",
+        "Xuân Tóc Đỏ vốn là một thanh niên lang thang, từng kiếm sống bằng nhiều nghề khác nhau trên đường phố Hà Nội. Từ một sự tình cờ, Xuân được bước chân vào một môi trường hoàn toàn mới, nơi những con người thuộc tầng lớp thượng lưu bắt đầu chú ý đến anh. Những tình huống trớ trêu mở ra con đường đưa Xuân từ một kẻ vô danh trở thành nhân vật được nhiều người quan tâm."
+      ],
+      [
+        "Chương 2: Trào lưu Âu hóa và những nghịch lý xã hội",
+        "Thông qua những sự kiện xoay quanh Xuân Tóc Đỏ, bức tranh xã hội Hà Nội hiện lên với nhiều biểu hiện kỳ quặc của trào lưu Âu hóa. Những con người luôn tự nhận mình văn minh lại thường chạy theo hình thức, danh tiếng và những giá trị giả tạo. Tiếng cười trào phúng của tác giả giúp người đọc nhận ra sự đối lập giữa vẻ ngoài hào nhoáng và bản chất bên trong của con người."
+      ]
+    ]
+  },
+  {
+    "id": 1002,
+    "code": "VH002",
+    "title": "LÃO HẠC",
+    "category": "Văn học",
+    "cover": "/catalog/VH002.webp",
+    "fields": {
+      "Tác giả": "Nam Cao",
+      "Nhà xuất bản": "NXB Văn học",
+      "Năm xuất bản": "2022",
+      "ISBN": "9786043494679",
+      "Kích thước": "13,5 × 20,5 cm",
+      "Số trang": "200 trang",
+      "Trọng lượng": "Chưa có thông tin công bố",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 59000,
+    "digital": 30000,
+    "description": "Lão Hạc là truyện ngắn tiêu biểu của nhà văn Nam Cao, viết về cuộc sống nghèo khổ và phẩm chất tốt đẹp của người nông dân Việt Nam trước Cách mạng tháng Tám. Câu chuyện xoay quanh lão Hạc, một người cha nghèo sống cô độc sau khi con trai bỏ đi làm đồn điền cao su. Qua tình yêu thương con, sự gắn bó với cậu Vàng và lòng tự trọng của nhân vật, tác phẩm thể hiện giá trị nhân đạo sâu sắc và sự cảm thông đối với những số phận bất hạnh.",
+    "sample": [
+      [
+        "Chương 1: Cuộc sống cô độc của lão Hạc",
+        "Lão Hạc là một người nông dân nghèo, vợ mất sớm và con trai phải rời quê đi làm đồn điền cao su vì không đủ tiền cưới vợ. Lão sống một mình trong căn nhà nhỏ, bên cạnh người bạn thân thiết là cậu Vàng. Mảnh vườn được lão giữ gìn cẩn thận vì đó là tài sản duy nhất muốn dành lại cho con trai. Những ngày tháng cô độc khiến tình yêu thương và nỗi nhớ con của lão càng trở nên sâu sắc."
+      ],
+      [
+        "Chương 2: Nỗi đau khi phải bán cậu Vàng",
+        "Sau một trận ốm nặng, cuộc sống của lão Hạc ngày càng khó khăn. Không còn đủ sức lao động và tiền bạc để nuôi sống bản thân, lão buộc phải bán cậu Vàng dù rất yêu quý nó. Sau khi bán chó, lão đau khổ, day dứt và kể lại câu chuyện với ông giáo. Qua sự việc ấy, người đọc cảm nhận rõ hơn tình thương, lòng tự trọng và phẩm chất lương thiện của người nông dân nghèo."
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "code": "VH003",
+    "title": "NHÀ GIẢ KIM",
+    "category": "Văn học",
+    "cover": "/catalog/VH003.webp",
+    "fields": {
+      "Tác giả": "Paulo Coelho",
+      "Dịch giả": "Lê Chu Cầu",
+      "Nhà xuất bản": "NXB Hội Nhà Văn",
+      "Nhà phát hành": "Nhã Nam",
+      "Năm xuất bản": "2020",
+      "Mã sản phẩm": "8935235226272",
+      "Kích thước": "13 × 20,5 cm",
+      "Số trang": "228 trang",
+      "Trọng lượng": "Khoảng 308 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 79000,
+    "digital": 47000,
+    "description": "Nhà Giả Kim là tiểu thuyết nổi tiếng của nhà văn Paulo Coelho, kể về hành trình theo đuổi ước mơ của chàng chăn cừu trẻ Santiago. Từ một giấc mơ lặp đi lặp lại về kho báu tại kim tự tháp Ai Cập, Santiago quyết định rời bỏ cuộc sống quen thuộc để bắt đầu chuyến phiêu lưu. Thông qua những cuộc gặp gỡ và thử thách, tác phẩm truyền tải thông điệp về việc lắng nghe trái tim, theo đuổi ước mơ và khám phá ý nghĩa thực sự của hạnh phúc.",
+    "sample": [
+      [
+        "Chương 1: Giấc mơ về kho báu",
+        "Santiago là một chàng trai trẻ làm nghề chăn cừu tại vùng Andalusia, Tây Ban Nha. Trong nhiều đêm liên tiếp, anh mơ thấy một kho báu được chôn giấu gần kim tự tháp Ai Cập. Ban đầu, Santiago chỉ xem đó là một giấc mơ kỳ lạ, nhưng sau khi gặp một người có khả năng giải thích giấc mơ, anh bắt đầu tin rằng mình đang được thôi thúc thực hiện một hành trình đặc biệt để tìm kiếm vận mệnh."
+      ],
+      [
+        "Chương 2: Hành trình theo đuổi vận mệnh",
+        "Sau khi quyết định bán đàn cừu và rời quê hương, Santiago bắt đầu chuyến đi đến châu Phi. Tuy nhiên, hành trình không diễn ra như mong đợi khi anh bị mất toàn bộ số tiền mang theo. Đứng trước hoàn cảnh khó khăn, Santiago phải học cách tự mình thích nghi, làm việc và tìm kiếm cơ hội mới. Những trải nghiệm đầu tiên giúp anh hiểu rằng hành trình theo đuổi ước mơ luôn đòi hỏi lòng can đảm và sự kiên trì."
+      ]
+    ]
+  },
+  {
+    "id": 1004,
+    "code": "VH004",
+    "title": "ÔNG GIÀ VÀ BIỂN CẢ",
+    "category": "Văn học",
+    "cover": "/catalog/VH004.webp",
+    "fields": {
+      "Tác giả": "Ernest Hemingway",
+      "Dịch giả": "Lê Huy Bắc",
+      "Nhà xuất bản": "NXB Văn học",
+      "Năm xuất bản": "2023",
+      "ISBN": "9786043494884",
+      "Kích thước": "12,5 × 20,5 cm",
+      "Số trang": "148 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 42000,
+    "digital": 21000,
+    "description": "Ông Già Và Biển Cả là tác phẩm nổi tiếng của Ernest Hemingway, kể về cuộc chiến đấu đầy gian nan của ông lão đánh cá Santiago với một con cá kiếm khổng lồ giữa đại dương. Dù phải đối mặt với tuổi già, sự cô độc và những thử thách khắc nghiệt, Santiago vẫn không từ bỏ mục tiêu của mình. Tác phẩm ca ngợi nghị lực, lòng kiên trì, tinh thần vượt qua nghịch cảnh và khát vọng chinh phục của con người.",
+    "sample": [
+      [
+        "Chương 1: Người đánh cá già và những ngày không may mắn",
+        "Santiago là một ông lão đánh cá đã nhiều ngày liên tiếp không bắt được con cá nào. Cậu bé Manolin từng đồng hành và rất quý mến ông, nhưng vì quá lo lắng nên gia đình cậu không cho cậu tiếp tục đi biển cùng Santiago. Dù phải đối mặt với sự cô độc và những lời bàn tán về vận rủi, ông lão vẫn không mất niềm tin vào bản thân và quyết định tiếp tục ra khơi."
+      ],
+      [
+        "Chương 2: Cuộc chiến giữa ông lão và cá kiếm",
+        "Trong chuyến ra khơi, Santiago câu được một con cá kiếm khổng lồ. Cuộc chiến giữa ông lão và con cá kéo dài, đòi hỏi ông phải sử dụng toàn bộ sức lực, kinh nghiệm và sự kiên nhẫn của mình. Dù cơ thể ngày càng mệt mỏi, ông vẫn không từ bỏ. Cuộc đối đầu không chỉ là cuộc chiến để giành lấy thành quả lao động mà còn thể hiện ý chí mạnh mẽ của con người trước thiên nhiên."
+      ]
+    ]
+  },
+  {
+    "id": 1005,
+    "code": "VH005",
+    "title": "KHÔNG GIA ĐÌNH",
+    "category": "Văn học",
+    "cover": "/catalog/VH005.webp",
+    "fields": {
+      "Tác giả": "Hector Malot",
+      "Dịch giả": "Như Phong",
+      "Nhà xuất bản": "NXB Văn học",
+      "Nhà phát hành": "Huy Hoàng Bookstore",
+      "Năm xuất bản": "2024",
+      "ISBN": "978-604-491-848-8",
+      "Kích thước": "16 × 24 cm",
+      "Số trang": "616 trang",
+      "Trọng lượng": "500 g",
+      "Hình thức": "Bìa cứng"
+    },
+    "price": 215000,
+    "digital": 129000,
+    "description": "Không Gia Đình là tiểu thuyết nổi tiếng của nhà văn Pháp Hector Malot, kể về cuộc đời đầy gian truân của cậu bé mồ côi Rémi. Từ khi phải rời xa người mẹ nuôi, Rémi bắt đầu hành trình lưu lạc cùng cụ Vitalis và đoàn biểu diễn rong. Trải qua nhiều thử thách, mất mát và khó khăn, cậu vẫn giữ được lòng nhân hậu, sự trung thực và tinh thần vượt lên nghịch cảnh. Tác phẩm đề cao tình yêu thương, tình người và giá trị của gia đình.",
+    "sample": [
+      [
+        "Chương 1: Cậu bé Rémi và cuộc chia ly",
+        "Rémi là một cậu bé được bà Barberin nuôi dưỡng từ nhỏ tại một vùng quê yên bình của nước Pháp. Cậu luôn nghĩ rằng mình sẽ tiếp tục sống bên người mẹ nuôi yêu thương mình. Tuy nhiên, khi người cha nuôi trở về và quyết định bán cậu cho cụ Vitalis, cuộc sống của Rémi hoàn toàn thay đổi. Từ đây, cậu phải rời xa mái nhà thân thuộc để bắt đầu một hành trình lưu lạc đầy bất ngờ."
+      ],
+      [
+        "Chương 2: Hành trình trưởng thành qua những thử thách",
+        "Đi cùng cụ Vitalis và những con vật biểu diễn, Rémi bắt đầu cuộc sống phiêu bạt qua nhiều vùng đất khác nhau. Cậu phải học cách làm việc, biểu diễn và thích nghi với những hoàn cảnh khó khăn. Trên hành trình ấy, Rémi gặp gỡ nhiều con người, trải qua những mất mát và thử thách nhưng vẫn giữ được lòng tốt. Những trải nghiệm này dần giúp cậu trưởng thành và hiểu rõ hơn giá trị của tình yêu thương."
+      ]
+    ]
+  },
+  {
+    "id": 1006,
+    "code": "VH006",
+    "title": "ĐỒI GIÓ HÚ",
+    "category": "Văn học",
+    "cover": "/catalog/VH006.webp",
+    "fields": {
+      "Tác giả": "Emily Brontë",
+      "Dịch giả": "Nguyễn Thị Thảo Linh",
+      "Nhà xuất bản": "NXB Văn học",
+      "Đơn vị phát hành": "SBOOKS",
+      "Năm xuất bản": "2024",
+      "ISBN": "9786049952074",
+      "Kích thước": "13,5 × 20,5 cm",
+      "Số trang": "540 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 138000,
+    "digital": 76000,
+    "description": "Đồi Gió Hú là tiểu thuyết kinh điển của nữ nhà văn Emily Brontë, xuất bản lần đầu năm 1847. Tác phẩm xoay quanh mối quan hệ phức tạp giữa Catherine Earnshaw và Heathcliff, đặt trong khung cảnh hoang sơ, u ám của vùng đồng quê nước Anh. Bằng cách khai thác tình yêu, sự thù hận, định kiến giai cấp và khát vọng trả thù, tác phẩm phản ánh những góc khuất trong tâm lý con người và những bi kịch do tình cảm cực đoan gây ra.",
+    "sample": [
+      [
+        "Chương 1: Cuộc gặp gỡ tại Đồi Gió Hú",
+        "Lockwood, một người thuê nhà tại vùng nông thôn nước Anh, quyết định đến thăm người chủ đất Heathcliff tại trang viên Đồi Gió Hú. Tại đây, anh bắt gặp một không gian lạnh lẽo, hoang sơ cùng những con người có thái độ xa cách và khó hiểu. Cuộc gặp gỡ với Heathcliff khiến Lockwood tò mò về quá khứ của gia đình này và những câu chuyện bí ẩn ẩn sau vẻ ngoài lạnh lùng của họ."
+      ],
+      [
+        "Chương 2: Câu chuyện về Catherine và Heathcliff",
+        "Thông qua lời kể của Nelly Dean, Lockwood dần biết được câu chuyện về Heathcliff, Catherine và gia đình Earnshaw. Từ những ngày thơ ấu, Catherine và Heathcliff đã hình thành một mối liên kết đặc biệt nhưng cũng đầy mâu thuẫn. Sự khác biệt về địa vị xã hội, những lựa chọn tình cảm và lòng kiêu hãnh dần tạo nên những xung đột phức tạp, mở đầu cho chuỗi bi kịch kéo dài qua nhiều thế hệ."
+      ]
+    ]
+  },
+  {
+    "id": 1007,
+    "code": "KT001",
+    "title": "CHA GIÀU CHA NGHÈO",
+    "category": "Kinh tế",
+    "cover": "/catalog/KT001.jpeg",
+    "fields": {
+      "Tác giả": "Robert T. Kiyosaki; Sharon L. Lechter",
+      "Dịch giả": "Thiên Kim",
+      "Nhà xuất bản": "NXB Trẻ",
+      "Năm xuất bản": "2018 (ấn bản được chọn để tham chiếu)",
+      "ISBN": "978-604-57-7652-0",
+      "Kích thước": "15 × 20,5 cm",
+      "Số trang": "193 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 120000,
+    "digital": 60000,
+    "description": "Cuốn sách đặt hai hình mẫu người cha với quan điểm khác nhau về tiền bạc cạnh nhau để làm rõ vai trò của giáo dục tài chính. Nội dung tập trung vào cách phân biệt tài sản và tiêu sản, hiểu dòng tiền, tư duy đầu tư và chủ động học hỏi về tài chính cá nhân. Sách phù hợp với người mới tìm hiểu quản lý tiền, người đi làm và những ai muốn xây dựng nền tảng tư duy kinh doanh. Các quan điểm trong sách nên được xem như gợi ý tham khảo, không phải công thức làm giàu bảo đảm thành công.",
+    "sample": [
+      [
+        "Chương 1: Người giàu không làm việc vì tiền",
+        "Một người có thể làm việc chăm chỉ trong nhiều năm nhưng vẫn gặp khó khăn về tài chính nếu chỉ tập trung vào tiền lương mà chưa hiểu cách tiền vận hành. Thông qua câu chuyện của hai người cha với quan điểm hoàn toàn khác nhau, tác giả chỉ ra rằng nỗi sợ thiếu tiền và mong muốn kiếm tiền có thể khiến con người mắc kẹt trong vòng luẩn quẩn làm việc để nhận lương. Người đọc được khuyến khích thay đổi tư duy, học cách để tiền làm việc cho mình thay vì chỉ làm việc vì tiền."
+      ],
+      [
+        "Chương 2: Tại sao phải dạy con về tài chính?",
+        "Kiếm được nhiều tiền không đồng nghĩa với việc một người thực sự giàu có. Điều quan trọng là phải biết cách quản lý thu nhập, phân biệt tài sản và tiêu sản, đồng thời hiểu dòng tiền của bản thân đang được sử dụng như thế nào. Tác giả nhấn mạnh vai trò của kiến thức tài chính trong việc xây dựng sự ổn định lâu dài, giúp mỗi người đưa ra quyết định đúng đắn hơn trong chi tiêu, tiết kiệm và đầu tư."
+      ]
+    ]
+  },
+  {
+    "id": 804,
+    "code": "KT002",
+    "title": "TÂM LÝ HỌC VỀ TIỀN",
+    "category": "Kinh tế",
+    "cover": "/catalog/KT002.webp",
+    "fields": {
+      "Tác giả": "Morgan Housel",
+      "Dịch giả": "Hoàng Thị Minh Phúc",
+      "Nhà xuất bản": "NXB Dân Trí",
+      "Năm xuất bản": "2022",
+      "ISBN": "978-604-356-150-0",
+      "Kích thước": "Khoảng 13 × 20,5 cm (đối chiếu theo thông tin ấn bản phát hành)",
+      "Số trang": "382 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 150000,
+    "digital": 75000,
+    "description": "Thông qua 19 câu chuyện ngắn, Morgan Housel phân tích cách cảm xúc, trải nghiệm cá nhân và hoàn cảnh sống ảnh hưởng đến quyết định tài chính. Cuốn sách đề cập đến may mắn, rủi ro, lòng tham, sự đủ đầy, tiết kiệm và sức mạnh của việc tích lũy trong dài hạn. Thay vì đưa ra một công thức đầu tư duy nhất, tác giả nhấn mạnh rằng hành vi và khả năng kiểm soát bản thân thường quan trọng không kém kiến thức chuyên môn. Phù hợp với độc giả muốn hiểu tâm lý tiền bạc và xây dựng thói quen tài chính bền vững.",
+    "sample": [
+      [
+        "Chương 1: Không ai điên cả",
+        "Mỗi người đều có cách nhìn nhận và sử dụng tiền bạc khác nhau, được hình thành từ hoàn cảnh sống, trải nghiệm cá nhân và môi trường kinh tế mà họ từng trải qua. Một quyết định tài chính có thể được xem là thiếu hợp lý đối với người này nhưng lại hoàn toàn có lý đối với người khác. Tác giả giúp người đọc hiểu rằng hành vi tiền bạc không chỉ phụ thuộc vào kiến thức mà còn chịu ảnh hưởng sâu sắc từ cảm xúc, trải nghiệm và những điều mỗi người từng chứng kiến."
+      ],
+      [
+        "Chương 2: May mắn và rủi ro",
+        "Thành công trong tài chính không phải lúc nào cũng chỉ đến từ năng lực và sự cố gắng, bởi may mắn và rủi ro luôn tồn tại trong mọi quyết định. Một người có thể đạt được thành công nhờ gặp đúng cơ hội, trong khi người khác dù có năng lực vẫn phải đối mặt với những biến cố ngoài dự tính. Qua đó, tác giả khuyến khích người đọc nhìn nhận thành công và thất bại một cách toàn diện, tránh đánh giá mọi kết quả chỉ dựa trên những gì thể hiện ra bên ngoài."
+      ]
+    ]
+  },
+  {
+    "id": 1009,
+    "code": "KT003",
+    "title": "CHIẾN TRANH TIỀN TỆ",
+    "category": "Kinh tế",
+    "cover": "/catalog/KT003.webp",
+    "fields": {
+      "Tác giả": "Song Hongbing (Tống Hồng Binh)",
+      "Dịch giả": "Hồ Ngọc Minh",
+      "Nhà xuất bản": "NXB Lao Động",
+      "Năm xuất bản": "2022; phần 1 – “Ai thực sự là người giàu nhất thế giới?”",
+      "ISBN": "978-604-343-788-1",
+      "Kích thước": "24 cm (thông tin thư mục ghi chiều cao sách)",
+      "Số trang": "531 trang"
+    },
+    "price": 185000,
+    "digital": 93000,
+    "description": "Tác phẩm tiếp cận lịch sử tiền tệ và tài chính quốc tế thông qua những phân tích của tác giả về quyền lực tài chính, ngân hàng, các thể chế tiền tệ và ảnh hưởng của chúng đối với nền kinh tế. Cuốn sách giúp người đọc làm quen với nhiều vấn đề như tiền tệ, tín dụng, thị trường tài chính và mối quan hệ giữa tài chính với quyền lực kinh tế. Đây là tài liệu đọc tham khảo cho người quan tâm đến lịch sử tài chính; các nhận định và cách diễn giải lịch sử trong sách nên được đối chiếu thêm với những nguồn nghiên cứu độc lập.",
+    "sample": [
+      [
+        "Chương 1: Gia tộc Rothschild – Cường quyền duy nhất ở châu Âu",
+        "Từ câu chuyện về gia tộc Rothschild, tác giả dẫn dắt người đọc khám phá sự hình thành và phát triển của một đế chế tài chính có ảnh hưởng lớn trong lịch sử châu Âu. Thông qua hoạt động ngân hàng, cho vay và mạng lưới thông tin xuyên quốc gia, chương sách trình bày cách nguồn vốn có thể trở thành một công cụ tạo dựng ảnh hưởng trong các mối quan hệ kinh tế và chính trị."
+      ],
+      [
+        "Chương 2: Cuộc chiến trăm năm giữa ngân hàng quốc tế và Tổng thống Hoa Kỳ",
+        "Đằng sau hệ thống tiền tệ là những cuộc tranh luận về quyền kiểm soát nguồn phát hành tiền và vai trò của ngân hàng trung ương. Tác giả trình bày những xung đột lịch sử giữa các tổ chức tài chính và chính quyền Hoa Kỳ, qua đó đặt ra vấn đề về mối quan hệ giữa quyền lực tài chính, chính sách tiền tệ và chủ quyền quốc gia. Người đọc có thêm góc nhìn về tầm ảnh hưởng của hệ thống ngân hàng đối với nền kinh tế."
+      ]
+    ]
+  },
+  {
+    "id": 1010,
+    "code": "KT004",
+    "title": "KINH TẾ HỌC HÀI HƯỚC",
+    "category": "Kinh tế",
+    "cover": "/catalog/KT004.webp",
+    "fields": {
+      "Tác giả": "Steven D. Levitt và Stephen J. Dubner",
+      "Dịch giả": "Nguyễn Thị Huyền Trang",
+      "Nhà xuất bản": "NXB Thế Giới",
+      "Năm xuất bản": "10/2026 – tái bản lần thứ 9 theo thông tin phát hành",
+      "Kích thước": "13 × 20,5 cm",
+      "Số trang": "388 trang",
+      "Hình thức": "Bìa mềm, tay gấp"
+    },
+    "price": 139000,
+    "digital": 75000,
+    "description": "Cuốn sách sử dụng cách tiếp cận khác lạ để cho thấy tư duy kinh tế học có thể được áp dụng vào nhiều hiện tượng đời sống, kể cả những vấn đề tưởng như không liên quan đến kinh tế. Hai tác giả đặt câu hỏi, xem xét dữ liệu và phân tích động cơ lợi ích đằng sau hành vi của con người trong giáo dục, xã hội, thị trường và nhiều lĩnh vực khác. Lối viết dí dỏm, giàu ví dụ giúp độc giả tiếp cận tư duy phân tích và thói quen nhìn vấn đề từ nhiều góc độ.",
+    "sample": [
+      [
+        "Chương 1: Điều gì khiến giáo viên và đô vật Sumo có điểm chung?",
+        "Tại sao một số người sẵn sàng gian lận dù biết hành động đó có thể gây ra hậu quả? Từ những câu chuyện tưởng chừng không liên quan như giáo viên, trường học và các đô vật Sumo, hai tác giả khám phá vai trò của động cơ và lợi ích trong hành vi con người. Những ví dụ thực tế cho thấy khi lợi ích thay đổi, cách con người hành động cũng có thể thay đổi, kể cả trong những môi trường tưởng như luôn tuân thủ quy tắc."
+      ],
+      [
+        "Chương 2: Ku Klux Klan giống một nhóm môi giới bất động sản ở điểm nào?",
+        "Thông tin có thể trở thành một nguồn quyền lực khi một bên nắm giữ nhiều hiểu biết hơn bên còn lại. Từ câu chuyện về Ku Klux Klan đến hoạt động của các nhà môi giới bất động sản, tác giả phân tích tình trạng bất cân xứng thông tin trong xã hội. Qua đó, người đọc nhận ra tầm quan trọng của việc tìm kiếm, kiểm chứng và sử dụng thông tin để tránh bị dẫn dắt trong các quyết định kinh tế và đời sống."
+      ]
+    ]
+  },
+  {
+    "id": 1011,
+    "code": "KT005",
+    "title": "KHỞI NGHIỆP TINH GỌN",
+    "category": "Kinh tế",
+    "cover": "/catalog/KT005.webp",
+    "fields": {
+      "Tác giả": "Eric Ries",
+      "Dịch giả": "Nguyễn Dương Hiếu, Trịnh Hoàng Kim Phượng và Đặng Nguyễn Hiếu Trung",
+      "Nhà xuất bản": "NXB Tổng hợp TP. Hồ Chí Minh",
+      "Năm xuất bản": "2019 (tái bản lần 1 được chọn để tham chiếu)",
+      "ISBN": "978-604-58-9178-0",
+      "Kích thước": "23 cm (thông tin thư mục ghi chiều cao sách)",
+      "Số trang": "335 trang"
+    },
+    "price": 135000,
+    "digital": 75000,
+    "description": "Eric Ries giới thiệu phương pháp phát triển doanh nghiệp khởi nghiệp theo hướng thử nghiệm nhanh, đo lường kết quả và học hỏi liên tục. Trọng tâm của cuốn sách là chu trình “Xây dựng – Đo lường – Học hỏi”, sản phẩm khả dụng tối thiểu (MVP) và việc kiểm chứng giả định với khách hàng trước khi mở rộng đầu tư. Thay vì dành quá nhiều thời gian hoàn thiện một ý tưởng chưa được kiểm chứng, nhà sáng lập được khuyến khích thử nghiệm, thu thập phản hồi và điều chỉnh dựa trên dữ liệu. Phù hợp với người khởi nghiệp, sinh viên kinh doanh và nhóm phát triển sản phẩm.",
+    "sample": [
+      [
+        "Chương 1: Khởi đầu",
+        "Khởi nghiệp không đơn thuần là việc xây dựng một sản phẩm thật hoàn hảo rồi mới đưa ra thị trường. Trong môi trường kinh doanh đầy biến động, nhiều doanh nghiệp thất bại vì dành quá nhiều thời gian và nguồn lực cho những giả định chưa được kiểm chứng. Tác giả giới thiệu tư duy khởi nghiệp tinh gọn, nhấn mạnh việc giảm lãng phí, phát huy khả năng học hỏi và liên tục thử nghiệm để tìm ra hướng phát triển phù hợp."
+      ],
+      [
+        "Chương 2: Định nghĩa",
+        "Một công ty khởi nghiệp không chỉ được xác định bằng quy mô nhỏ hay lĩnh vực công nghệ mà còn bởi điều kiện hoạt động đầy bất ổn và chưa chắc chắn. Tác giả đưa ra cách nhìn mới về doanh nhân và hoạt động khởi nghiệp, trong đó quản trị, thử nghiệm và học hỏi từ khách hàng giữ vai trò quan trọng. Người đọc được tiếp cận tư duy xây dựng doanh nghiệp dựa trên quá trình kiểm chứng thực tế thay vì chỉ dựa vào những kế hoạch ban đầu."
+      ]
+    ]
+  },
+  {
+    "id": 1012,
+    "code": "KT006",
+    "title": "LƯỢC SỬ KINH TẾ HỌC",
+    "category": "Kinh tế",
+    "cover": "/catalog/KT006.webp",
+    "fields": {
+      "Tác giả": "Niall Kishtainy",
+      "Dịch giả": "Tạ Ngọc Thạch và Nguyễn Trọng Tuấn",
+      "Nhà xuất bản": "NXB Thế Giới",
+      "Năm xuất bản": "2020",
+      "ISBN": "978-604-777-129-5",
+      "Kích thước": "24 cm (thông tin thư mục ghi chiều cao sách)",
+      "Số trang": "313 trang"
+    },
+    "price": 135000,
+    "digital": 75000,
+    "description": "Tác phẩm giới thiệu hành trình phát triển của tư tưởng kinh tế học trong khoảng 2.000 năm, từ những câu hỏi nền tảng về trao đổi và của cải đến các học thuyết, trường phái và nhà kinh tế có ảnh hưởng. Nội dung được trình bày theo hướng khái quát, giúp người đọc hình dung bối cảnh ra đời của các ý tưởng kinh tế và cách chúng góp phần giải thích những vấn đề của xã hội. Đây là lựa chọn phù hợp cho người mới bắt đầu học kinh tế học hoặc muốn hệ thống lại kiến thức lịch sử các tư tưởng kinh tế.",
+    "sample": [
+      [
+        "Chương 1: Cái đầu lạnh và trái tim nóng",
+        "Tại sao có những người có thể dễ dàng mua một cuốn sách trong khi nhiều người khác trên thế giới vẫn phải chật vật để đáp ứng những nhu cầu cơ bản? Từ sự khác biệt về điều kiện sống và khả năng tiếp cận nguồn lực, tác giả mở ra câu chuyện về bản chất của kinh tế học. Đây không chỉ là ngành nghiên cứu về tiền bạc hay thị trường mà còn giúp lý giải cách xã hội sử dụng những nguồn lực hữu hạn để đáp ứng nhu cầu ngày càng đa dạng của con người."
+      ],
+      [
+        "Chương 2: Những con thiên nga bay lên",
+        "Trước khi kinh tế học trở thành một ngành khoa học với những lý thuyết và mô hình phức tạp, con người đã bắt đầu suy nghĩ về của cải, sản xuất và trao đổi từ thời cổ đại. Thông qua những tư tưởng của các triết gia Hy Lạp như Plato và Aristotle, chương sách đưa người đọc trở về giai đoạn hình thành những ý tưởng kinh tế đầu tiên. Qua đó, người đọc hiểu thêm về nguồn gốc của các tư tưởng đã góp phần đặt nền móng cho sự phát triển của kinh tế học hiện đại."
+      ]
+    ]
+  },
+  {
+    "id": 807,
+    "code": "TL001",
+    "title": "ĐẮC NHÂN TÂM",
+    "category": "Tâm lý – Kỹ năng",
+    "cover": "/catalog/TL001.webp",
+    "fields": {
+      "Tác giả": "Dale Carnegie",
+      "Dịch giả": "Mạnh Chương",
+      "Nhà xuất bản": "NXB Dân Trí",
+      "Năm xuất bản": "2023",
+      "ISBN": "978-604-887-862-7",
+      "Kích thước": "14,5 × 20,5 cm",
+      "Số trang": "352 trang",
+      "Trọng lượng": "Khoảng 370 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 95000,
+    "digital": 57000,
+    "description": "Đắc Nhân Tâm là tác phẩm kinh điển về nghệ thuật giao tiếp và ứng xử của Dale Carnegie. Cuốn sách tập trung vào cách thấu hiểu người khác, xây dựng thiện cảm, khuyến khích sự hợp tác và xử lý những bất đồng trong các mối quan hệ. Thông qua nhiều câu chuyện và tình huống đời thường, tác giả đưa ra những nguyên tắc thực tiễn giúp người đọc cải thiện kỹ năng giao tiếp trong học tập, công việc và cuộc sống.",
+    "sample": [
+      [
+        "Chương 1: Nếu bạn muốn lấy mật, đừng phá tổ ong",
+        "Con người thường có xu hướng bảo vệ lòng tự trọng và phản ứng tiêu cực khi bị chỉ trích hoặc trách móc. Tác giả khuyến khích người đọc hạn chế phê bình gay gắt, thay vào đó tìm hiểu nguyên nhân phía sau hành vi của người khác và lựa chọn cách góp ý chân thành, tôn trọng. Khi biết đặt mình vào vị trí đối phương, chúng ta có thể giảm xung đột và tạo ra cơ hội thay đổi tích cực."
+      ],
+      [
+        "Chương 2: Bí quyết quan trọng trong đối nhân xử thế",
+        "Một trong những nhu cầu cơ bản của con người là được công nhận và cảm thấy mình có giá trị. Chương sách nhấn mạnh sức mạnh của sự quan tâm chân thành, lời khen đúng lúc và thái độ biết lắng nghe. Thay vì chỉ tập trung nói về bản thân, người đọc được khuyến khích dành sự chú ý cho người đối diện để xây dựng những mối quan hệ bền vững hơn."
+      ]
+    ]
+  },
+  {
+    "id": 803,
+    "code": "TL002",
+    "title": "THAY ĐỔI TÍ HON, HIỆU QUẢ BẤT NGỜ",
+    "category": "Tâm lý – Kỹ năng",
+    "cover": "/catalog/TL002.png",
+    "fields": {
+      "Tác giả": "James Clear",
+      "Dịch giả": "Vũ Phi Yên và Trần Quỳnh Như",
+      "Nhà xuất bản": "NXB Thế Giới",
+      "Năm xuất bản": "2024 (ấn bản tham chiếu)",
+      "ISBN": "978-604-392-644-6",
+      "Kích thước": "Khoảng 14,5 × 20,5 cm",
+      "Số trang": "385 trang",
+      "Trọng lượng": "Chưa xác minh được",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 115000,
+    "digital": 69000,
+    "description": "Thay Đổi Tí Hon, Hiệu Quả Bất Ngờ giới thiệu phương pháp cải thiện bản thân thông qua những thay đổi nhỏ được thực hiện đều đặn mỗi ngày. James Clear giải thích cách thói quen hình thành, tác động đến hành vi và tích lũy thành kết quả dài hạn. Cuốn sách cung cấp các nguyên tắc thực hành để xây dựng thói quen tốt, loại bỏ thói quen xấu và thiết kế môi trường hỗ trợ sự tiến bộ.",
+    "sample": [
+      [
+        "Chương 1: Sức mạnh đáng kinh ngạc của những thói quen nhỏ",
+        "Những thay đổi rất nhỏ có thể tạo ra khác biệt đáng kể khi được duy trì trong thời gian dài. Tác giả giải thích rằng thành quả không nhất thiết đến từ một bước ngoặt lớn mà thường là kết quả của những cải thiện lặp lại mỗi ngày. Thay vì chỉ tập trung vào mục tiêu cuối cùng, người đọc được khuyến khích xây dựng hệ thống hành động và kiên trì với các bước tiến nhỏ."
+      ],
+      [
+        "Chương 2: Thói quen định hình bản sắc của bạn",
+        "Thói quen không chỉ tạo ra kết quả mà còn góp phần hình thành cách mỗi người nhìn nhận bản thân. Khi lặp lại một hành động tích cực, chúng ta đang củng cố hình ảnh về kiểu người mình muốn trở thành. Tác giả khuyến khích bắt đầu từ việc xác định bản sắc mong muốn, sau đó lựa chọn những hành động nhỏ phù hợp để biến sự thay đổi thành một phần tự nhiên của cuộc sống."
+      ]
+    ]
+  },
+  {
+    "id": 1015,
+    "code": "TL003",
+    "title": "7 THÓI QUEN HIỆU QUẢ",
+    "category": "Tâm lý – Kỹ năng",
+    "cover": "/catalog/TL003.webp",
+    "fields": {
+      "Tác giả": "Stephen R. Covey",
+      "Dịch giả": "Hoàng Trung, Thanh Hà, Trí Thể, Uyên Phương và cộng sự",
+      "Nhà xuất bản": "NXB Tổng hợp TP. Hồ Chí Minh",
+      "Năm xuất bản": "2022 (ấn bản tham chiếu)",
+      "ISBN": "978-604-377-090-2",
+      "Kích thước": "Khổ sách 23 cm",
+      "Số trang": "531 trang",
+      "Trọng lượng": "Chưa xác minh được",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 125000,
+    "digital": 81000,
+    "description": "7 Thói Quen Hiệu Quả trình bày hệ thống nguyên tắc giúp mỗi cá nhân nâng cao hiệu quả trong công việc và cuộc sống. Stephen R. Covey nhấn mạnh quá trình phát triển từ bên trong, bắt đầu bằng việc làm chủ bản thân trước khi xây dựng quan hệ hợp tác với người khác. Tác phẩm hướng dẫn người đọc xác định mục tiêu, sắp xếp ưu tiên, tư duy cùng thắng và liên tục hoàn thiện năng lực cá nhân.",
+    "sample": [
+      [
+        "Chương 1: Sống chủ động",
+        "Sống chủ động là khả năng lựa chọn cách phản ứng trước hoàn cảnh thay vì để cảm xúc hoặc tác động bên ngoài quyết định mọi hành động. Tác giả phân biệt giữa những điều con người có thể kiểm soát và những điều nằm ngoài khả năng kiểm soát của mình. Khi tập trung vào trách nhiệm và phạm vi ảnh hưởng của bản thân, mỗi người có thể chủ động hơn trong học tập, công việc và các mối quan hệ."
+      ],
+      [
+        "Chương 2: Bắt đầu với đích đến",
+        "Muốn sử dụng thời gian và nguồn lực hiệu quả, mỗi người cần xác định rõ mình muốn trở thành ai và muốn đạt được điều gì. Tác giả khuyến khích hình dung kết quả cuối cùng trước khi bắt đầu hành động, từ đó xây dựng định hướng và nguyên tắc sống nhất quán. Việc có mục tiêu rõ ràng giúp các quyết định hằng ngày gắn với những giá trị và ưu tiên dài hạn."
+      ]
+    ]
+  },
+  {
+    "id": 1016,
+    "code": "TL004",
+    "title": "TƯ DUY NHANH VÀ CHẬM",
+    "category": "Tâm lý – Kỹ năng",
+    "cover": "/catalog/TL004.webp",
+    "fields": {
+      "Tác giả": "Daniel Kahneman",
+      "Dịch giả": "Hương Lan và Xuân Thanh",
+      "Nhà xuất bản": "NXB Thế Giới",
+      "Đơn vị phát hành": "Alpha Books",
+      "Năm xuất bản": "2021 (ấn bản tham chiếu)",
+      "Mã hàng": "8935251416930",
+      "Kích thước": "16 × 24 cm",
+      "Số trang": "612 trang",
+      "Trọng lượng": "Khoảng 500 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 269000,
+    "digital": 188000,
+    "description": "Tư Duy Nhanh Và Chậm phân tích hai hệ thống tư duy chi phối cách con người nhận thức, đánh giá và đưa ra quyết định. Hệ thống tư duy nhanh hoạt động tự động và trực giác, trong khi hệ thống tư duy chậm đòi hỏi sự tập trung và suy luận có chủ ý. Qua nhiều thí nghiệm và ví dụ, Daniel Kahneman chỉ ra những thiên kiến nhận thức thường gặp, giúp người đọc hiểu rõ hơn nguyên nhân dẫn đến sai lầm trong phán đoán.",
+    "sample": [
+      [
+        "Chương 1: Hai hệ thống",
+        "Tác giả giới thiệu hai cách thức tư duy cơ bản của con người. Hệ thống 1 hoạt động nhanh chóng, tự động và thường dựa vào trực giác; hệ thống 2 chậm hơn, cần nỗ lực và tham gia vào những hoạt động suy luận có ý thức. Hai hệ thống phối hợp trong đời sống hằng ngày, nhưng sự thuận tiện của tư duy nhanh đôi khi khiến con người đưa ra phán đoán thiếu chính xác."
+      ],
+      [
+        "Chương 2: Sự chú ý và nỗ lực",
+        "Tư duy có chủ ý đòi hỏi năng lượng tinh thần và khả năng tập trung. Khi phải xử lý nhiều nhiệm vụ hoặc đối mặt với vấn đề phức tạp, con người dễ mệt mỏi và có xu hướng dựa vào những phản ứng tự động. Chương sách giúp người đọc nhận ra giới hạn của sự chú ý, từ đó cân nhắc kỹ hơn khi đưa ra quyết định quan trọng."
+      ]
+    ]
+  },
+  {
+    "id": 1017,
+    "code": "TL005",
+    "title": "NHỮNG ĐÒN TÂM LÝ TRONG THUYẾT PHỤC",
+    "category": "Tâm lý – Kỹ năng",
+    "cover": "/catalog/TL005.webp",
+    "fields": {
+      "Tác giả": "Robert B. Cialdini",
+      "Dịch giả": "Mai Hạnh",
+      "Nhà xuất bản": "NXB Lao Động",
+      "Đơn vị phát hành": "Alpha Books",
+      "Năm xuất bản": "2023 (ấn bản tham chiếu)",
+      "Mã hàng": "8935251421071",
+      "Kích thước": "16 × 24 cm",
+      "Số trang": "459 trang",
+      "Trọng lượng": "Khoảng 670 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 229000,
+    "digital": 149000,
+    "description": "Những Đòn Tâm Lý Trong Thuyết Phục nghiên cứu những nguyên tắc tâm lý khiến con người dễ đồng ý hoặc làm theo đề nghị của người khác. Robert B. Cialdini phân tích các cơ chế như đáp trả, cam kết và nhất quán, bằng chứng xã hội, thiện cảm, uy quyền và sự khan hiếm. Thông qua các ví dụ thực tế, cuốn sách giúp người đọc nhận diện kỹ thuật thuyết phục trong đời sống, kinh doanh và truyền thông, đồng thời biết cách đánh giá thông tin trước khi quyết định.",
+    "sample": [
+      [
+        "Chương 1: Vũ khí gây ảnh hưởng",
+        "Con người thường sử dụng những lối tắt tâm lý để đưa ra quyết định nhanh trong môi trường có quá nhiều thông tin. Những tín hiệu quen thuộc như uy tín, sự khan hiếm hoặc hành động của số đông có thể kích hoạt phản ứng đồng ý gần như tự động. Tác giả giải thích cách các nguyên tắc này được vận dụng trong hoạt động thuyết phục và vì sao người tiêu dùng cần nhận diện chúng."
+      ],
+      [
+        "Chương 2: Quy luật đáp trả",
+        "Khi nhận được sự giúp đỡ hoặc một món quà, con người thường cảm thấy có nghĩa vụ đáp lại. Nguyên tắc này có thể góp phần duy trì sự hợp tác, nhưng cũng có thể bị lợi dụng để khiến người khác chấp nhận một yêu cầu không thực sự phù hợp. Chương sách giúp người đọc hiểu cơ chế tâm lý của sự đáp trả và chủ động hơn trước những lời đề nghị có tính tạo áp lực."
+      ]
+    ]
+  },
+  {
+    "id": 1018,
+    "code": "TL006",
+    "title": "TRÍ TUỆ XÚC CẢM",
+    "category": "Tâm lý – Kỹ năng",
+    "cover": "/catalog/TL006.webp",
+    "fields": {
+      "Tác giả": "Daniel Goleman",
+      "Dịch giả": "Nguyễn Lê Phương và Phạm Thị Thu Hà",
+      "Nhà xuất bản": "NXB Công Thương",
+      "Đơn vị phát hành": "Alpha Books",
+      "Năm xuất bản": "2026 (ấn bản tham chiếu)",
+      "Kích thước": "Chưa xác minh được theo ấn bản 2026",
+      "Số trang": "476 trang",
+      "Trọng lượng": "Chưa xác minh được",
+      "Hình thức": "Chưa xác minh được theo ấn bản 2026"
+    },
+    "price": 159000,
+    "digital": 95000,
+    "description": "Trí Tuệ Xúc Cảm phân tích vai trò của cảm xúc đối với suy nghĩ, hành vi và thành công trong cuộc sống. Daniel Goleman cho rằng năng lực nhận biết, điều chỉnh cảm xúc, tự tạo động lực và thấu hiểu người khác có ảnh hưởng quan trọng bên cạnh trí thông minh nhận thức. Cuốn sách giúp người đọc hiểu rõ hơn cách cảm xúc tác động đến các mối quan hệ, học tập và môi trường làm việc.",
+    "sample": [
+      [
+        "Chương 1: Cảm xúc để làm gì?",
+        "Cảm xúc là một phần quan trọng trong cơ chế thích nghi của con người, giúp chúng ta phản ứng trước nguy hiểm, cơ hội và những thay đổi từ môi trường. Tuy nhiên, phản ứng cảm xúc không phải lúc nào cũng phù hợp với hoàn cảnh hiện tại. Tác giả đặt vấn đề về mối quan hệ giữa cảm xúc và lý trí, qua đó cho thấy việc hiểu cảm xúc là bước đầu để điều chỉnh hành vi."
+      ],
+      [
+        "Chương 2: Giải phẫu một vụ “bắt cóc cảm xúc”",
+        "Trong một số tình huống căng thẳng, phản ứng cảm xúc có thể xuất hiện nhanh và lấn át khả năng suy nghĩ bình tĩnh. Khi đó, con người dễ hành động bốc đồng rồi mới nhận ra hậu quả. Chương sách lý giải cơ chế của hiện tượng này và nhấn mạnh tầm quan trọng của việc nhận biết tín hiệu cảm xúc, kiểm soát phản ứng và rèn luyện khả năng tự điều chỉnh."
+      ]
+    ]
+  },
+  {
+    "id": 1019,
+    "code": "TN001",
+    "title": "DẾ MÈN PHIÊU LƯU KÝ",
+    "category": "Thiếu nhi",
+    "cover": "/catalog/TN001.webp",
+    "fields": {
+      "Tác giả": "Tô Hoài",
+      "Minh họa": "Tạ Huy Long",
+      "Nhà xuất bản": "NXB Kim Đồng",
+      "Năm xuất bản": "2025",
+      "ISBN": "978-604-2-03054-0",
+      "Kích thước": "13 × 19 cm",
+      "Số trang": "192 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 65000,
+    "digital": 39000,
+    "description": "Tác phẩm thiếu nhi nổi tiếng của Tô Hoài kể về hành trình phiêu lưu của chú Dế Mèn qua thế giới các loài vật. Từ một chú dế trẻ khỏe nhưng kiêu căng, bồng bột, Dế Mèn dần học được bài học về trách nhiệm, tình bạn và cách cư xử với những người xung quanh. Câu chuyện kết hợp trí tưởng tượng phong phú với những bài học gần gũi về lòng dũng cảm, sự trưởng thành và tinh thần đoàn kết.",
+    "sample": [
+      [
+        "Chương 1: Bài học đường đời đầu tiên",
+        "Tự tin vào sức khỏe và vẻ ngoài của mình, Dế Mèn thường tỏ ra kiêu ngạo, thích trêu chọc những con vật yếu hơn. Một lần nghịch dại đã gây ra hậu quả đau lòng cho Dế Choắt. Sự việc khiến Dế Mèn nhận ra rằng thói hung hăng và thiếu suy nghĩ có thể làm tổn thương người khác, mở đầu cho quá trình trưởng thành của chú."
+      ],
+      [
+        "Chương 2: Lên đường phiêu lưu",
+        "Sau biến cố, Dế Mèn quyết định rời khỏi nơi ở quen thuộc để khám phá thế giới rộng lớn. Trên đường đi, chú gặp những người bạn mới, đối mặt với hiểm nguy và học cách hợp tác. Mỗi cuộc gặp gỡ giúp Dế Mèn hiểu thêm về tình bạn, lòng dũng cảm và trách nhiệm đối với cộng đồng."
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "code": "TN002",
+    "title": "HOÀNG TỬ BÉ",
+    "category": "Thiếu nhi",
+    "cover": "/catalog/TN002.png",
+    "fields": {
+      "Tác giả": "Antoine de Saint-Exupéry",
+      "Nhà xuất bản": "NXB Kim Đồng",
+      "Năm xuất bản": "2026",
+      "ISBN": "978-604-2-35413-4",
+      "Kích thước": "13 × 19 cm",
+      "Số trang": "112 trang",
+      "Trọng lượng": "115 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 69000,
+    "digital": 41000,
+    "description": "Hoàng Tử Bé là câu chuyện giàu chất thơ về chuyến du hành của một cậu bé đến từ tiểu tinh cầu xa xôi. Qua những cuộc gặp gỡ với các nhân vật kỳ lạ và tình bạn với một chú cáo, tác phẩm gợi mở suy ngẫm về tình yêu, sự quan tâm, trách nhiệm và cách nhìn thế giới bằng trái tim. Cuốn sách phù hợp với thiếu nhi nhưng cũng đem lại nhiều ý nghĩa cho độc giả trưởng thành.",
+    "sample": [
+      [
+        "Chương 1: Cuộc gặp gỡ giữa sa mạc",
+        "Sau khi máy bay gặp sự cố giữa sa mạc Sahara, người phi công bất ngờ gặp một cậu bé bí ẩn tự xưng là Hoàng Tử Bé. Cậu đưa ra những câu hỏi khác thường và nhờ người phi công vẽ một con cừu. Từ cuộc gặp gỡ ấy, người kể chuyện dần bước vào thế giới tưởng tượng trong trẻo, đồng thời khám phá câu chuyện về quê hương xa xôi của cậu bé."
+      ],
+      [
+        "Chương 2: Bông hồng và hành trình qua các hành tinh",
+        "Hoàng Tử Bé kể về bông hồng mà cậu yêu quý nhưng chưa hiểu hết, rồi thuật lại chuyến đi qua nhiều hành tinh. Ở mỗi nơi, cậu gặp một người lớn chỉ mải mê với quyền lực, sự ngưỡng mộ hoặc những con số. Những cuộc gặp gỡ khiến cậu nhận ra sự khác biệt giữa cách nghĩ của trẻ thơ và người lớn."
+      ]
+    ]
+  },
+  {
+    "id": 1021,
+    "code": "TN003",
+    "title": "ALICE Ở XỨ SỞ THẦN TIÊN",
+    "category": "Thiếu nhi",
+    "cover": "/catalog/TN003.webp",
+    "fields": {
+      "Tác giả": "Lewis Carroll",
+      "Nhà xuất bản": "NXB Kim Đồng",
+      "Năm xuất bản": "Không ghi rõ trên trang giới thiệu ấn bản",
+      "ISBN": "978-604-2-39386-7",
+      "Kích thước": "13 × 19 cm",
+      "Số trang": "184 trang",
+      "Trọng lượng": "180 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 75000,
+    "digital": 45000,
+    "description": "Alice Ở Xứ Sở Thần Tiên kể về chuyến phiêu lưu kỳ ảo của cô bé Alice sau khi chạy theo một chú thỏ trắng và rơi xuống thế giới kỳ lạ. Tại đây, những quy luật thông thường bị đảo lộn, các nhân vật có cách nói chuyện và hành xử đầy bất ngờ. Tác phẩm khuyến khích trí tưởng tượng, óc tò mò và khả năng suy nghĩ linh hoạt của độc giả nhỏ tuổi.",
+    "sample": [
+      [
+        "Chương 1: Rơi xuống hang thỏ",
+        "Trong lúc ngồi nghỉ, Alice nhìn thấy một chú thỏ trắng mặc áo gi-lê và có vẻ đang rất vội. Vì tò mò, cô bé chạy theo chú thỏ rồi bất ngờ rơi xuống một chiếc hang sâu. Hành trình kỳ lạ bắt đầu khi Alice đặt chân vào một nơi mà kích thước, đồ vật và những quy tắc quen thuộc đều có thể thay đổi."
+      ],
+      [
+        "Chương 2: Vũng nước mắt",
+        "Sau khi uống một thứ nước lạ, Alice bỗng nhỏ lại rồi lại lớn lên bất thường. Những thay đổi khiến cô bé lúng túng, không biết làm thế nào để trở về kích thước bình thường. Khi gặp thêm những sinh vật kỳ quặc, Alice tiếp tục khám phá thế giới mới bằng sự tò mò và trí tưởng tượng của"
+      ]
+    ]
+  },
+  {
+    "id": 1022,
+    "code": "TN004",
+    "title": "TOTTO-CHAN BÊN CỬA SỔ",
+    "category": "Thiếu nhi",
+    "cover": "/catalog/TN004.webp",
+    "fields": {
+      "Tác giả": "Tetsuko Kuroyanagi",
+      "Dịch giả": "Trương Thùy Lan",
+      "Minh họa": "Iwasaki Chihiro",
+      "Nhà xuất bản": "NXB Hội Nhà Văn",
+      "Năm xuất bản": "2023 (ấn bản tham chiếu)",
+      "ISBN": "978-604-391-225-8",
+      "Kích thước": "19 cm",
+      "Số trang": "355 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 89000,
+    "digital": 58000,
+    "description": "Totto-chan Bên Cửa Sổ là câu chuyện dựa trên ký ức tuổi thơ của tác giả Tetsuko Kuroyanagi. Sau khi rời ngôi trường cũ, cô bé Totto-chan được chuyển đến trường Tomoe, nơi lớp học nằm trong những toa xe điện cũ và học sinh được khuyến khích phát triển theo cá tính riêng. Qua những câu chuyện giản dị, tác phẩm đề cao sự tôn trọng trẻ em, lòng nhân ái và một môi trường giáo dục biết lắng nghe.",
+    "sample": [
+      [
+        "Chương 1: Totto-chan bị thôi học",
+        "Với tính cách hiếu động và tò mò, Totto-chan thường làm những việc khiến giáo viên ở trường cũ không hài lòng. Cuối cùng, cô bé phải rời trường khi còn rất nhỏ. Thay vì trách mắng con, mẹ đưa Totto-chan đến gặp một ngôi trường mới, mở ra cơ hội để em được học tập trong môi trường phù hợp hơn."
+      ],
+      [
+        "Chương 2: Ngôi trường trong những toa xe điện",
+        "Totto-chan đến trường Tomoe và ngạc nhiên khi thấy lớp học được bố trí trong những toa xe điện cũ. Thầy hiệu trưởng Kobayashi kiên nhẫn lắng nghe cô bé kể chuyện và tạo điều kiện để học sinh học theo cách tự nhiên. Không khí cởi mở ở ngôi trường giúp Totto-chan tự tin khám phá khả năng của mình."
+      ]
+    ]
+  },
+  {
+    "id": 1023,
+    "code": "TN005",
+    "title": "ANNE TÓC ĐỎ DƯỚI CHÁI NHÀ XANH",
+    "category": "Thiếu nhi",
+    "cover": "/catalog/TN005.webp",
+    "fields": {
+      "Tác giả": "Lucy Maud Montgomery",
+      "Dịch giả": "Huyền Vũ, Tú Uyên",
+      "Nhà xuất bản": "NXB Hội Nhà Văn",
+      "Đơn vị phát hành": "Nhã Nam",
+      "Năm xuất bản": "2021 (ấn bản tham chiếu)",
+      "Mã hàng": "8935235231122",
+      "Kích thước": "14 × 20,5 cm",
+      "Số trang": "430 trang",
+      "Trọng lượng": "470 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 150000,
+    "digital": 98000,
+    "description": "Anne Tóc Đỏ Dưới Chái Nhà Xanh kể về cô bé mồ côi Anne Shirley với trí tưởng tượng phong phú, tính cách sôi nổi và trái tim giàu tình cảm. Do một nhầm lẫn khi nhận trẻ về giúp việc ở nông trại Green Gables, Anne được đưa đến sống cùng Matthew và Marilla Cuthbert. Sự xuất hiện của cô bé đã đem lại nhiều thay đổi, niềm vui và cả những tình huống dở khóc dở cười cho cộng đồng nơi đây.",
+    "sample": [
+      [
+        "Chương 1: Matthew Cuthbert đón một cô bé bất ngờ",
+        "Matthew Cuthbert đến ga xe lửa với mong muốn đón một cậu bé mồ côi về phụ giúp công việc ở nông trại. Nhưng người đang chờ ông lại là Anne Shirley, cô bé tóc đỏ nói nhiều và có trí tưởng tượng phong phú. Trước tình huống bất ngờ, Matthew vừa bối rối vừa cảm thấy thương mến cô bé ngay từ những phút đầu."
+      ],
+      [
+        "Chương 2: Anne ở Green Gables",
+        "Khi Anne về đến Green Gables, Marilla ngạc nhiên vì gia đình đã nhận nhầm một cô bé thay vì cậu bé như dự định. Anne lo sợ mình sẽ bị gửi trả lại, nhưng sự hồn nhiên và chân thành của em dần khiến hai anh em Cuthbert suy nghĩ lại. Từ đây, Anne bắt đầu hành trình tìm kiếm một mái nhà và cảm giác được thuộc về."
+      ]
+    ]
+  },
+  {
+    "id": 1024,
+    "code": "TN006",
+    "title": "HEIDI",
+    "category": "Thiếu nhi",
+    "cover": "/catalog/TN006.jpeg",
+    "fields": {
+      "Tác giả": "Johanna Spyri",
+      "Dịch giả": "Huyền Vũ",
+      "Nhà xuất bản": "NXB Văn học",
+      "Đơn vị phát hành": "Nhã Nam",
+      "Năm phát hành": "2026",
+      "Kích thước": "15,5 × 24 cm",
+      "Số trang": "469 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 245000,
+    "digital": 159000,
+    "description": "Heidi là câu chuyện cảm động về cô bé mồ côi sống cùng ông nội trên vùng núi Alps của Thụy Sĩ. Với sự hồn nhiên, chân thành và lòng trắc ẩn, Heidi dần làm thay đổi cuộc sống của những người xung quanh. Khi phải rời núi để đến thành phố, cô bé trải qua nhiều bỡ ngỡ nhưng vẫn giữ được tình yêu thiên nhiên và mong muốn đem niềm vui đến cho mọi người.",
+    "sample": [
+      [
+        "Chương 1: Heidi đến sống với ông nội",
+        "Heidi được người dì đưa lên núi để sống cùng ông nội, một người đàn ông ít giao tiếp và có vẻ ngoài khó gần. Ban đầu, cuộc sống mới khiến cô bé có nhiều điều lạ lẫm, nhưng khung cảnh thiên nhiên rộng mở và những người bạn nơi núi cao nhanh chóng đem lại cho em niềm vui. Sự hồn nhiên của Heidi cũng dần làm tan đi vẻ lạnh lùng của ông nội."
+      ],
+      [
+        "Chương 2: Rời núi đến thành phố",
+        "Heidi được đưa đến Frankfurt để làm bạn với Clara trong một gia đình giàu có. Cuộc sống tiện nghi ở thành phố khác xa không khí tự do trên núi, khiến cô bé nhớ nhà và nhớ ông nội. Dù gặp nhiều khó khăn khi thích nghi, Heidi vẫn quan tâm đến Clara và mang đến cho cô bé những trải nghiệm mới."
+      ]
+    ]
+  },
+  {
+    "id": 1025,
+    "code": "TH001",
+    "title": "NHẬT KÝ ĐẶNG THÙY TRÂM",
+    "category": "Tiểu sử – Hồi ký",
+    "cover": "/catalog/TH001.webp",
+    "fields": {
+      "Tác giả": "Đặng Thùy Trâm",
+      "Biên tập": "Đặng Kim Trâm chỉnh lý",
+      "Giới thiệu": "Vương Trí Nhàn",
+      "Nhà xuất bản": "NXB Hội Nhà Văn",
+      "Đơn vị phát hành": "Nhã Nam",
+      "Năm xuất bản": "2022",
+      "Mã hàng": "8935235234338",
+      "Kích thước": "13 × 20,5 cm",
+      "Số trang": "296 trang",
+      "Trọng lượng": "340 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 120000,
+    "digital": 72000,
+    "description": "Nhật Ký Đặng Thùy Trâm tập hợp những ghi chép của nữ bác sĩ Đặng Thùy Trâm trong những năm tháng công tác tại chiến trường. Qua những trang nhật ký, người đọc bắt gặp một người trí thức trẻ giàu tình cảm, yêu nghề, yêu đồng đội và luôn trăn trở trước những mất mát của chiến tranh. Tác phẩm là tư liệu có giá trị về lịch sử, đồng thời thể hiện nghị lực, lòng nhân ái và lý tưởng sống của một thế hệ.",
+    "sample": [
+      [
+        "Chương 1: Những ngày đầu nơi chiến trường",
+        "Những ghi chép đầu tiên tái hiện cuộc sống và công việc của một nữ bác sĩ trẻ giữa hoàn cảnh chiến tranh gian khổ. Bên cạnh nhiệm vụ cứu chữa thương binh, chị vẫn dành sự quan tâm đến đồng đội, người dân và những điều bình dị của cuộc sống. Các trang viết cho thấy sự nhạy cảm, lòng yêu thương và tinh thần trách nhiệm của người thầy thuốc."
+      ],
+      [
+        "Chương 2: Giữ vững niềm tin giữa gian khó",
+        "Trong những ngày tháng căng thẳng, nhật ký ghi lại cả nỗi nhớ gia đình, tình cảm riêng tư, những phút yếu lòng và quyết tâm tiếp tục công việc. Những suy nghĩ chân thành ấy cho thấy đằng sau hình ảnh một người chiến sĩ kiên cường là một tâm hồn giàu cảm xúc, luôn hướng về sự sống và tương lai."
+      ]
+    ]
+  },
+  {
+    "id": 1026,
+    "code": "TH002",
+    "title": "Gia đình, bạn bè và đất nước (Hồi ký)",
+    "category": "Tiểu sử – Hồi ký",
+    "cover": "/catalog/TH002.webp",
+    "fields": {
+      "Tên ấn bản": "Gia đình, bạn bè và đất nước (Hồi ký)",
+      "Tác giả": "Nguyễn Thị Bình",
+      "Nhà xuất bản": "NXB Chính trị quốc gia Sự thật",
+      "Năm xuất bản": "2025 (tái bản lần thứ 2)",
+      "ISBN": "978-604-57-9233-9",
+      "Kích thước": "24 cm",
+      "Số trang": "268 trang",
+      "Hình thức": "Bìa cứng"
+    },
+    "price": 159000,
+    "digital": 103000,
+    "description": "Hồi Ký Nguyễn Thị Bình, với ấn bản mang tên Gia đình, bạn bè và đất nước, ghi lại những chặng đường quan trọng trong cuộc đời của bà Nguyễn Thị Bình. Từ tuổi thơ, quá trình tham gia cách mạng đến hoạt động ngoại giao và những năm tháng sau khi nghỉ hưu, tác phẩm kết hợp ký ức cá nhân với các sự kiện lịch sử của đất nước. Cuốn sách giúp người đọc hiểu thêm về trách nhiệm, bản lĩnh và những lựa chọn của một nhân chứng lịch sử.",
+    "sample": [
+      [
+        "Chương 1: Quê hương, gia đình và tuổi thơ",
+        "Phần hồi ức mở đầu từ những ký ức về quê hương, gia đình và tuổi thơ, nơi hình thành những tình cảm và nhận thức đầu tiên của tác giả. Những trải nghiệm thời trẻ được kể lại trong mối liên hệ với hoàn cảnh xã hội và lịch sử, giúp người đọc hiểu những yếu tố đã góp phần định hình nhân cách của bà."
+      ],
+      [
+        "Chương 2: Hoạt động cách mạng và con đường ngoại giao",
+        "Hồi ký tiếp tục tái hiện quá trình tham gia hoạt động cách mạng, những nhiệm vụ đối ngoại và các dấu mốc quan trọng trong cuộc đấu tranh giành độc lập dân tộc. Qua góc nhìn của người trực tiếp tham gia và chứng kiến, người đọc có thêm tư liệu về nỗ lực ngoại giao, tinh thần trách nhiệm và những suy ngẫm về đất nước."
+      ]
+    ]
+  },
+  {
+    "id": 1027,
+    "code": "TH003",
+    "title": "KHI HƠI THỞ HÓA THINH KHÔNG",
+    "category": "Tiểu sử – Hồi ký",
+    "cover": "/catalog/TH003.webp",
+    "fields": {
+      "Tác giả": "Paul Kalanithi",
+      "Dịch giả": "Trần Thanh Hương",
+      "Nhà xuất bản": "NXB Lao Động",
+      "Đơn vị phát hành": "Alpha Books",
+      "Năm xuất bản": "2020",
+      "Mã hàng": "8935270702335",
+      "Kích thước": "14 × 20,5 cm",
+      "Số trang": "236 trang",
+      "Trọng lượng": "250 g",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 109000,
+    "digital": 65000,
+    "description": "Khi Hơi Thở Hóa Thinh Không là hồi ký của bác sĩ phẫu thuật thần kinh Paul Kalanithi, kể về hành trình học tập, làm nghề và đối diện với căn bệnh ung thư phổi. Khi từ một bác sĩ chăm sóc bệnh nhân trở thành người bệnh, tác giả phải nhìn lại những câu hỏi về sự sống, cái chết, gia đình và ý nghĩa của nghề y. Tác phẩm đặt ra suy ngẫm sâu sắc về cách con người lựa chọn sống khi thời gian trở nên hữu hạn.",
+    "sample": [
+      [
+        "Chương 1: Con đường trở thành bác sĩ",
+        "Tác giả kể lại niềm say mê văn chương, những năm tháng học tập và quyết định theo đuổi ngành y. Qua quá trình đào tạo và làm việc trong lĩnh vực phẫu thuật thần kinh, ông dần hiểu rõ hơn nỗi đau, hy vọng và sự mong manh của những bệnh nhân mà mình chăm sóc."
+      ],
+      [
+        "Chương 2: Khi người bác sĩ trở thành bệnh nhân",
+        "Một chẩn đoán ung thư phổi khiến cuộc đời Paul Kalanithi thay đổi đột ngột. Từ vị trí người đưa ra lời khuyên và điều trị, ông phải học cách đối diện với bệnh tật, những giới hạn của cơ thể và sự bất định của tương lai. Trải nghiệm ấy khiến ông suy ngẫm sâu sắc hơn về tình yêu, gia đình và ý nghĩa của từng ngày sống."
+      ]
+    ]
+  },
+  {
+    "id": 801,
+    "code": "TH004",
+    "title": "TIỂU SỬ STEVE JOBS",
+    "category": "Tiểu sử – Hồi ký",
+    "cover": "/catalog/TH004.webp",
+    "fields": {
+      "Tác giả": "Walter Isaacson",
+      "Dịch giả": "Nguyệt Minh",
+      "Nhà xuất bản": "NXB Lao Động",
+      "Đơn vị phát hành": "Alpha Books",
+      "Năm xuất bản": "2025 (ấn bản tái bản tham chiếu)",
+      "Mã hàng": "8935251420531",
+      "Kích thước": "16 × 24 cm",
+      "Số trang": "756 trang",
+      "Hình thức": "Bìa cứng"
+    },
+    "price": 449000,
+    "digital": 314000,
+    "description": "Tiểu Sử Steve Jobs do Walter Isaacson biên soạn dựa trên nhiều cuộc phỏng vấn với Steve Jobs, gia đình, bạn bè, đồng nghiệp và những người từng làm việc với ông. Cuốn sách khắc họa hành trình xây dựng Apple, những bước ngoặt trong ngành công nghệ và cá tính phức tạp của Jobs. Tác phẩm không chỉ kể về thành công mà còn đề cập đến mâu thuẫn, thất bại và những đòi hỏi khắt khe trong công việc sáng tạo.",
+    "sample": [
+      [
+        "Chương 1: Tuổi trẻ và những ý tưởng đầu tiên",
+        "Cuốn sách mở ra bối cảnh tuổi thơ, gia đình và những trải nghiệm đã ảnh hưởng đến tính cách Steve Jobs. Mối quan tâm đến điện tử, thiết kế và văn hóa phản kháng của thời đại góp phần hình thành cách nhìn khác biệt của ông. Những ý tưởng ban đầu dần đưa Jobs đến cuộc gặp gỡ với Steve Wozniak và con đường khởi nghiệp."
+      ],
+      [
+        "Chương 2: Xây dựng Apple và theo đuổi sự hoàn hảo",
+        "Từ gara nhỏ đến một doanh nghiệp công nghệ có ảnh hưởng toàn cầu, hành trình của Apple gắn với nhiều quyết định táo bạo và những lần thay đổi chiến lược. Tác giả phân tích cách Jobs kết hợp công nghệ, thiết kế và trải nghiệm người dùng, đồng thời cho thấy áp lực, xung đột và sự cầu toàn đã tác động đến đội ngũ của ông."
+      ]
+    ]
+  },
+  {
+    "id": 1029,
+    "code": "TH005",
+    "title": "TỰ TRUYỆN BENJAMIN FRANKLIN",
+    "category": "Tiểu sử – Hồi ký",
+    "cover": "/catalog/TH005.webp",
+    "fields": {
+      "Tác giả": "Benjamin Franklin",
+      "Dịch giả": "Nguyễn Thụy Khánh Chương",
+      "Nhà xuất bản": "NXB Lao Động",
+      "Năm xuất bản": "2024",
+      "ISBN": "978-604-49-2906-4",
+      "Kích thước": "24 cm",
+      "Số trang": "238 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 109000,
+    "digital": 65000,
+    "description": "Tự Truyện Benjamin Franklin ghi lại quá trình trưởng thành và phát triển của một trong những nhân vật tiêu biểu của lịch sử Hoa Kỳ. Từ tuổi thơ trong gia đình đông con, những năm học nghề in đến hoạt động khoa học, xã hội và chính trị, Franklin chia sẻ những kinh nghiệm tự học, rèn luyện tính cách và xây dựng sự nghiệp. Cuốn sách đem lại góc nhìn gần gũi về tinh thần cầu tiến và ý thức đóng góp cho cộng đồng.",
+    "sample": [
+      [
+        "Chương 1: Tuổi thơ và những năm học nghề",
+        "Benjamin Franklin kể về xuất thân trong một gia đình đông con và những trải nghiệm đầu đời đã sớm hình thành tính ham học hỏi. Dù không có điều kiện học hành lâu dài, ông chủ động đọc sách, rèn luyện kỹ năng viết và làm việc trong nghề in. Những năm tháng ấy đặt nền móng cho tinh thần tự học và ý chí vươn lên của ông."
+      ],
+      [
+        "Chương 2: Rèn luyện bản thân và phụng sự cộng đồng",
+        "Tác giả trình bày những nguyên tắc tự rèn luyện, cách quản lý thời gian và nỗ lực hoàn thiện phẩm chất cá nhân. Bên cạnh công việc kinh doanh, Franklin còn tham gia các hoạt động khoa học, giáo dục và đời sống công cộng. Hành trình ấy cho thấy thành tựu cá nhân có thể gắn liền với trách nhiệm đối với xã hội."
+      ]
+    ]
+  },
+  {
+    "id": 1030,
+    "code": "TH006",
+    "title": "EINSTEIN: CUỘC ĐỜI VÀ VŨ TRỤ",
+    "category": "Tiểu sử – Hồi ký",
+    "cover": "/catalog/TH006.webp",
+    "fields": {
+      "Tác giả": "Walter Isaacson",
+      "Dịch giả": "Vũ Minh Tân",
+      "Hiệu đính": "Nguyễn Hữu Nhã",
+      "Nhà xuất bản": "NXB Thế Giới",
+      "Đơn vị phát hành": "Alpha Books",
+      "Năm xuất bản": "2016",
+      "ISBN": "978-604-77-1174-1",
+      "Kích thước": "16 × 24 cm",
+      "Số trang": "720 trang",
+      "Hình thức": "Bìa mềm"
+    },
+    "price": 319000,
+    "digital": 207000,
+    "description": "Einstein: Cuộc Đời Và Vũ Trụ là công trình tiểu sử của Walter Isaacson, tái hiện cuộc đời cá nhân và con đường khoa học của Albert Einstein. Tác phẩm trình bày những bước ngoặt trong sự nghiệp nghiên cứu, quá trình hình thành các lý thuyết vật lý quan trọng, cũng như quan điểm của Einstein về chính trị, tôn giáo và xã hội. Cuốn sách giúp độc giả nhìn thấy cả nhà khoa học thiên tài lẫn con người với những trăn trở riêng.",
+    "sample": [
+      [
+        "Chương 1: Tuổi trẻ và những câu hỏi khoa học",
+        "Tác giả giới thiệu tuổi thơ, quá trình học tập và những câu hỏi khiến Einstein luôn tò mò về thế giới tự nhiên. Không phải lúc nào ông cũng phù hợp với khuôn mẫu giáo dục truyền thống, nhưng khả năng suy nghĩ độc lập và kiên trì tìm lời giải đã giúp ông phát triển cách tiếp cận riêng đối với khoa học."
+      ],
+      [
+        "Chương 2: Những ý tưởng làm thay đổi vật lý hiện đại",
+        "Khi làm việc tại văn phòng cấp bằng sáng chế, Einstein tiếp tục suy nghĩ về không gian, thời gian, ánh sáng và chuyển động. Những công trình quan trọng đầu thế kỷ XX đã làm thay đổi nền tảng vật lý học. Bên cạnh thành tựu khoa học, tác giả cũng khắc họa đời sống cá nhân, những tranh luận học thuật và quan điểm xã hội của Einstein."
+      ]
+    ]
+  }
+]

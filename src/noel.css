@@ -1,0 +1,81 @@
+.noel {
+  pointer-events: none;
+  display: block;
+}
+.sale .lights {
+  width: clamp(72px, 15vw, 164px);
+  margin: -14px 0 0 auto;
+  align-self: flex-start;
+  overflow: visible;
+  margin-bottom: -14px;
+}
+.sale .lights + button {
+  margin-left: 0;
+}
+.sectionTitle, .memberBody h1, .related h2 {
+  position: relative;
+  padding-right: 125px;
+}
+.baubles, .pines {
+  position: absolute;
+  width: 100px;
+  right: 16px;
+  top: 0;
+}
+.memberBody .baubles {
+  top: -22px;
+  right: 0;
+}
+.pines {
+  top: auto;
+  bottom: 0;
+}
+.related .pines {
+  width: 72px;
+  right: 0;
+}
+@media (max-width: 930px) {
+  .sale .lights {width: 90px}
+  .sectionTitle, .memberBody h1, .related h2 {padding-right: 88px}
+  .baubles, .pines {width: 76px; right: 10px}
+  .memberBody .baubles {top: -14px; width: 64px}
+}
+@media (max-width: 700px) {
+  .sale .lights {width: 68px; margin-top: -12px}
+  .related .pines {width: 58px}
+}
+@media (max-width: 380px) {
+  .sale .lights {display:none}
+  .sale .lights + button {margin-left:auto}
+  .sectionTitle, .memberBody h1, .related h2 {padding-right: 66px}
+  .baubles, .pines {width: 58px; right: 6px}
+  .memberBody .baubles {width: 50px}
+  .strip .a1 {right: -6px}
+  .strip .a0 {left: -6px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bauble {animation: sway 4.6s ease-in-out infinite alternate}
+  .bauble:nth-last-child(2) {animation-delay: -4.5s}
+  .bauble:last-child {animation-delay: -2s}
+  .glint {animation: twinkle 2.8s ease-in-out infinite alternate}
+  .noel > g:nth-child(even) .glint {animation-delay: -2s}
+  .bulb {animation: glow 3.5s ease-in-out infinite}
+  .tabs + .grid, .listing, .product, .memberBody, .basket {animation: arrive .32s ease-out}
+  .card, .tabs button, .primary, .secondary {transition: background-color .2s, box-shadow .2s, border-color .2s}
+}
+@keyframes sway {
+  from {transform: rotate(-6deg)}
+  to {transform: rotate(6deg)}
+}
+@keyframes twinkle {
+  from {transform: scale(.65); opacity: .55}
+  to {transform: scale(1); opacity: 1}
+}
+@keyframes glow {
+  0%, 100% {opacity:.76}
+  50% {opacity:1; filter: drop-shadow(0 0 3px currentColor)}
+}
+@keyframes arrive {
+  from {opacity:.7; transform: translateY(5px)}
+  to {opacity:1; transform: translateY(0)}
+}

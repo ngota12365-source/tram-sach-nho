@@ -1,0 +1,114 @@
+import { pendingLabel, timing } from './access'
+import React, { useEffect, useRef } from 'react'
+import { X, Minus, Plus, Clock3 } from 'lucide-react'
+
+import { money, shippingThreshold, shippingFee } from './data'
+
+const info = {
+  'Hướng dẫn mua hàng':
+    'Chọn đầu sách, chọn định dạng rồi thêm vào giỏ hàng. Kiểm tra số lượng và xác nhận đơn. Ebook chỉ được mở sau khi đơn hàng được xác nhận.',
+  'Giao hàng':
+    `Phí giao sách giấy là ${money(shippingFee)}, miễn phí cho đơn từ ${money(shippingThreshold)}. Đơn chỉ có ebook không cần nhập địa chỉ và được miễn phí vận chuyển.`,
+  'Đổi trả':
+    'Nếu nhận nhầm sách hoặc sách bị hư hỏng, hãy liên hệ 1800 9050 và cung cấp mã đơn hàng để được hỗ trợ. Với đơn đang chờ xử lý, bạn có thể chọn Hủy đơn trong mục Đơn hàng.',
+  'Bảo mật và điều khoản':
+    'Đây là website demo phục vụ học tập. Thông tin tài khoản, giỏ hàng, đơn hàng và tiến độ đọc được lưu trên trình duyệt của thiết bị này. Hãy sử dụng thông tin mẫu khi đặt hàng. Bạn không cần chuyển tiền thật.',
+}
+export function Stepper({ qty, change, max }) {
+  return (
+    <div className="step">
+      <button
+        aria-label="Giảm số lượng"
+        disabled={qty <= 1}
+        onClick={() => change(qty - 1)}
+      >
+        <Minus />
+      </button>
+      {qty}
+      <button
+        aria-label="Tăng số lượng"
+        disabled={qty >= max}
+        onClick={() => change(qty + 1)}
+      >
+        <Plus />
+      </button>
+    </div>
+  )
+}
+function Sample({ b, close }) {
+  return (
+    <div className="reader">
+      <h2>{b.title}</h2>
+      <p>{b.author} · Đọc thử</p>
+      <article>
+        {b.sample.map(([heading, body]) => (
+          <section key={heading}>
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </section>
+        ))}
+      </article>
+      <button className="primary" onClick={close}>
+        Trở lại trang sách
+      </button>
+    </div>
+  )
+}
+export function ShopDialog(props) {
+  const { close, view, open, orders } = props
+
+  const ref = useRef()
+  useEffect(() => {
+    const el = ref.current
+    el.showModal()
+    return () => el.close()
+  }, [])
+  const labels = {
+    account: 'Tài khoản',
+    library: 'Thư viện của tôi',
+
+    sample: 'Đọc thử',
+    success: 'Đặt hàng thành công',
+  }
+  const ebooks = orders[0]?.cart.some((i) => i.d)
+  return (
+    <dialog
+      ref={ref}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === ref.current) close()
+      }}
+      aria-labelledby="heading"
+    >
+      <div className="inside">
+        <div className="between top">
+          <strong id="heading">{labels[view] || view}</strong>
+          <button aria-label="Đóng" onClick={close}>
+            <X />
+          </button>
+        </div>
+        {view === 'sample' ? (
+          <Sample {...props} />
+        ) : view === 'success' ? (
+          <div className="empty">
+            <Clock3 size={48} color="#c07b17" />
+            <h2>{pendingLabel}</h2>
+            <p>Mã đơn TS{orders[0].id}</p>
+            {ebooks && (
+              <p>
+                {timing}
+                <br />
+                Ebook vẫn khóa trong thời gian chờ xác nhận.
+              </p>
+            )}
+            <button className="primary" onClick={() => open('Đơn hàng')}>
+              Xem đơn hàng
+            </button>
+          </div>
+        ) : (
+          <p>{info[view]}</p>
+        )}
+      </div>
+    </dialog>
+  )
+}

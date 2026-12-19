@@ -1,0 +1,448 @@
+.transfer,
+.qrSetup > div {
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  align-items: center;
+  gap: 26px;
+}
+.transfer {
+  --ink: var(--brand);
+  background: var(--mint);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+  grid-template-columns: minmax(166px, 28%) minmax(0, 1fr);
+}
+.transfer.momo {
+  --ink: #a4116b;
+  background: #fff4fa;
+}
+.transfer > a,
+.missingQR {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.transfer img,
+.qrSetup img {
+  max-width: 100%;
+  max-height: 330px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.missingQR {
+  padding: 22px 10px;
+  border-radius: 12px;
+  background: white;
+}
+.transfer p,
+.qrSetup p {
+  color: #494c57;
+  line-height: 1.6;
+}
+.transferField,
+.transferField button,
+.locked,
+.waitNotice a,
+.bookcase span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.transferField {
+  padding: 9px 0;
+  justify-content: space-between;
+  border-top: 1px solid #0001;
+  color: #23252e;
+}
+.transferField small {
+  display: block;
+  color: #545560;
+  margin-bottom: 4px;
+}
+.transferField strong {
+  user-select: all;
+}
+.transferField button {
+  padding: 8px;
+  color: var(--ink);
+}
+.transferField svg {
+  width: 18px;
+}
+.qrSetup {
+  max-width: 780px;
+  margin: auto;
+  padding: 32px 18px;
+}
+.qrSetup > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  margin: 24px 0;
+}
+.qrSetup section {
+  padding: 22px;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+.qrSetup input {
+  align-self: end;
+}
+.qrSetup h2 {
+  font-size: 17px;
+}
+.waitNotice,
+.locked {
+  color: #8a4a0a;
+  background: #fff5e2;
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin: 10px 0 22px;
+}
+.history .locked {
+  font-size: 12px;
+  margin: 0;
+  padding: 6px 9px;
+}
+.waitNotice a {
+  font-weight: bold;
+}
+.waitNotice p {
+  margin: 7px 0;
+}
+.waitNotice a svg:last-child {
+  margin-left: auto;
+}
+.bookcase {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 24px;
+  padding: 12px 0 24px;
+}
+.bookcase a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+.bookcase img,
+.readingDesk aside img {
+  width: 100%;
+  aspect-ratio: 0.662;
+  object-fit: cover;
+  box-shadow:
+    1px 3px 5px #23191322,
+    4px 9px 18px #40291318;
+  border-radius: 3px 6px 6px 3px;
+  margin-bottom: 10px;
+}
+.bookcase a:hover img {
+  transform: translateY(-3px);
+}
+.bookcase strong {
+  font-size: 16px;
+}
+.bookcase span {
+  color: var(--brand);
+  font-weight: 500;
+  font-size: 13px;
+}
+.bookcase small {
+  margin-bottom: 8px;
+}
+.bookcase progress,
+.pageNav progress {
+  width: 100%;
+  height: 4px;
+  border: none;
+  appearance: none;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: auto;
+}
+.bookcase progress::-webkit-progress-bar,
+.pageNav progress::-webkit-progress-bar {
+  background: transparent;
+}
+.bookcase progress::-webkit-progress-value,
+.pageNav progress::-webkit-progress-value {
+  background: var(--accent, var(--brand));
+}
+.lockedBook {
+  max-width: 500px;
+  margin: 20vh auto;
+}
+.readingRoom {
+  --accent: var(--brand);
+  --paper: #fffdf7;
+  --soft: #746c61;
+  --edge: #e4ded3;
+  --ground: #f3f0e9;
+  background: var(--ground);
+  color: #302a22;
+  min-height: 100dvh;
+}
+.readingRoom.night {
+  --accent: var(--honey);
+  --paper: #252729;
+  --soft: #b7b1a9;
+  --edge: #424344;
+  --ground: #191b1e;
+  color: #ede6da;
+}
+.readingRoom :is(button, a):hover,
+.readingRoom button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.readBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px max(3%, (100vw - 1160px)/2);
+  background: var(--paper);
+  border-bottom: 1px solid var(--edge);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.readBar button,
+.readBar a,
+.pageNav button,
+.pageNav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+.readingRoom button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.readBar button:hover {
+  background: var(--ground);
+}
+.readBar svg,
+.pageNav svg {
+  width: 20px;
+}
+.readBar strong {
+  margin-right: auto;
+  padding-left: 18px;
+  border-left: 1px solid var(--edge);
+  margin-left: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.readBar .tocButton {
+  display: none;
+}
+.readingDesk {
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 5%;
+  padding: 38px 30px 54px;
+  margin: auto;
+  align-items: start;
+}
+.readingDesk aside {
+  text-align: center;
+  padding: 14px 0;
+}
+.readingDesk aside img {
+  width: 142px;
+}
+.readingDesk aside h2 {
+  font:
+    bold 24px Lora,
+    serif;
+  margin: 10px 0 6px;
+}
+.readingDesk aside small,
+.pageNav span {
+  color: var(--soft);
+  font-size: 13px;
+}
+.readingDesk nav {
+  text-align: left;
+  margin: 26px 0 0;
+  border-top: 1px solid var(--edge);
+  padding: 22px 0 0;
+}
+.readingDesk nav b {
+  display: block;
+  margin: 0 12px 12px;
+}
+.readingDesk nav button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 12px;
+  width: 100%;
+  text-align: left;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.readingDesk nav button span {
+  color: var(--soft);
+  font-size: 12px;
+}
+.readingDesk nav button svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.readingDesk nav [aria-current] {
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 700;
+}
+.paper {
+  padding: clamp(38px, 4vw, 66px) 9% 24px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px #50381208;
+}
+.folio {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-size: 11px;
+}
+.paper h1 {
+  font:
+    bold clamp(31px, 3vw, 43px)/1.25 Lora,
+    serif;
+  margin: 16px 0 30px;
+}
+.prose {
+  font-family: Lora, 'Times New Roman', serif;
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+}
+.prose p {
+  margin: 0 0 0.72em;
+}
+.prose p:first-child:first-letter {
+  font-size: 2.95em;
+  float: left;
+  line-height: 1;
+  padding: 4px 8px 0 0;
+  color: var(--accent);
+}
+.pageNav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-top: 38px;
+  row-gap: 14px;
+}
+.pageNav progress {
+  grid-column: 1/-1;
+  background: var(--edge);
+}
+.pageNav button {
+  justify-self: start;
+}
+.pageNav :last-child {
+  justify-self: end;
+  color: var(--accent);
+}
+@media (max-width: 920px) {
+  .bookcase {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .readingDesk {
+    display: block;
+    padding: 20px;
+  }
+  .readingDesk aside {
+    display: none;
+  }
+  .readingDesk aside.expanded {
+    display: block;
+    padding: 16px 0;
+  }
+  .readingDesk aside.expanded img,
+  .readingDesk aside.expanded small {
+    display: none;
+  }
+  .readingDesk aside.expanded nav {
+    margin: 10px 0 0;
+    padding: 12px 0 0;
+  }
+  .readBar .tocButton {
+    display: flex;
+  }
+}
+@media (max-width: 650px) {
+  .transfer,
+  .qrSetup > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+  }
+  .qrSetup > div {
+    padding: 0;
+  }
+  .transfer img {
+    max-width: 230px;
+    width: 100%;
+  }
+  .missingQR {
+    padding: 12px;
+    font-size: 13px;
+  }
+  .bookcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 16px;
+  }
+  .bookcase strong {
+    font-size: 14px;
+  }
+  .readBar {
+    gap: 2px;
+    justify-content: space-between;
+    padding: 6px 8px;
+  }
+  .readBar strong,
+  .readBar a span {
+    display: none;
+  }
+  .readBar .tocButton {
+    margin-right: auto;
+  }
+  .readingDesk {
+    padding: 0;
+  }
+  .readingDesk aside.expanded {
+    padding: 12px 20px;
+  }
+  .readingRoom {
+    background: var(--paper);
+  }
+  .paper {
+    border: none;
+    padding: 30px 6% 22px;
+    box-shadow: none;
+  }
+  .paper h1 {
+    margin: 12px 0 22px;
+  }
+  .pageNav button,
+  .pageNav a {
+    gap: 2px;
+    font-size: 13px;
+  }
+}

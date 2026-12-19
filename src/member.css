@@ -1,0 +1,691 @@
+dialog.invite {
+  width: min(94vw, 548px);
+  text-align: center;
+  border-radius: 20px;
+  box-shadow: 0 26px 85px #00132757;
+  background: var(--cream);
+}
+.invite::backdrop {
+  background: #0a112394;
+  backdrop-filter: blur(2px);
+}
+.invite img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.dismiss {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #fff;
+  color: #252a30;
+}
+.inviteCopy {
+  padding: 24px 30px 19px;
+}
+.invite h2 {
+  font-size: clamp(22px, 5.8vw, 32px);
+  letter-spacing: -1.2px;
+  color: var(--forest);
+  font-weight: 800;
+}
+.invite p {
+  max-width: 375px;
+  margin: 10px auto 18px;
+  font-size: 16px;
+  color: #3a312e;
+}
+.invite p b {
+  color: var(--brand);
+}
+.invite .primary {
+  font-size: 17px;
+  padding: 14px 48px;
+  border-radius: 100px;
+  gap: 12px;
+  box-shadow: 0 4px 0 var(--forest);
+}
+.later {
+  display: block;
+  margin: 18px auto 0;
+  color: #656161;
+  padding: 4px 10px;
+}
+.floatingGift {
+  position: fixed;
+  right: 17px;
+  bottom: 28px;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand);
+  z-index: 1;
+  background: #fff9ed;
+  padding: 8px 12px;
+  border: 1px solid #ffdfac;
+  border-radius: 14px;
+  box-shadow: 0 5px 22px #143e2733;
+}
+.floatingGift svg {
+  width: 30px;
+  height: 30px;
+  color: var(--brand);
+}
+.floatingGift:hover {
+  transform: translateY(-3px);
+}
+.play {
+  margin: 14px auto 24px;
+  width: min(100%, 1060px);
+  display: grid;
+  grid-template-columns: 47% 53%;
+  background: var(--forest);
+  color: #fff7db;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px #1324291f;
+  align-items: center;
+}
+.playArt img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  mask-image: linear-gradient(black 80%, transparent);
+}
+.playArt > div {
+  padding: 10px 36px 32px;
+}
+.playArt h1 {
+  font-size: 36px;
+  margin: 0 0 10px;
+  font-weight: 800;
+  letter-spacing: -1.3px;
+}
+.playArt p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+.playArt a,
+.playArt a span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.playArt a {
+  padding: 14px 18px;
+  border: 1px solid #ffffff4d;
+  border-radius: 12px;
+  color: #ffe3a4;
+}
+.playArt a span {
+  margin-left: auto;
+}
+.tabletop {
+  padding: 24px 34px;
+}
+.gameStatus {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.gameStatus button {
+  color: #ffdd97;
+  margin-left: auto;
+}
+.deck {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.deck button {
+  position: relative;
+  aspect-ratio: 0.87;
+  background: linear-gradient(135deg, #34784c, #124727);
+  border: 3px solid #ffe4ae;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #082617;
+  display: grid;
+  place-items: center;
+  color: #ffe2ae;
+}
+.deck button:after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #ffdc9c99;
+  border-radius: 6px;
+}
+.deck button:not(:disabled):hover {
+  transform: translateY(-3px);
+  background: #397b4c;
+}
+.deck button:disabled {
+  opacity: 1;
+}
+.deck button svg {
+  width: 47%;
+  height: auto;
+}
+.deck .revealed {
+  background: #fff9ed;
+}
+.deck .revealed:after {
+  display: none;
+}
+.deck .revealed span,
+.mascot {
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  background: url(/cards.webp) center / 300% 200%;
+}
+.deck .paired {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: #158569;
+  color: white;
+  width: 20px;
+  padding: 2px;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .deck .revealed {
+    animation: turn 0.18s ease-out;
+  }
+  @keyframes turn {
+    from {
+      transform: rotateY(85deg);
+    }
+    to {
+      transform: rotateY(0);
+    }
+  }
+}
+.win {
+  background: #fff9ed;
+  color: #182d30;
+  border-radius: 16px;
+  text-align: center;
+  padding: 24px;
+}
+.mascot {
+  max-width: 124px;
+  margin: 0 auto;
+  background-position: 50% 100%;
+}
+.win strong {
+  color: var(--brand);
+  font-size: 27px;
+  display: block;
+  margin-top: 10px;
+}
+.members {
+  display: grid;
+  grid-template-columns: minmax(220px, 25%) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  min-height: 65vh;
+}
+.members aside {
+  overflow: hidden;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.identity > span {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--mint);
+  color: var(--brand);
+  font-weight: 800;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+.identity small,
+.gameLink small {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+}
+.members aside nav {
+  padding: 8px;
+}
+.members aside nav > * {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  border-radius: 6px;
+  padding: 13px;
+  color: #484955;
+  white-space: nowrap;
+}
+.members aside nav > *:hover,
+.members aside nav [aria-current] {
+  color: var(--brand);
+  background: var(--mint);
+}
+.memberBody {
+  padding: 22px 28px;
+  min-height: 540px;
+  overflow-wrap: anywhere;
+}
+.memberBody h1 {
+  font-size: 22px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin: 0 0 18px;
+}
+.memberBody h3 {
+  margin: 24px 0 10px;
+}
+.memberBody p,
+.memberBody small,
+.access p {
+  color: #565964;
+  line-height: 1.65;
+}
+.memberBody .line,
+.memberBody .between,
+.memberBody .inline {
+  flex-wrap: wrap;
+}
+.memberBody .line div {
+  min-width: 90px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 22px 0;
+  gap: 10px;
+}
+.stats a {
+  text-align: center;
+  padding: 16px 6px;
+  background: var(--mint);
+  border-radius: 10px;
+}
+.stats strong {
+  display: block;
+  color: var(--brand);
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+.gameLink {
+  background: var(--forest);
+  display: flex;
+  align-items: center;
+  color: white;
+  gap: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gameLink img {
+  width: 34%;
+  max-height: 120px;
+  object-fit: cover;
+}
+.gameLink b {
+  font-size: 22px;
+  color: #fff0c3;
+}
+.gameLink small {
+  color: white;
+}
+.gameLink svg {
+  margin-left: auto;
+  margin-right: 20px;
+  color: white;
+}
+.memberForm {
+  max-width: 530px;
+  display: grid;
+  gap: 15px;
+  margin: 12px 0;
+}
+.memberForm label:not(.inline) {
+  display: grid;
+  gap: 7px;
+  font-weight: 500;
+}
+.memberForm input,
+.contact select {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 11px;
+  font: inherit;
+  font-weight: 400;
+  margin: 0;
+}
+.memberForm input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--brand);
+}
+.memberForm button {
+  justify-self: start;
+  min-width: 120px;
+}
+.access {
+  max-width: 480px;
+  width: 100%;
+  padding: 22px 32px;
+  margin: 12px auto;
+}
+.access button {
+  width: 100%;
+}
+.access .tabs {
+  justify-content: space-around;
+  font-size: 18px;
+  font-weight: 700;
+}
+.access > a {
+  margin-top: 12px;
+  color: #525563;
+}
+.address button:not(.danger) {
+  color: var(--brand);
+  font-size: 13px;
+}
+.defaultLabel {
+  background: #dcf6e9;
+  color: #087047;
+  font-weight: 500;
+  font-size: 12px;
+  margin-left: 8px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.history .between {
+  margin: 10px 0;
+}
+.history small {
+  font-size: 13px;
+}
+.pointsBox,
+.prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  background: #fff3df;
+  border-radius: 10px;
+  padding: 20px;
+}
+.pointsBox strong {
+  display: block;
+  font-size: 26px;
+  color: var(--ochre);
+}
+.prompt {
+  margin: 16px 0;
+  background: var(--mint);
+}
+.prompt div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.offers > div {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 6px;
+  border-radius: 12px;
+  border: 1px solid #eae2d6;
+}
+.offers svg {
+  color: var(--brand);
+}
+.offers strong {
+  font-size: 20px;
+}
+.offers button {
+  color: var(--brand);
+  margin-top: 6px;
+  padding: 8px 18px;
+}
+.positive {
+  color: #0d7845;
+}
+
+@media (max-width: 900px) {
+  .play {
+    grid-template-columns: 42% 58%;
+  }
+  .playArt > div {
+    padding: 15px 20px 22px;
+  }
+  .playArt h1 {
+    font-size: 28px;
+  }
+  .playArt p {
+    font-size: 14px;
+  }
+  .tabletop {
+    padding: 16px 20px;
+  }
+  .deck {
+    gap: 9px;
+  }
+  .memberBody {
+    padding: 16px;
+  }
+  .members {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .play {
+    grid-template-columns: 1fr;
+    max-width: 510px;
+    margin: 0 auto;
+  }
+  .playArt {
+    display: grid;
+    grid-template-columns: 34% 66%;
+    align-items: center;
+  }
+  .playArt img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 70%;
+    mask-image: linear-gradient(90deg, black 80%, transparent);
+  }
+  .playArt > div {
+    padding: 15px 12px;
+  }
+  .playArt h1 {
+    font-size: 24px;
+  }
+  .playArt p {
+    font-size: 12px;
+    margin: 0 0 7px;
+  }
+  .playArt a {
+    padding: 6px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .playArt a svg {
+    width: 15px;
+    height: 15px;
+  }
+  .tabletop {
+    padding: 10px 14px 22px;
+  }
+  .gameStatus {
+    font-size: 12px;
+    margin-bottom: 14px;
+    gap: 12px;
+  }
+  .deck button {
+    border-width: 2px;
+    border-radius: 9px;
+  }
+  .deck .paired {
+    width: 14px;
+  }
+  .members {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .identity {
+    padding: 10px 14px;
+  }
+  .identity > span {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  .members aside nav {
+    display: flex;
+    overflow: auto;
+    gap: 4px;
+  }
+  .members aside nav > * {
+    width: auto;
+    padding: 9px;
+    font-size: 13px;
+  }
+  .memberBody h1 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .memberBody {
+    min-height: 320px;
+    font-size: 13px;
+    padding: 14px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    margin: 14px 0;
+  }
+  .stats a {
+    padding: 10px;
+  }
+  .gameLink {
+    gap: 8px;
+  }
+  .gameLink b {
+    font-size: 16px;
+  }
+  .gameLink small {
+    font-size: 11px;
+  }
+  .gameLink svg {
+    margin-right: 5px;
+    width: 16px;
+  }
+  .gameLink img {
+    height: 86px;
+  }
+  .offers {
+    gap: 4px;
+  }
+  .offers strong {
+    font-size: 14px;
+  }
+  .offers button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .pointsBox {
+    padding: 12px;
+  }
+  .pointsBox strong {
+    font-size: 21px;
+  }
+  .pointsBox a {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .inviteCopy {
+    padding: 18px 16px 14px;
+  }
+  .invite p {
+    font-size: 14px;
+  }
+  .floatingGift {
+    right: 8px;
+    bottom: 14px;
+    font-size: 10px;
+    padding: 6px;
+  }
+  .floatingGift svg {
+    width: 24px;
+    height: 24px;
+  }
+  .access {
+    padding: 18px;
+  }
+  .memberForm input {
+    font-size: 16px;
+  }
+  .members aside nav a svg,
+  .members aside nav button svg {
+    display: none;
+  }
+}
+.compactAccount {
+  display: none;
+}
+.identity div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .members aside nav {
+    display: none;
+  }
+  .compactAccount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .compactAccount select {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    background: var(--mint);
+    color: var(--brand);
+    border-color: var(--edge-green);
+  }
+  .compactAccount button,
+  .compactAccount a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}

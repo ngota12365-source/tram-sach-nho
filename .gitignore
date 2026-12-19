@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.research/
+*.log
+.env
+.env.*
+src/payment-qr/
+.github/workflows/pages.yml
+docs/*
+!docs/tram-sach-nho.png
+!docs/catalog-sources.json
