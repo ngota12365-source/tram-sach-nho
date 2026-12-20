@@ -1011,7 +1011,31 @@ select {
     display: block;
   }
   .menu .compactLink {
-    padding: 11px;
+    padding: 13px 14px;
+    font-weight: 500;
+  }
+  .menu .popover {
+    max-height: calc(100dvh - 190px);
+    overflow-y: auto;
+  }
+  .menu .productToggle {
+    display: flex;
+    align-items: center;
+  }
+  .productToggle[aria-expanded="false"] + #productGroups {
+    display: none;
+  }
+  .productToggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  #productGroups {
+    background: var(--mint);
+    border-radius: 8px;
+    padding-left: 16px;
+  }
+  #productGroups button {
+    font-weight: 400;
+    min-height: 44px;
   }
   .actions button {
     font-size: 11px;

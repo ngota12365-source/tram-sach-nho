@@ -42,6 +42,7 @@ export function Brand() {
 export function Header({ count, browse, open, home, about, orders }) {
   const [q, setQ] = useState(''),
     [active, setActive] = useState('')
+  const menuOpen = active === 'menu' || active === 'categories'
   const ref = useRef()
   useEffect(() => {
     const close = (e) => {
@@ -97,29 +98,41 @@ export function Header({ count, browse, open, home, about, orders }) {
         <div className="menu">
           <button
             className="inline"
-            aria-label="Sản phẩm"
-            aria-expanded={active === 'menu'}
-            onClick={() => setActive(active === 'menu' ? '' : 'menu')}
+            aria-expanded={menuOpen}
+            onClick={() => setActive(menuOpen ? '' : 'menu')}
           >
-            <Menu />
+            <Menu aria-label="Menu" role="img" />
             <span>Sản phẩm</span>
             <ChevronDown size={16} />
           </button>
-          {active === 'menu' && (
-            <div className="popover">
+          {menuOpen && (
+            <nav className="popover" aria-label="Điều hướng chính">
               <a className="compactLink" href="#">
                 Trang chủ
               </a>
-              {groups.map((t) => (
-                <button key={t} onClick={() => browse(t)}>
-                  {t}
-                  <ChevronRight size={16} />
-                </button>
-              ))}
+              <button
+                className="compactLink productToggle"
+                aria-expanded={active === 'categories'}
+                aria-controls="productGroups"
+                onClick={(event) => {
+                  event.stopPropagation()
+                  setActive(active === 'categories' ? 'menu' : 'categories')
+                }}
+              >
+                Sản phẩm <ChevronDown size={18} />
+              </button>
+              <div id="productGroups">
+                {groups.map((t) => (
+                  <button key={t} onClick={() => browse(t)}>
+                    {t}
+                    <ChevronRight size={16} />
+                  </button>
+                ))}
+              </div>
               <a className="compactLink" href="#about">
                 Về chúng tôi
               </a>
-            </div>
+            </nav>
           )}
         </div>
         <a
