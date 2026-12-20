@@ -19,7 +19,7 @@ Chạy `npm ci` khi cài mới. Dùng `npm run dev -- --host 127.0.0.1 --port 41
 | Hồ sơ, sổ địa chỉ, đơn hàng, thư viện và ví mã | /#account | src/Account.jsx |
 | Lời mời, lật thẻ và đổi điểm | /#invite, /#game, /#rewards | src/Game.jsx |
 | Đọc thử và xác nhận đơn | Hộp thoại trong trang hiện tại | src/ShopDialog.jsx |
-| Thư viện và trang đọc | /#library và /#read=901 | src/Reader.jsx, src/access.js, src/stories.js |
+| Thư viện và trang đọc | #library và #read=2 | src/Reader.jsx, src/access.js, src/catalog.json |
 | Mã QR cho bản chạy cục bộ | /#payment-settings | src/PaymentQR.jsx |
 | Trạng thái trên trình duyệt | localStorage với khóa tram.* | src/main.jsx |
 | Sách, mức giá và nội dung đọc thử | 30 đầu sách | src/catalog.json, src/data.js |
@@ -28,7 +28,7 @@ Chân trang nhúng Google Maps theo địa chỉ 1000 Trần Hưng Đạo, Quy N
 
 Giá, khuyến mãi, danh sách xếp hạng và phí vận chuyển là dữ liệu minh họa. Tài khoản là hồ sơ khách cục bộ. Không có máy chủ xử lý đơn, xác thực, thanh toán thật hay bản toàn văn của sách thương mại. Dữ liệu liên hệ trong biểu mẫu không được lưu vào lịch sử đơn.
 
-Danh mục hiện tại sử dụng 30 đầu sách thuộc 5 nhóm trong tài liệu “Thông tin trang web.docx”. Mỗi sách có giá bản giấy và ebook riêng cùng hai chương đọc thử. Các ảnh gốc của tài liệu được lưu trong `public/catalog`. Bản đang dùng trên web được chỉ định tại `src/catalog.json`. Xem [nguồn ảnh bìa và độ phân giải](docs/catalog-sources.json) để đối chiếu với ảnh gốc. Logo Trạm Sách Nhỏ ghép biểu tượng nền trong suốt với chữ Lora. [Logo ngang PNG](docs/tram-sach-nho.png) dùng được ngoài trang web. Dữ liệu cũ trong `src/previousBooks.js` và `src/notes.js` giúp giữ lịch sử đơn hàng và thư viện của phiên bản trước.
+Danh mục hiện tại sử dụng 30 đầu sách thuộc 5 nhóm trong tài liệu “Thông tin trang web.docx”. Mỗi sách có giá bản giấy và ebook riêng cùng hai chương đọc thử. Các ảnh gốc của tài liệu được lưu trong `public/catalog`. Bản đang dùng trên web được chỉ định tại `src/catalog.json`. Xem [nguồn ảnh bìa và độ phân giải](docs/catalog-sources.json) để đối chiếu với ảnh gốc. Logo Trạm Sách Nhỏ ghép biểu tượng nền trong suốt với chữ Lora. [Logo ngang PNG](docs/tram-sach-nho.png) dùng được ngoài trang web. Dữ liệu cũ trong `src/previousBooks.js` giúp hiển thị lịch sử đơn hàng của phiên bản trước.
 
 Đơn chỉ chọn ebook yêu cầu họ tên và email. Đơn có sách giấy cần số điện thoại và địa chỉ. Phí giao hàng mẫu 25.000 đ, miễn từ 200.000 đ trước khi áp mã NOEL10. Mã giảm 10.000 đ cho đơn từ 100.000 đ. Tồn kho sách giấy lấy số mẫu trừ lượng đã đặt trên trình duyệt. Chọn sách trong giỏ chưa làm giảm tồn kho.
 
@@ -42,4 +42,4 @@ Trên bản chạy bằng Vite tại localhost hoặc 127.0.0.1, mở [Cài đ�
 
 Mã tĩnh giữ nguyên khi đổi số lượng hoặc áp mã giảm giá. Trang thanh toán hiển thị riêng số tiền và nội dung chuyển khoản. Bản demo không yêu cầu chuyển tiền và không xác minh giao dịch. Mọi đơn mới đều ở mục Đang chờ xử lý. Đơn có ebook hiển thị thời gian dự kiến 5 phút. Không có bộ đếm tự mở khóa hay máy chủ xét duyệt. Hủy đơn chờ sẽ trả lại tồn kho và mã thưởng.
 
-Tài khoản mẫu có sẵn ba truyện ngắn được viết và minh họa cho demo. Thư viện vẫn giữ các ghi chú của sách đã mở từ phiên bản cũ. Trang đọc lưu trang gần nhất, cỡ chữ, chế độ tối và dấu trang theo hồ sơ. Dữ liệu mô phỏng nằm ở phía trình duyệt, không dùng cho phân phối ebook có bản quyền.
+Thư viện chỉ dùng bản đọc mẫu trong danh mục 30 đầu sách. Tài khoản demo có sẵn Nhà giả kim, Tâm lý học về tiền, Đắc nhân tâm và đơn mẫu đã hoàn thành cho Dế Mèn phiêu lưu ký. Trang đọc lưu trang gần nhất, cỡ chữ, chế độ tối và dấu trang theo hồ sơ.

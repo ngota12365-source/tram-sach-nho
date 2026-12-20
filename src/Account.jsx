@@ -430,7 +430,9 @@ function Orders({ account, open }) {
                     </small>
                   </div>
                   {row.d ? (
-                    waiting || o.cancelled ? (
+                    !b.code ? (
+                      <span className="locked">Đã ngừng phát hành</span>
+                    ) : waiting || o.cancelled ? (
                       <span className="locked">
                         <LockKeyhole size={15} />
                         Chưa mở
