@@ -38,6 +38,8 @@ Lần đầu mở trang chủ có lời mời tham gia trò lật thẻ. Mở /#
 
 ## Mã QR và đơn chờ xử lý
 
+Để dùng VietQR theo từng đơn, đặt hai chuỗi VietQR tĩnh giải mã từ ảnh nhận tiền vào `src/payment-qr/recipients.json` với hai khóa `atm` và `momo` trước khi dựng web. Tệp cấu hình cục bộ được loại khỏi Git. Thông tin nhận tiền sẽ có trong bản dựng công khai. Trang thanh toán ưu tiên cấu hình này và tạo mã trên trình duyệt theo tổng tiền cuối cùng cùng nội dung TS kèm mã đơn. Website không tự đối soát giao dịch.
+
 Trên bản chạy bằng Vite tại localhost hoặc 127.0.0.1, mở [Cài đặt mã QR](http://127.0.0.1:4173/#payment-settings) để chọn ảnh nhận tiền MoMo và ATM. Dùng mã tĩnh không có số tiền cố định. Mỗi ảnh PNG, JPEG hoặc WebP tối đa 1,5 MB, lưu riêng cho trình duyệt và địa chỉ web hiện tại. Bản dựng phát hành không có trang cài đặt này. Nếu muốn đóng gói ảnh công khai cùng ứng dụng, đặt một ảnh cho mỗi phương thức trong `src/payment-qr/` với tên `momo.png` và `atm.png` trước khi chạy `npm run build`. Có thể dùng đuôi jpg, jpeg hoặc webp. Ảnh trong mã nguồn được ưu tiên.
 
 Mã tĩnh giữ nguyên khi đổi số lượng hoặc áp mã giảm giá. Trang thanh toán hiển thị riêng số tiền và nội dung chuyển khoản. Bản demo không yêu cầu chuyển tiền và không xác minh giao dịch. Mọi đơn mới đều ở mục Đang chờ xử lý. Đơn có ebook hiển thị thời gian dự kiến 5 phút. Không có bộ đếm tự mở khóa hay máy chủ xét duyệt. Hủy đơn chờ sẽ trả lại tồn kho và mã thưởng.

@@ -1,10 +1,15 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import QRCode from 'qrcode'
+import { paymentCode } from './vietqr'
 import { QrCode, Copy, Check, ArrowLeft } from 'lucide-react'
 import { money } from './data'
 
 export const canConfigure =
   import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(location.hostname)
 const labels = { momo: 'Ví MoMo', atm: 'ATM / Internet Banking' }
+const [recipients = {}] = Object.values(
+  import.meta.glob('./payment-qr/recipients.json', { eager: true, import: 'default' }),
+)
 const files = import.meta.glob('./payment-qr/*.{png,jpg,jpeg,webp}', {
   eager: true,
   query: '?url',
@@ -55,14 +60,33 @@ function Field({ label, value, display = value }) {
   )
 }
 export function PaymentQR({ method, total, orderId }) {
-  const [url, setUrl] = useState(() => source(method))
+  const original = recipients[method]
+  const [url, setUrl] = useState(() => original ? null : source(method))
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (!original) return
+    let active = true
+    async function generate() {
+      try {
+        const payload = paymentCode(original, total, orderId)
+        const image = await QRCode.toDataURL(payload, {
+          errorCorrectionLevel: 'M', margin: 4, scale: 12,
+        })
+        if (active) setUrl(image)
+      } catch {
+        if (active) setFailed(true)
+      }
+    }
+    generate()
+    return () => { active = false }
+  }, [original, total, orderId])
   return (
     <div className={'transfer ' + method} aria-live="polite">
       {url ? (
         <a
           href={url}
           download={
-            method +
+            method + '-' + orderId + '-' + total +
             '.' +
             (url.startsWith('data:')
               ? url.split(';')[0].split('/')[1]
@@ -72,14 +96,14 @@ export function PaymentQR({ method, total, orderId }) {
           <img
             alt={'Mã QR ' + labels[method]}
             src={url}
-            onError={() => setUrl(null)}
+            onError={() => { setFailed(true); setUrl(null) }}
           />
           Tải mã QR
         </a>
       ) : (
         <div className="missingQR">
           <QrCode size={40} />
-          Chưa có mã QR
+          {failed ? 'Không tạo được mã QR' : original ? 'Đang tạo mã QR…' : 'Chưa có mã QR'}
           <br />
           {labels[method]}
         </div>
@@ -91,11 +115,10 @@ export function PaymentQR({ method, total, orderId }) {
               (method === 'momo' ? 'MoMo' : 'ngân hàng')
             : 'Thanh toán thử qua ' + labels[method]}
         </strong>
-        <p>
-          {url
-            ? 'Đây là mã nhận tiền thật. Khi dùng bản demo, hãy bỏ qua bước chuyển tiền.'
-            : 'Bạn vẫn có thể xác nhận đặt hàng để thử quy trình.'}
-        </p>
+        {original && url && (
+          <p>Người nhận <b>VO THANH TRI</b> · Mã đã điền số tiền và nội dung đơn hàng.</p>
+        )}
+        {!url && (!original || failed) && <p>Bạn vẫn có thể xác nhận đặt hàng để thử quy trình.</p>}
         <Field label="Số tiền" value={total} display={money(total)} />
         <Field label="Nội dung chuyển khoản" value={'TS' + orderId} />
       </div>
@@ -107,6 +130,12 @@ function QRFile({ method }) {
   const [url, set] = useState(() => source(method))
   const [error, report] = useState('')
   const key = 'tram.qr.' + method
+  if (recipients[method]) return (
+    <section className="panel">
+      <h2>{labels[method]}</h2>
+      <p>Đã bật VietQR theo số tiền từng đơn hàng.</p>
+    </section>
+  )
   const fixed = Object.keys(files).some((path) =>
     path.startsWith('./payment-qr/' + method + '.'),
   )

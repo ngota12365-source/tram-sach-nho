@@ -353,7 +353,7 @@ function Delivery({ print, ebooks, fee, member, total, orderId }) {
         ))}
         {method < 2 && total > 0 && (
           <PaymentQR
-            key={method}
+            key={method + '-' + total + '-' + orderId}
             method={method === 0 ? 'momo' : 'atm'}
             total={total}
             orderId={orderId}
@@ -566,7 +566,7 @@ export function OrderPage({
       <div className="confirm">
         <div className="wrap">
           <small>
-            Bản demo chỉ ghi nhận đơn hàng. Bạn không cần chuyển tiền.
+            Đơn hàng sẽ ở trạng thái chờ xử lý sau khi xác nhận.
           </small>
           <div>
             Tổng số tiền<b>{money(total)}</b>
