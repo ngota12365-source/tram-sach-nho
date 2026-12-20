@@ -34,7 +34,7 @@ Danh mục hiện tại sử dụng 30 đầu sách thuộc 5 nhóm trong tài l
 
 Trình duyệt mới mở sẵn hồ sơ mẫu Nguyễn Minh Anh. Đăng xuất để tạo tài khoản khác hoặc chọn Dùng tài khoản mẫu để quay lại. Tài khoản đăng ký riêng có thể đổi mật khẩu. Dữ liệu demo nằm trong localStorage trên cùng trình duyệt và địa chỉ web, không có máy chủ xác thực hay đồng bộ thiết bị. Hồ sơ khách tách riêng với tài khoản mẫu.
 
-Lần đầu mở trang chủ có lời mời tham gia trò lật thẻ. Mở /#invite để xem lại. Mỗi ván ghép đủ sáu cặp được 50 điểm. Phiếu 10.000 đ, 25.000 đ và 40.000 đ lần lượt cần 50, 100, 150 điểm. Mã dùng một lần trên đơn đủ mệnh giá và không cộng dồn với NOEL10.
+Lời mời chơi lật thẻ tự hiện sau 3 giây trên trang chủ, một lần trong mỗi phiên của tab. Mở #invite để xem lại ngay. Mỗi ván ghép đủ sáu cặp được 50 điểm. Phiếu 10.000 đ, 25.000 đ và 40.000 đ lần lượt cần 50, 100, 150 điểm. Mã dùng một lần trên đơn đủ mệnh giá và không cộng dồn với NOEL10.
 
 ## Mã QR và đơn chờ xử lý
 

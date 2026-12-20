@@ -208,6 +208,7 @@ function App() {
           <Invitation
             key={hash}
             replay={hash === '#invite'}
+            blocked={!!modal}
             start={() => {
               location.hash = 'game'
             }}

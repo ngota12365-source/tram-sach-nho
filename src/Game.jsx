@@ -10,19 +10,33 @@ import {
 } from 'lucide-react'
 import { money } from './data'
 
-export function Invitation({ start, replay }) {
+const inviteKey = 'tram.noel.seen'
+let shownThisVisit = false
+
+export function Invitation({ start, replay, blocked }) {
   const ref = useRef()
   useEffect(() => {
-    try {
-      if (!replay && localStorage.getItem('tram.noel.seen')) return
-    } catch {}
+    if (blocked) return
+    if (!replay) {
+      if (shownThisVisit) return
+      try {
+        if (sessionStorage.getItem(inviteKey)) return
+      } catch {}
+    }
     const dialog = ref.current
-    dialog.showModal()
-    try {
-      localStorage.setItem('tram.noel.seen', 'yes')
-    } catch {}
-    return () => dialog.close()
-  }, [replay])
+    function show() {
+      dialog.showModal()
+      shownThisVisit = true
+      try {
+        sessionStorage.setItem(inviteKey, 'yes')
+      } catch {}
+    }
+    const timer = setTimeout(show, replay ? 0 : 3000)
+    return () => {
+      clearTimeout(timer)
+      dialog.close()
+    }
+  }, [replay, blocked])
   return (
     <dialog
       className="invite"
