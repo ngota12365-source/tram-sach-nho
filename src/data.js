@@ -1,31 +1,18 @@
 import catalog from './catalog.json'
 import { previousBooks } from './previousBooks'
 
+// Each book belongs to at most one promotion. Values are print discounts.
+const noelDiscounts = {
+  TN005: 25, VH006: 30, VH004: 40, KT003: 30, TL004: 10,
+  VH005: 35, TL002: 20, TH004: 15, TN002: 30, KT005: 20,
+}
+const flashDiscounts = {
+  VH001: 40, TN003: 25, KT001: 30, TL001: 20,
+  VH003: 15, TH001: 20, KT002: 25,
+}
 export const collections = {
-  'Flash Sale': [
-    'VH001',
-    'TN005',
-    'KT003',
-    'TL002',
-    'TH004',
-    'VH005',
-    'TN002',
-    'TH001',
-    'KT002',
-    'TL004',
-  ],
-  'Ưu đãi Noel': [
-    'TN005',
-    'VH006',
-    'VH004',
-    'KT003',
-    'TL004',
-    'VH005',
-    'TL002',
-    'TH004',
-    'TN002',
-    'KT005',
-  ],
+  'Flash Sale': Object.keys(flashDiscounts).filter(code => !(code in noelDiscounts)),
+  'Ưu đãi Noel': Object.keys(noelDiscounts),
   'Bestseller tháng': [
     'TN005',
     'VH005',
@@ -51,14 +38,9 @@ export const collections = {
     'TH006',
   ],
 }
-const printDiscounts = {
-  VH001: 40, TN005: 25, KT003: 30, TL002: 20, TH004: 15,
-  VH005: 35, TN002: 30, TH001: 20, KT002: 25, TL004: 10,
-  VH006: 30, VH004: 40, KT005: 20,
-}
 export const books = catalog.map((b, index) => {
   const rank = collections['Flash Sale'].indexOf(b.code)
-  const off = printDiscounts[b.code] ?? 0
+  const off = noelDiscounts[b.code] ?? flashDiscounts[b.code] ?? 0
   return {
     ...b,
     off,
@@ -69,7 +51,7 @@ export const books = catalog.map((b, index) => {
     stock: 5 + ((b.id * 7) % 32),
     sale: rank >= 0,
     noel: collections['Ưu đãi Noel'].includes(b.code),
-    sold: [82, 53, 67, 46, 38, 74, 28, 58, 35, 41][rank] || 10 + index * 3,
+    sold: [82, 53, 67, 46, 38, 58, 35][rank] || 10 + index * 3,
   }
 })
 // Only the order archive and existing libraries may reference discontinued titles.
