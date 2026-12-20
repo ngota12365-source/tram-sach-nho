@@ -21,7 +21,7 @@ export function About() {
         <div className="shopHero">
           <div>
             <h1>Về Trạm Sách Nhỏ</h1>
-            <p>Mở trang sách – Mở cả thế giới.</p>
+            <h2>Trao tri thức – Gửi yêu thương</h2>
           </div>
           <div className="shopIllustration" aria-hidden="true">
             <Sparkle size={32} />
@@ -32,7 +32,7 @@ export function About() {
         <div className="shopStory">
           <section>
             <h2>Giới thiệu thương hiệu</h2>
-            <p>Trạm Sách Nhỏ là tiệm sách trực tuyến hiện đại, nơi tuyển chọn những đầu sách giá trị thuộc đa dạng thể loại như Văn học, Kinh tế, Tâm lý - Kỹ năng sống, Sách thiếu nhi… Chúng tôi chăm chút từ chất lượng ấn phẩm chính hãng đến sự chỉn chu trong từng khâu đóng gói và phục vụ.</p>
+            <p>Trạm Sách Nhỏ là nơi tuyển chọn những đầu sách giá trị thuộc đa dạng thể loại như Văn học, Kinh tế, Tâm lý - Kỹ năng sống, Sách thiếu nhi… Chúng tôi chăm chút từ chất lượng ấn phẩm chính hãng đến sự chỉn chu trong từng khâu đóng gói và phục vụ.</p>
             <p>Với mong muốn đưa tri thức đến gần hơn với mọi người, Trạm Sách Nhỏ xây dựng không gian mua sắm trực tuyến tiện lợi, giúp khách hàng dễ dàng tìm kiếm, lựa chọn và đặt mua những cuốn sách phù hợp với nhu cầu.</p>
             <p>Chúng tôi không chỉ mang đến những sản phẩm sách đa dạng mà còn mong muốn lan tỏa văn hóa đọc, khuyến khích tinh thần học hỏi và khám phá những giá trị mới thông qua từng trang sách.</p>
           </section>
@@ -117,7 +117,7 @@ function ProjectTeam() {
       <div className="teamDetails">
         <span><b>Nhóm thực hiện:</b> NHÓM 06</span>
         <span><b>Môn học:</b> Thương mại điện tử</span>
-        <span><b>Giảng viên hướng dẫn:</b> Vũ Thị Nữ</span>
+        <span><b>Giảng viên hướng dẫn:</b> TS. Vũ Thị Nữ</span>
       </div>
       <ol>
         {members.map((name) => <li key={name}>{name}</li>)}

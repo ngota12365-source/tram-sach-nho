@@ -41,9 +41,10 @@
   font-size: clamp(32px, 4.35vw, 60px);
   letter-spacing: -.035em;
 }
-.shopHero p {
-  font: italic clamp(18px, 2vw, 26px)/1.45 Lora, serif;
-  margin-top: 12px;
+.aboutShop .shopHero h2 {
+  color: inherit;
+  font: 700 clamp(18px, 2vw, 26px)/1.45 Lora, serif;
+  margin: 12px 0 0;
 }
 .shopIllustration {
   width: 29%;
@@ -288,7 +289,7 @@
     gap: 23px;
     text-align: center;
   }
-  .shopHero p {
+  .aboutShop .shopHero h2 {
     font-size: 16px;
     margin-top: 6px;
   }
