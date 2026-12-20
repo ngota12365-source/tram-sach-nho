@@ -179,6 +179,7 @@ function Lines({ cart, setCart, orders, open, readonly = false }) {
                   </small>
                   <span>
                     <b>{money(price(item))}</b>{' '}
+                    {!item.d && b.off > 0 && <del>{money(b.listPrice)}</del>}
                   </span>
                 </span>
               </button>

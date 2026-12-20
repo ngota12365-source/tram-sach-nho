@@ -27,6 +27,8 @@ import '@fontsource/lora/700.css'
 import './reading.css'
 import './noel.css'
 import './shopInfo.css'
+import { Shopping } from './Shopping'
+import './shopping.css'
 
 function App() {
   const [hash, setHash] = useState(location.hash)
@@ -157,6 +159,7 @@ function App() {
         orders={orders}
         count={cart.reduce((n, item) => n + item.qty, 0)}
       />
+      <Shopping {...{cart, setCart, orders, owned, pending, close, page}}>
       <main className="wrap">
         {page === 'about' ? (
           <About />
@@ -222,11 +225,14 @@ function App() {
           {...{
             ...modal,
             ...common,
+            owned,
+            pending,
             close,
             ...shopping,
           }}
         />
       )}
+      </Shopping>
     </>
   )
 }

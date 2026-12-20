@@ -3,7 +3,6 @@ import React, { useState } from 'react'
 import {
   BookOpen,
   Heart,
-  ShoppingCart,
   ChevronRight,
   Truck,
   MonitorSmartphone,
@@ -11,6 +10,7 @@ import {
 import { money, books, remaining } from './data'
 import { Card, Crumbs, FS, Clock } from './Store'
 import { Stepper } from './ShopDialog'
+import { BookPrice, CartAction } from './Shopping'
 
 export function Product({
   b,
@@ -20,7 +20,6 @@ export function Product({
   pending,
   orders,
   cart,
-  setCart,
   saved,
   setSaved,
   browse,
@@ -40,20 +39,6 @@ export function Product({
         Number(y.category === b.category) - Number(x.category === b.category),
     )
     .slice(0, 5)
-  function add() {
-    if (exceeds) return
-    const item = cart.find((row) => row.id === b.id && row.d === d)
-    setCart(
-      item
-        ? cart.map((row) =>
-            row === item
-              ? { ...row, checked: true, qty: d ? 1 : qty + item.qty }
-              : row,
-          )
-        : [...cart, { id: b.id, d, qty: d ? 1 : qty }],
-    )
-    open('cart')
-  }
   const sample = !b.printOnly && (
     <button
       className="inline accent sample"
@@ -65,10 +50,7 @@ export function Product({
   )
   const controls = !(d && (has || waiting)) && (
     <div className="buy">
-      <button className="secondary accent" disabled={exceeds} onClick={add}>
-        <ShoppingCart size={18} />
-        Thêm vào giỏ hàng
-      </button>
+      <CartAction b={b} digital={d} qty={qty} disabled={exceeds} />
       <button
         className="primary"
         disabled={!d && (!stock || qty > stock)}
@@ -133,12 +115,7 @@ export function Product({
               <b>{d ? 'Ebook' : b.fields['Hình thức'] || 'Sách giấy'}</b>
             </span>
           </div>
-          <div className="price">
-            <b>{money(d ? b.digital : b.price)}</b>
-            {d && (
-              <em>Tiết kiệm {money(b.price - b.digital)} so với sách giấy</em>
-            )}
-          </div>
+          <BookPrice b={b} digital={d} compare />
           {b.sale && !d && (
             <div className="offer">
               <FS />

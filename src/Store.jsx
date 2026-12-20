@@ -1,4 +1,6 @@
 import { Baubles, Lights, Pines } from './Noel'
+import { Eye } from 'lucide-react'
+import { BookPrice, CartAction } from './Shopping'
 import React, { useState, useEffect, useRef } from 'react'
 import {
   Bell,
@@ -326,16 +328,15 @@ export function FS() {
 }
 export function Card({ b, open, digital = false, flash = false }) {
   return (
-    <button className="card" onClick={() => open('book', b, digital)}>
+    <article className="card">
+      <button className="bookLink" onClick={() => open('book', b, digital)}>
       <img src={b.cover} alt="" />
       <span className="title">
         {!digital && b.sale && <FS />}
         {digital && <span className="tag">Ebook</span>}
         {b.title}
       </span>
-      <span className="price">
-        <b>{money(digital ? b.digital : b.price)}</b>
-      </span>
+      <BookPrice b={b} digital={digital} />
       <small className="otherPrice">
         {digital ? 'Sách giấy' : 'Ebook'} {money(digital ? b.price : b.digital)}
       </small>
@@ -344,7 +345,15 @@ export function Card({ b, open, digital = false, flash = false }) {
           Đã bán {b.sold}
         </span>
       )}
-    </button>
+      </button>
+      <div className="quickTools">
+        <button aria-label={'Xem nhanh ' + b.title} data-label="Xem nhanh"
+          onClick={() => open('quick', b, digital)}>
+          <Eye size={18} />
+        </button>
+        <CartAction b={b} digital={digital} compact />
+      </div>
+    </article>
   )
 }
 function Flash({ open, browse }) {

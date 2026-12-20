@@ -1,6 +1,7 @@
 import { pendingLabel, timing } from './access'
 import React, { useEffect, useRef } from 'react'
 import { X, Minus, Plus, Clock3 } from 'lucide-react'
+import { QuickView } from './Shopping'
 
 import { money, shippingThreshold, shippingFee } from './data'
 
@@ -68,11 +69,13 @@ export function ShopDialog(props) {
     library: 'Thư viện của tôi',
 
     sample: 'Đọc thử',
+    quick: 'Xem nhanh',
     success: 'Đặt hàng thành công',
   }
   const ebooks = orders[0]?.cart.some((i) => i.d)
   return (
     <dialog
+      className={view === 'quick' ? 'quickDialog' : undefined}
       ref={ref}
       onCancel={close}
       onClick={(e) => {
@@ -87,7 +90,9 @@ export function ShopDialog(props) {
             <X />
           </button>
         </div>
-        {view === 'sample' ? (
+        {view === 'quick' ? (
+          <QuickView {...props} Stepper={Stepper} />
+        ) : view === 'sample' ? (
           <Sample {...props} />
         ) : view === 'success' ? (
           <div className="empty">

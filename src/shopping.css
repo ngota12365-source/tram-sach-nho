@@ -1,0 +1,90 @@
+.card {position:relative}
+.bookLink {
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  width:100%;text-align:left;font-weight:400;flex:1;
+}
+.bookLink .price {gap:5px}
+.bookLink .price del {font-size:11px}
+.bookLink .bar {margin-top:auto}
+.quickTools {
+  position:absolute;right:7px;top:10px;display:grid;gap:6px;
+}
+.quickTools button,.contactFloat button {
+  display:grid;place-items:center;border-radius:50%;background:white;
+  color:var(--brand);width:34px;height:34px;position:relative;
+  box-shadow:0 2px 9px #12351e30;border:1px solid var(--border);
+}
+.quickTools .quickCart,.quickTools button:hover,.contactFloat button {
+  background:var(--brand);color:white;
+}
+.quickTools button::before {
+  content:attr(data-label);position:absolute;right:calc(100% + 5px);
+  background:var(--forest);color:white;border-radius:6px;
+  padding:6px 8px;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity .15s;font-size:12px;
+}
+.quickTools button:is(:hover,:focus-visible)::before {opacity:1}
+.quickTools .quickCart:hover {background:var(--forest)}
+.quickDialog {width:min(94vw,850px)}
+.quickBook {
+  display:grid;grid-template-columns:34% minmax(0,1fr);gap:26px;
+  align-items:center;line-height:1.55;
+}
+.quickBook .cover {max-height:360px}
+.quickBook h2 {font:700 24px/1.25 Lora,serif;color:var(--forest);margin:6px 0}
+.quickBook small {color:var(--ochre)}
+.quickBook p {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  overflow:hidden;margin:12px 0 18px;
+}
+.quickBook .price {margin-top:12px}
+.quickBook .price b {font-size:23px}
+.quickQty {margin:14px 0;min-height:34px}
+.quickBook .buy {display:grid;grid-template-columns:1.3fr 1fr}
+.contactFloat {
+  position:fixed;bottom:26px;right:18px;z-index:4;
+  display:flex;align-items:flex-end;flex-direction:column;gap:10px;
+}
+body:has(.floatingGift) .contactFloat {bottom:108px}
+body:has(.payment,.cartlayout) .contactFloat {bottom:128px}
+.contactFloat button {width:48px;height:48px;border:2px solid var(--cream)}
+.contactFloat nav {
+  background:white;border:1px solid var(--border);padding:6px;
+  box-shadow:0 5px 30px #103f252b;border-radius:14px;
+}
+.contactFloat a {
+  display:flex;align-items:center;gap:12px;color:var(--brand);
+  font-weight:700;padding:12px;border-radius:8px;
+}
+.contactFloat a:hover {background:var(--mint)}
+.flyingBook {position:fixed;top:0;left:0;width:36px;z-index:20;pointer-events:none}
+.cartToast {
+  position:fixed;top:15px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:12px;z-index:21;
+  max-width:94vw;width:max-content;background:var(--forest);color:white;
+  padding:13px 17px;border-radius:12px;box-shadow:0 8px 30px #12351e38;
+}
+.cartToast small {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40vw}
+.cartToast svg {flex:none}
+.cartToast a,.cartToast button {color:var(--honey);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  .cartToast {animation:toast .24s ease-out}
+  @keyframes toast {from {opacity:0;transform:translate(-50%,-16px)}}
+  .quickDialog[open] {animation:show .22s ease-out}
+}
+@media(max-width:700px){
+  .quickBook {grid-template-columns:1fr;gap:12px;font-size:13px}
+  .quickBook .cover {max-height:18dvh}
+  .quickBook h2 {font-size:19px}
+  .quickBook .buy button {padding:10px 5px;font-size:12px}
+  .quickBook p {-webkit-line-clamp:2}
+  .quickDialog .inside {padding:15px}
+  .quickDialog .top {margin-bottom:12px;padding-bottom:9px}
+  .contactFloat {right:8px;bottom:16px}
+  .contactFloat button {width:42px;height:42px}
+  body:has(.floatingGift) .contactFloat {bottom:80px}
+  .cartToast {gap:7px;font-size:12px;padding:11px}
+  .quickTools {right:4px;top:6px}
+  .quickTools button {width:31px;height:31px}
+  .quickTools button::before {font-size:10px;padding:5px}
+}

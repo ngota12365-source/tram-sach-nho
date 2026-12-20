@@ -51,10 +51,18 @@ export const collections = {
     'TH006',
   ],
 }
+const flashDiscounts = {
+  VH001: 40, TN005: 25, KT003: 30, TL002: 20, TH004: 15,
+  VH005: 35, TN002: 30, TH001: 20, KT002: 25, TL004: 10,
+}
 export const books = catalog.map((b, index) => {
   const rank = collections['Flash Sale'].indexOf(b.code)
+  const off = flashDiscounts[b.code] ?? 0
   return {
     ...b,
+    off,
+    listPrice: b.price,
+    price: Math.round(b.price * (100 - off) / 100),
     cover: '.' + b.cover,
     author: b.fields['Tác giả'],
     stock: 5 + ((b.id * 7) % 32),
