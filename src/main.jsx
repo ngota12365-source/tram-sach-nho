@@ -20,6 +20,7 @@ import './order.css'
 import { pages, useMembers } from './members'
 import { Invitation, Game } from './Game'
 import { AccountPage } from './Account'
+import { Admin } from './Admin'
 import { Gift } from 'lucide-react'
 import './member.css'
 import '@fontsource/lora/400.css'
@@ -132,9 +133,10 @@ function App() {
   const { owned, pending } = accessFor(state.id, orders)
   useEffect(() => {
     document.title =
-      (pageTitle || current?.title || name || 'Sách giấy & Ebook') +
+      (page === 'admin' ? 'Duyệt đơn hàng' : pageTitle || current?.title || name || 'Sách giấy & Ebook') +
       ' | Trạm Sách Nhỏ'
-  }, [pageTitle, current, name])
+  }, [pageTitle, current, name, page])
+  if (page === 'admin') return <Admin account={account} />
   if (params.has('read'))
     return (
       <Reader

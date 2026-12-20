@@ -38,6 +38,8 @@ Lời mời chơi lật thẻ tự hiện sau 3 giây trên trang chủ, một l
 
 ## Mã QR và đơn chờ xử lý
 
+Mở [Admin demo](https://ngota12365-source.github.io/tram-sach-nho/#admin) ở tab khác trong cùng trình duyệt, chọn đăng nhập mẫu và duyệt đơn. Đây là vai trò mô phỏng, không có xác thực máy chủ hay đồng bộ giữa các thiết bị. Đơn chỉ có ebook chuyển sang Hoàn thành. Đơn có sách giấy chuyển sang Đang chờ vận chuyển và dự kiến giao sau 3 ngày kể từ ngày đặt. Ebook trong cả hai loại đơn đều được mở khi duyệt.
+
 Để dùng VietQR theo từng đơn, đặt hai chuỗi VietQR tĩnh giải mã từ ảnh nhận tiền vào `src/payment-qr/recipients.json` với hai khóa `atm` và `momo` trước khi dựng web. Tệp cấu hình cục bộ được loại khỏi Git. Thông tin nhận tiền sẽ có trong bản dựng công khai. Trang thanh toán ưu tiên cấu hình này và tạo mã trên trình duyệt theo tổng tiền cuối cùng cùng nội dung TS kèm mã đơn. Website không tự đối soát giao dịch.
 
 Trên bản chạy bằng Vite tại localhost hoặc 127.0.0.1, mở [Cài đặt mã QR](http://127.0.0.1:4173/#payment-settings) để chọn ảnh nhận tiền MoMo và ATM. Dùng mã tĩnh không có số tiền cố định. Mỗi ảnh PNG, JPEG hoặc WebP tối đa 1,5 MB, lưu riêng cho trình duyệt và địa chỉ web hiện tại. Bản dựng phát hành không có trang cài đặt này. Nếu muốn đóng gói ảnh công khai cùng ứng dụng, đặt một ảnh cho mỗi phương thức trong `src/payment-qr/` với tên `momo.png` và `atm.png` trước khi chạy `npm run build`. Có thể dùng đuôi jpg, jpeg hoặc webp. Ảnh trong mã nguồn được ưu tiên.

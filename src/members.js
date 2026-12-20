@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { pendingLabel, shippingLabel, status } from './access'
 
 const storageKey = 'tram.customers.v1'
 function read(key, fallback) {
@@ -65,7 +66,20 @@ function initial() {
 export function useMembers() {
   const [db, save] = useState(initial)
   const [failed, setFailed] = useState(false)
+  const received = useRef(null)
   useEffect(() => {
+    function sync(event) {
+      if (event.key !== storageKey || !event.newValue) return
+      const next = read(storageKey, null)
+      if (!next?.people?.[next.active]) return
+      received.current = next
+      save(next)
+    }
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
+  useEffect(() => {
+    if (db === received.current) return
     try {
       localStorage.setItem(storageKey, JSON.stringify(db))
       setFailed(false)
@@ -75,6 +89,17 @@ export function useMembers() {
   }, [db])
   const id = db.active
   const member = db.people[id]
+  function approveOrder(owner, orderId) {
+    save(prev => {
+      const customer = prev.people[owner]
+      if (!customer) return prev
+      const order = customer.orders.find(o => o.id === orderId)
+      if (!order || status(order) !== pendingLabel) return prev
+      const next = order.cart.some(row => !row.d) ? shippingLabel : 'Hoàn thành'
+      const orders = customer.orders.map(o => o === order ? { ...o, status: next } : o)
+      return { ...prev, people: { ...prev.people, [owner]: { ...customer, orders } } }
+    })
+  }
   function update(patch) {
     save((prev) => {
       const old = prev.people[id]
@@ -103,6 +128,7 @@ export function useMembers() {
     member,
     id,
     people: db.people,
+    approveOrder,
     update,
     switchTo,
     points,

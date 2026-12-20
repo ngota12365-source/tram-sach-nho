@@ -1,5 +1,5 @@
 import { Baubles } from './Noel'
-import { status, pendingLabel, timing, editions } from './access'
+import { status, pendingLabel, shippingLabel, deliveryDate, timing, editions } from './access'
 import { previousBooks } from './previousBooks'
 import { LockKeyhole, ArrowRight } from 'lucide-react'
 import React, { useState } from 'react'
@@ -123,6 +123,7 @@ function Access({ account, page }) {
         >
           Dùng tài khoản mẫu
         </button>
+        <a className="secondary accent" href="#admin">Admin demo · Duyệt đơn hàng</a>
       </form>
       <a className="inline" href="#account">
         <ChevronLeft size={16} />
@@ -393,6 +394,7 @@ function Orders({ account, open }) {
       >
         <option value="">Tất cả đơn hàng</option>
         <option>{pendingLabel}</option>
+        <option>{shippingLabel}</option>
         <option>Đang xử lý</option>
         <option>Hoàn thành</option>
         <option>Đã hủy</option>
@@ -417,6 +419,9 @@ function Orders({ account, open }) {
             </small>
             {waiting && o.cart.some((i) => i.d) && (
               <p className="waitNotice">{timing}</p>
+            )}
+            {!o.cancelled && status(o) !== 'Hoàn thành' && o.cart.some(row => !row.d) && (
+              <p>Dự kiến nhận hàng: <b>{deliveryDate(o.createdAt || o.id)}</b></p>
             )}
             {o.cart.map((row) => {
               const b = inventory.find((b) => b.id === row.id)
@@ -465,6 +470,8 @@ function Orders({ account, open }) {
                 <button className="danger" onClick={() => setConfirm(o.id)}>
                   Hủy đơn
                 </button>
+              ) : status(o) === shippingLabel ? (
+                <span>Chờ bàn giao cho đơn vị vận chuyển</span>
               ) : status(o) === 'Đang xử lý' ? (
                 <div className="inline">
                   {!o.cart.some((i) => i.d) && (
@@ -485,7 +492,7 @@ function Orders({ account, open }) {
                 )
               )}
             </div>
-            {confirm === o.id && (
+            {(waiting || status(o) === 'Đang xử lý') && confirm === o.id && (
               <div className="prompt">
                 Hủy đơn TS{o.id}?
                 <div>
@@ -723,6 +730,9 @@ export function AccountPage(props) {
           {pages[active]}
           <Baubles />
         </h1>
+        {(active === 'account' || active === 'orders') && (
+          <a className="adminEntry" href="#admin">Admin demo · Duyệt đơn hàng</a>
+        )}
         {active === 'account' && (
           <>
             {guest ? (

@@ -1,0 +1,24 @@
+.adminPage.wrap {max-width:900px;padding:28px 0 60px;line-height:1.6}
+.adminPage .between {flex-wrap:wrap;gap:12px}
+.adminPage h1 {margin:4px 0;font:700 clamp(23px,4vw,32px) Lora,serif}
+.adminHeading {background:var(--forest);color:white;border-radius:14px;padding:24px}
+.adminHeading small,.adminHeading button {color:var(--honey)}
+.adminLogin,.adminEmpty {text-align:center;padding:44px 20px;color:var(--forest)}
+.adminLogin {max-width:490px;justify-self:center;margin:6vh auto}
+.adminLogin p {margin:14px auto 24px}
+.adminOrder {padding:22px;border:1px solid var(--border)}
+.adminOrder h2 {color:var(--brand);margin-top:4px}
+.adminItem {display:flex;align-items:center;gap:12px;margin:14px 0;padding-top:14px;border-top:1px solid var(--border)}
+.adminItem img {width:46px;height:60px;object-fit:contain}
+.adminItem small {display:block}
+.adminConfirm,.adminResult,.adminEntry {border-radius:10px;padding:14px;background:var(--mint);color:var(--forest)}
+.adminConfirm {margin-top:16px}
+.adminConfirm .inline {margin-top:10px;flex-wrap:wrap}
+.adminResult {display:flex;align-items:center;gap:10px}
+.adminEntry {display:block;margin:14px 0;font-weight:700}
+@media(max-width:600px){
+  .adminPage.wrap {width:92%}
+  .adminOrder,.adminHeading {padding:16px}
+  .adminPage .wordmark {font-size:17px}
+  .adminPage .inline {font-size:13px}
+}

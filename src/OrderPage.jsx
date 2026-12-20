@@ -1,4 +1,4 @@
-import { pendingLabel, timing } from './access'
+import { pendingLabel, timing, deliveryDate } from './access'
 import { PaymentQR } from './PaymentQR'
 import React, { useState } from 'react'
 import {
@@ -328,6 +328,9 @@ function Delivery({ print, ebooks, fee, member, total, orderId }) {
             <Truck />
             Giao hàng tiêu chuẩn <b>{fee ? money(fee) : 'Miễn phí'}</b>
           </label>
+          <p className="shippingHint">
+            <span>Dự kiến nhận hàng: <b>{deliveryDate(orderId)}</b> (sau 3 ngày)</span>
+          </p>
         </section>
       )}
       <section className="panel">
