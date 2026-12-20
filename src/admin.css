@@ -11,11 +11,10 @@
 .adminItem {display:flex;align-items:center;gap:12px;margin:14px 0;padding-top:14px;border-top:1px solid var(--border)}
 .adminItem img {width:46px;height:60px;object-fit:contain}
 .adminItem small {display:block}
-.adminConfirm,.adminResult,.adminEntry {border-radius:10px;padding:14px;background:var(--mint);color:var(--forest)}
+.adminConfirm,.adminResult {border-radius:10px;padding:14px;background:var(--mint);color:var(--forest)}
 .adminConfirm {margin-top:16px}
 .adminConfirm .inline {margin-top:10px;flex-wrap:wrap}
 .adminResult {display:flex;align-items:center;gap:10px}
-.adminEntry {display:block;margin:14px 0;font-weight:700}
 @media(max-width:600px){
   .adminPage.wrap {width:92%}
   .adminOrder,.adminHeading {padding:16px}

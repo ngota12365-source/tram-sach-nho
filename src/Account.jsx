@@ -123,7 +123,9 @@ function Access({ account, page }) {
         >
           Dùng tài khoản mẫu
         </button>
-        <a className="secondary accent" href="#admin">Admin demo · Duyệt đơn hàng</a>
+        {!register && (
+          <a className="secondary accent" href="#admin">Admin demo · Duyệt đơn hàng</a>
+        )}
       </form>
       <a className="inline" href="#account">
         <ChevronLeft size={16} />
@@ -730,9 +732,6 @@ export function AccountPage(props) {
           {pages[active]}
           <Baubles />
         </h1>
-        {(active === 'account' || active === 'orders') && (
-          <a className="adminEntry" href="#admin">Admin demo · Duyệt đơn hàng</a>
-        )}
         {active === 'account' && (
           <>
             {guest ? (

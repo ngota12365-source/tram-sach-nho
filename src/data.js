@@ -51,13 +51,14 @@ export const collections = {
     'TH006',
   ],
 }
-const flashDiscounts = {
+const printDiscounts = {
   VH001: 40, TN005: 25, KT003: 30, TL002: 20, TH004: 15,
   VH005: 35, TN002: 30, TH001: 20, KT002: 25, TL004: 10,
+  VH006: 30, VH004: 40, KT005: 20,
 }
 export const books = catalog.map((b, index) => {
   const rank = collections['Flash Sale'].indexOf(b.code)
-  const off = flashDiscounts[b.code] ?? 0
+  const off = printDiscounts[b.code] ?? 0
   return {
     ...b,
     off,
@@ -67,6 +68,7 @@ export const books = catalog.map((b, index) => {
     author: b.fields['Tác giả'],
     stock: 5 + ((b.id * 7) % 32),
     sale: rank >= 0,
+    noel: collections['Ưu đãi Noel'].includes(b.code),
     sold: [82, 53, 67, 46, 38, 74, 28, 58, 35, 41][rank] || 10 + index * 3,
   }
 })

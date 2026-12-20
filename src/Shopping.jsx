@@ -9,7 +9,7 @@ export function BookPrice({ b, digital, compare }) {
     <span className="price">
       <b>{money(digital ? b.digital : b.price)}</b>
       {!digital && b.off > 0 && <>
-        <em>−{b.off}%</em><del>{money(b.listPrice)}</del>
+        <em>{b.noel && 'Noel '}−{b.off}%</em><del>{money(b.listPrice)}</del>
       </>}
       {compare && digital && b.price > b.digital &&
         <em>Tiết kiệm {money(b.price - b.digital)} so với sách giấy</em>}
