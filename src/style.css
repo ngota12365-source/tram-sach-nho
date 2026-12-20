@@ -152,6 +152,9 @@ input {
   gap: 3px;
   font-size: 13px;
 }
+.actions > button {
+  position: relative;
+}
 .actions b,
 .card i {
   position: absolute;
@@ -163,6 +166,13 @@ input {
   font-size: 11px;
   border-radius: 6px;
   font-style: normal;
+}
+.actions b {
+  top: -9px;
+  right: auto;
+  left: calc(50% + 13px);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .popover {
   position: absolute;
@@ -1087,9 +1097,6 @@ select {
   }
   .actions span {
     display: none;
-  }
-  .actions b {
-    right: -9px;
   }
   .search {
     grid-column: 2/4;
