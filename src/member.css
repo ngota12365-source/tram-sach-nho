@@ -419,12 +419,6 @@ dialog.invite {
   padding: 3px 8px;
   border-radius: 4px;
 }
-.history .between {
-  margin: 10px 0;
-}
-.history small {
-  font-size: 13px;
-}
 .pointsBox,
 .prompt {
   display: flex;

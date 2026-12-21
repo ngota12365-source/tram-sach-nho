@@ -4,6 +4,7 @@ import { previousBooks } from './previousBooks'
 import { LockKeyhole, ArrowRight } from 'lucide-react'
 import React, { useState } from 'react'
 import {
+  ReceiptText, CircleCheck, CircleX, Clock3, Truck, Wallet, CreditCard, Banknote, ShoppingCart, LockKeyholeOpen,
   UserRound,
   MapPin,
   Package,
@@ -353,6 +354,15 @@ function Addresses({ account }) {
     </>
   )
 }
+const orderStates = {
+  '': ['Tất cả'],
+  [pendingLabel]: ['Chờ xử lý', Clock3, 'pendingOrder'],
+  [shippingLabel]: ['Chờ vận chuyển', Truck, 'shippingOrder'],
+  'Đang xử lý': ['Đang xử lý', Clock3, 'pendingOrder'],
+  'Hoàn thành': ['Hoàn thành', CircleCheck, 'doneOrder'],
+  'Đã hủy': ['Đã hủy', CircleX, 'cancelledOrder'],
+}
+
 function Orders({ account, open }) {
   const {
     member: { orders, cart },
@@ -389,133 +399,105 @@ function Orders({ account, open }) {
     update({ cart: next })
     open('cart')
   }
-  const list = orders.filter((o) => !filter || status(o) === filter)
+  const list = orders.filter(o => !filter || status(o) === filter)
   return (
     <>
-      <select
-        aria-label="Trạng thái đơn hàng"
-        value={filter}
-        onChange={(e) => setFilter(e.target.value)}
-      >
-        <option value="">Tất cả đơn hàng</option>
-        <option>{pendingLabel}</option>
-        <option>{shippingLabel}</option>
-        <option>Đang xử lý</option>
-        <option>Hoàn thành</option>
-        <option>Đã hủy</option>
-      </select>
+      <div className="orderFilters" role="group" aria-label="Lọc theo trạng thái đơn hàng">
+        {Object.entries(orderStates).map(([value, [label]]) => {
+          const count = value ? orders.filter(o => status(o) === value).length : orders.length
+          if (value === 'Đang xử lý' && !count && filter !== value) return null
+          return (
+            <button key={value} aria-pressed={filter === value} onClick={e => {
+              setFilter(value)
+              setConfirm(null)
+              e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+            }}>
+              {label}{count > 0 && ' (' + count + ')'}
+            </button>
+          )
+        })}
+      </div>
       {error && <p role="alert">{error}</p>}
       {account.sync !== 'ready' && <p role="status">{account.sync === 'error' ? 'Lỗi đồng bộ. Vui lòng tải lại trang.' : 'Đang đồng bộ đơn hàng…'}</p>}
-      {account.sync === 'ready' && !list.length && <p>Chưa có đơn hàng phù hợp.</p>}
-      {list.map((o) => {
-        const waiting = status(o) === pendingLabel
-        const print = o.cart.filter(
-          (row) =>
-            !row.d &&
-            books.some((b) => b.id === row.id && remaining(b, orders) > 0),
-        )
+      {account.sync === 'ready' && !list.length && <div className="orderEmpty" role="status"><Package size={34}/>Chưa có đơn hàng phù hợp.</div>}
+      {list.map(o => {
+        const state = status(o)
+        const [, Icon, tone] = orderStates[state] || orderStates[pendingLabel]
+        const waiting = state === pendingLabel
+        const cancelled = state === 'Đã hủy'
+        const date = new Date(o.createdAt || o.id)
+        const hasPaper = o.cart.some(r => !r.d)
+        const hasEbook = o.cart.some(r => r.d)
+        const print = o.cart.filter(r => !r.d && books.some(b => b.id === r.id && remaining(b, orders) > 0))
+        const Payment = o.payment?.includes('MoMo') ? Wallet : o.payment?.includes('ATM') ? CreditCard : Banknote
+        const single = o.cart.length === 1
+        const readable = row => row.d && !waiting && !cancelled && inventory.find(b => b.id === row.id && b.code)
+        const read = book => <button className="orderAction readNow" onClick={() => open('reader', book)}><BookOpen size={18}/>Đọc sách</button>
         return (
-          <div className="history" key={o.id}>
-            <div className="between">
-              <strong>TS{o.id}</strong>
-              <span className="accent">{status(o)}</span>
+          <article className="history" key={o.key || o.id} aria-label={'Đơn TS' + o.id}>
+            <div className="orderHead">
+              <strong><ReceiptText size={19}/>TS{o.id}</strong>
+              <time>{date.toLocaleDateString('vi-VN', {day:'2-digit',month:'2-digit',year:'numeric'})} · {date.toLocaleTimeString('vi-VN', {hour:'2-digit',minute:'2-digit'})}</time>
+              <span role="status" className={'orderBadge ' + tone}><Icon size={16}/>{state}</span>
             </div>
-            <small>
-              {new Date(o.createdAt || o.id).toLocaleString('vi-VN')} ·{' '}
-              {o.payment || 'Đơn mô phỏng'}
-            </small>
-            {waiting && <p className="waitNotice" role="status">{o.key ? 'Đã gửi đơn cho quản trị viên duyệt.'
-              : o.importFailed ? 'Chưa gửi được đơn cũ. Hãy tải lại trang để thử lại.' : 'Đang gửi đơn cho quản trị viên…'}</p>}
-            {waiting && o.cart.some((i) => i.d) && (
-              <p className="waitNotice">{timing}</p>
+            {waiting && <p className="orderInfo" role="status">{o.key ? 'Đã gửi đơn cho quản trị viên duyệt.'
+              : o.importFailed ? 'Chưa gửi được đơn cũ. Hãy tải lại trang để thử lại.' : 'Đang gửi đơn cho quản trị viên…'} {hasEbook && o.key && timing}</p>}
+            {hasPaper && !cancelled && state !== 'Hoàn thành' && (
+              <p className="orderInfo"><Truck size={17}/> Dự kiến nhận hàng <b>{deliveryDate(date)}</b>
+                {state === shippingLabel && <span>Chờ bàn giao cho đơn vị vận chuyển</span>}
+              </p>
             )}
-            {!o.cancelled && status(o) !== 'Hoàn thành' && o.cart.some(row => !row.d) && (
-              <p>Dự kiến nhận hàng: <b>{deliveryDate(o.createdAt || o.id)}</b></p>
-            )}
-            {o.cart.map((row) => {
-              const b = inventory.find((b) => b.id === row.id)
+            {o.cart.map(row => {
+              const b = inventory.find(book => book.id === row.id)
+              const old = previousBooks.find(book => book.id === row.id)
+              const price = row.unitPrice ?? (single ? (o.total + (o.discount || 0) - (o.fee || 0)) / row.qty
+                : row.d ? old?.digital ?? b.digital : old?.price ?? b.price)
+              const unlocked = readable(row)
               return (
-                <div className="line" key={b.id + String(row.d)}>
+                <div className="orderBook" key={b.id + String(row.d)}>
                   <img src={b.cover} alt="" />
                   <div>
                     <strong>{b.title}</strong>
-                    <small>
-                      {row.d ? 'Ebook' : 'Sách giấy'} × {row.qty}
-                    </small>
+                    <small>{row.d ? 'Ebook' : 'Sách giấy'} × {row.qty}</small>
+                    {row.d && <span className={unlocked ? 'available' : ''}>
+                      {unlocked ? <LockKeyholeOpen size={14}/> : <LockKeyhole size={14}/>}
+                      {!b.code ? 'Đã ngừng phát hành' : unlocked ? 'Đã mở khóa' : 'Chưa mở khóa'}
+                    </span>}
                   </div>
-                  {row.d ? (
-                    !b.code ? (
-                      <span className="locked">Đã ngừng phát hành</span>
-                    ) : waiting || o.cancelled ? (
-                      <span className="locked">
-                        <LockKeyhole size={15} />
-                        Chưa mở
-                      </span>
-                    ) : (
-                      <button className="accent" onClick={() => open('reader', b)}>
-                        Đọc sách
-                      </button>
-                    )
-                  ) : (
-                    <b>
-                      {money(
-                        row.qty *
-                          (row.unitPrice ??
-                            previousBooks.find((old) => old.id === row.id)
-                              ?.price ??
-                            b.price),
-                      )}
-                    </b>
-                  )}
+                  <div className="orderPrice">
+                    {Number.isFinite(price) && <b>{money(row.qty * price)}</b>}
+                    {!single && unlocked && read(unlocked)}
+                  </div>
                 </div>
               )
             })}
-            <p>
-              Phí giao hàng {money(o.fee || 0)} · Giảm {money(o.discount || 0)}
-            </p>
-            <div className="between">
-              <strong>Tổng tiền {money(o.total)}</strong>
-              {waiting ? (
-                <button className="danger" disabled={!o.key && !o.importFailed} onClick={() => setConfirm(o.id)}>
-                  Hủy đơn
-                </button>
-              ) : status(o) === shippingLabel ? (
-                <span>Chờ bàn giao cho đơn vị vận chuyển</span>
-              ) : status(o) === 'Đang xử lý' ? (
-                <div className="inline">
-                  {!o.cart.some((i) => i.d) && (
-                    <button onClick={() => setConfirm(o.id)}>Hủy đơn</button>
-                  )}
-                  <button
-                    className="secondary"
-                    onClick={() => modify(o, { status: 'Hoàn thành' })}
-                  >
-                    Đã nhận hàng
-                  </button>
+            <div className="orderSummary">
+              <div className="orderPayment">
+                <Payment size={20}/>
+                <div>{o.payment || 'Đơn mô phỏng'}
+                  {(hasPaper || !!o.discount) && <small>{[hasPaper && 'Phí giao hàng ' + money(o.fee || 0), !!o.discount && 'Giảm ' + money(o.discount)].filter(Boolean).join(' · ')}</small>}
                 </div>
-              ) : (
-                print.length > 0 && (
-                  <button className="secondary" onClick={() => reorder(print)}>
-                    Mua lại sách giấy
-                  </button>
-                )
+              </div>
+              <div className="orderTotal">Tổng tiền<b>{money(o.total)}</b></div>
+              {single && readable(o.cart[0]) && read(readable(o.cart[0]))}
+              {(waiting || (state === 'Đang xử lý' && !hasEbook)) && (
+                <button className="orderAction danger" disabled={waiting && !o.key && !o.importFailed} onClick={() => setConfirm(o.id)}>Hủy đơn</button>
+              )}
+              {state === 'Đang xử lý' && <button className="orderAction" onClick={() => modify(o, { status: 'Hoàn thành' })}>Đã nhận hàng</button>}
+              {(cancelled || state === 'Hoàn thành') && print.length > 0 && (
+                <button className="orderAction" onClick={() => reorder(print)}><ShoppingCart size={18}/>{hasEbook ? 'Mua lại sách giấy' : 'Mua lại'}</button>
               )}
             </div>
-            {(waiting || status(o) === 'Đang xử lý') && confirm === o.id && (
+            {(waiting || state === 'Đang xử lý') && confirm === o.id && (
               <div className="prompt">
                 Hủy đơn TS{o.id}?
                 <div>
                   <button onClick={() => setConfirm(null)}>Quay lại</button>
-                  <button
-                    className="primary"
-                    onClick={() => modify(o, { cancelled: true })}
-                  >
-                    Xác nhận hủy
-                  </button>
+                  <button className="primary" onClick={() => modify(o, { cancelled: true })}>Xác nhận hủy</button>
                 </div>
               </div>
             )}
-          </div>
+          </article>
         )
       })}
     </>
@@ -734,9 +716,9 @@ export function AccountPage(props) {
           )}
         </nav>
       </aside>
-      <div className="panel memberBody">
+      <div className={active === 'orders' ? 'memberBody orderPage' : 'panel memberBody'}>
         <h1>
-          {pages[active]}
+          {active === 'orders' ? <><Package/>Đơn hàng của tôi</> : pages[active]}
           <Baubles />
         </h1>
         {active === 'account' && (
