@@ -2,7 +2,8 @@ import { initializeApp } from 'firebase/app'
 import { getAuth, signInAnonymously, connectAuthEmulator, browserSessionPersistence, initializeAuth } from 'firebase/auth'
 import { collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, query, setDoc, updateDoc, where } from 'firebase/firestore'
 import { useEffect, useRef, useState } from 'react'
-import { inventory, shippingThreshold, shippingFee } from './data'
+import { inventory } from './data'
+import { deliveryFee } from './shipping'
 import { pendingLabel, shippingLabel } from './access'
 import config from './firebase-config.json'
 
@@ -46,6 +47,7 @@ async function sendOrder(profile, order, name) {
   const owner = await ownerId()
   const { id, createdAt, cart, total, fee, discount, payment, coupon } = order
   const data = {
+    ...(typeof order.giaLai === 'boolean' ? { giaLai: order.giaLai } : {}),
     id, createdAt, total, fee, discount, payment, coupon: coupon || null,
     cart: cart.map(r => ({ id: r.id, qty: r.qty, d: !!r.d, unitPrice: r.unitPrice })),
     status: pendingLabel, name: (name || 'Khách').slice(0,100), owner, profile,
@@ -123,7 +125,7 @@ export function checkTotal(order) {
     if (row.unitPrice !== (row.d ? book.digital : book.price)) return false
     subtotal += row.qty * row.unitPrice
   }
-  const fee = order.cart.some(row => !row.d) && subtotal < shippingThreshold ? shippingFee : 0
+  const fee = deliveryFee(subtotal, order.cart.some(row => !row.d), order.giaLai)
   return Number.isSafeInteger(subtotal) && fee === order.fee &&
     (order.coupon ? [10000,25000,40000].includes(order.discount) : order.discount === 0) &&
     order.discount <= subtotal && subtotal + fee - order.discount === order.total

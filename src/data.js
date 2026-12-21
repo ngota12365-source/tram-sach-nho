@@ -59,8 +59,6 @@ export const inventory = [
   ...books,
   ...previousBooks.filter((old) => !books.some((b) => b.id === old.id)),
 ]
-export const shippingThreshold = 200000
-export const shippingFee = 25000
 export const all = 'Tất cả sản phẩm'
 export const money = (value) => value.toLocaleString('vi-VN') + ' đ'
 export const categories = [...new Set(books.map((b) => b.category))]

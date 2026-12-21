@@ -4,7 +4,8 @@ import {
   Mail, MessageCircle, Facebook, ChevronRight, ArrowUpRight, Bookmark, Target, Heart,
 } from 'lucide-react'
 import { Brand, Crumbs } from './Store'
-import { money, shippingThreshold } from './data'
+import { money } from './data'
+import { shippingThreshold } from './shipping'
 
 const values = [
   [Award, 'Chất lượng', 'Chú trọng nguồn gốc và chất lượng từng ấn phẩm.'],

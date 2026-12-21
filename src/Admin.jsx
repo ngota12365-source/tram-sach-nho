@@ -1,8 +1,9 @@
+import { deliveryDate } from './shipping'
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { admin, approve, watchQueue, checkTotal } from './cloud'
 import React, { useState, useEffect } from 'react'
 import { ArrowLeft, ShieldCheck, CheckCircle2, ClipboardList } from 'lucide-react'
-import { deliveryDate, pendingLabel, shippingLabel } from './access'
+import { pendingLabel, shippingLabel } from './access'
 import { inventory, money } from './data'
 import { Brand } from './Store'
 import './admin.css'
@@ -103,7 +104,7 @@ export function Admin() {
                     </div>
                   </div>
                 })}
-                {paper && <p>Dự kiến nhận hàng: <b>{deliveryDate(date)}</b></p>}
+                {paper && <p>{order.giaLai ? 'Gia Lai · ' : ''}Phí giao hàng {money(order.fee)} · Dự kiến nhận hàng: <b>{deliveryDate(date, order.giaLai)}</b></p>}
                 <div className="between">
                   <div>{order.payment}
                     {order.discount > 0 && <p>Giảm {money(order.discount)} · {order.coupon}</p>}

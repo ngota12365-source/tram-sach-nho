@@ -1,5 +1,6 @@
+import { deliveryDate } from './shipping'
 import { Baubles } from './Noel'
-import { status, pendingLabel, shippingLabel, deliveryDate, timing, editions } from './access'
+import { status, pendingLabel, shippingLabel, timing, editions } from './access'
 import { previousBooks } from './previousBooks'
 import { LockKeyhole, ArrowRight } from 'lucide-react'
 import React, { useState } from 'react'
@@ -443,7 +444,7 @@ function Orders({ account, open }) {
             {waiting && <p className="orderInfo" role="status">{o.key ? 'Đã gửi đơn cho quản trị viên duyệt.'
               : o.importFailed ? 'Chưa gửi được đơn cũ. Hãy tải lại trang để thử lại.' : 'Đang gửi đơn cho quản trị viên…'} {hasEbook && o.key && timing}</p>}
             {hasPaper && !cancelled && state !== 'Hoàn thành' && (
-              <p className="orderInfo"><Truck size={17}/> Dự kiến nhận hàng <b>{deliveryDate(date)}</b>
+              <p className="orderInfo"><Truck size={17}/> Dự kiến nhận hàng <b>{deliveryDate(date, o.giaLai)}</b>
                 {state === shippingLabel && <span>Chờ bàn giao cho đơn vị vận chuyển</span>}
               </p>
             )}

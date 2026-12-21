@@ -1,4 +1,4 @@
-import { pendingLabel, timing, deliveryDate } from './access'
+import { pendingLabel, timing } from './access'
 import { PaymentQR } from './PaymentQR'
 import React, { useState } from 'react'
 import {
@@ -13,7 +13,8 @@ import {
   CreditCard,
   Banknote,
 } from 'lucide-react'
-import { inventory, money, all, remaining, shippingThreshold, shippingFee } from './data'
+import { inventory, money, all, remaining } from './data'
+import { deliveryDate, deliveryFee, isGiaLai, shippingThreshold, giaLaiFee, standardFee } from './shipping'
 import { Stepper } from './ShopDialog'
 
 const find = (id) => inventory.find((b) => b.id === id)
@@ -218,7 +219,7 @@ function Lines({ cart, setCart, orders, open, readonly = false }) {
     </div>
   )
 }
-function Delivery({ print, ebooks, fee, member, total, orderId }) {
+function Delivery({ print, ebooks, fee, member, total, orderId, city, setCity, giaLai }) {
   const [method, setMethod] = useState(ebooks ? 0 : 2)
   const [address, selectAddress] = useState(0)
   const destination = print ? member.addresses[address] : null
@@ -237,7 +238,11 @@ function Delivery({ print, ebooks, fee, member, total, orderId }) {
             Địa chỉ đã lưu
             <select
               value={address}
-              onChange={(e) => selectAddress(Number(e.target.value))}
+              onChange={e => {
+                const index = Number(e.target.value)
+                selectAddress(index)
+                setCity(member.addresses[index]?.city || '')
+              }}
             >
               {member.addresses.map((a, i) => (
                 <option key={a.id} value={i}>
@@ -289,7 +294,9 @@ function Delivery({ print, ebooks, fee, member, total, orderId }) {
               Tỉnh/Thành phố
               <input
                 key={address}
-                defaultValue={destination?.city || ''}
+                name="province"
+                value={city}
+                onChange={e => setCity(e.target.value)}
                 autoComplete="address-level1"
                 required
                 pattern=".*\S.*"
@@ -327,10 +334,11 @@ function Delivery({ print, ebooks, fee, member, total, orderId }) {
           <label className="choice">
             <input type="radio" defaultChecked name="shipping" />
             <Truck />
-            Giao hàng tiêu chuẩn <b>{fee ? money(fee) : 'Miễn phí'}</b>
+            {giaLai ? 'Giao trong ngày tại Gia Lai' : 'Giao hàng tiêu chuẩn'} <b>{fee ? money(fee) : 'Miễn phí'}</b>
           </label>
-          <p className="shippingHint">
-            <span>Dự kiến nhận hàng: <b>{deliveryDate(orderId)}</b> (sau 3 ngày)</span>
+          <p className="shippingHint" aria-live="polite">
+            {city.trim() ? <span>Dự kiến nhận hàng: <b>{deliveryDate(Date.now(), giaLai)}</b>{!giaLai && ' (sau 3 ngày)'}</span>
+              : <span>Nhập tỉnh/thành phố để cập nhật phí và ngày nhận hàng. Gia Lai giao trong ngày, các tỉnh khác sau 3 ngày.</span>}
           </p>
         </section>
       )}
@@ -415,7 +423,9 @@ export function OrderPage({
   const sum = items.reduce((n, row) => n + row.qty * price(row), 0)
   const print = items.some((i) => !i.d),
     ebooks = items.some((i) => i.d)
-  const fee = print && sum < shippingThreshold ? shippingFee : 0
+  const [city, setCity] = useState(() => account.member.addresses[0]?.city || '')
+  const giaLai = isGiaLai(city)
+  const fee = deliveryFee(sum, print, giaLai)
   const code = direct ? buyCode : coupon
   const value = account.codes.find((e) => e.code === code)?.value
   const discount =
@@ -440,7 +450,7 @@ export function OrderPage({
       </div>
       {print && (
         <div>
-          Phí vận chuyển<span>{fee ? money(fee) : 'Miễn phí'}</span>
+          Phí vận chuyển{!city.trim() && fee > 0 && ' (tạm tính)'}<span>{fee ? money(fee) : 'Miễn phí'}</span>
         </div>
       )}
       {discount > 0 && (
@@ -470,6 +480,7 @@ export function OrderPage({
       await account.submitOrder({
         id: orderId,
         createdAt: Date.now(),
+        ...(print ? { giaLai } : {}),
         status: pendingLabel,
         cart: items.map((row) => ({ id: row.id, qty: row.qty, d: !!row.d, unitPrice: price(row) })),
         total,
@@ -532,7 +543,7 @@ export function OrderPage({
               {print && (
                 <div className="shippingHint">
                   <Truck size={20} />
-                  Miễn phí giao hàng cho đơn từ {money(shippingThreshold)}
+                  <span>Gia Lai {money(giaLaiFee)}, tỉnh khác {money(standardFee)}. Miễn phí từ {money(shippingThreshold)}.</span>
                 </div>
               )}
               <div className="panel totals">
@@ -566,7 +577,7 @@ export function OrderPage({
       </div>
       <Delivery
         member={account.member}
-        {...{ print, ebooks, fee, total, orderId }}
+        {...{ print, ebooks, fee, total, orderId, city, setCity, giaLai }}
       />
       {voucher}
       <section className="panel">

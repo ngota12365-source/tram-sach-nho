@@ -2,11 +2,6 @@ import { books } from './data'
 
 export const pendingLabel = 'Đang chờ xử lý'
 export const shippingLabel = 'Đang chờ vận chuyển'
-export function deliveryDate(placedAt) {
-  const date = new Date(placedAt)
-  date.setDate(date.getDate() + 3)
-  return date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
-}
 export const timing = 'Đơn hàng sẽ được xử lý trong vòng 5 phút.'
 export function status(order) {
   // Orders saved by the original demo did not have an explicit status.
