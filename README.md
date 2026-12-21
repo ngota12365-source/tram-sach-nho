@@ -63,3 +63,7 @@ Trên bản chạy bằng Vite tại localhost hoặc 127.0.0.1, mở [Cài đ�
 Mã tĩnh giữ nguyên khi đổi số lượng hoặc áp mã giảm giá. Trang thanh toán hiển thị riêng số tiền và nội dung chuyển khoản. Bản demo không yêu cầu chuyển tiền và không xác minh giao dịch. Mọi đơn mới đều ở mục Đang chờ xử lý. Đơn có ebook hiển thị thời gian dự kiến 5 phút. Không có bộ đếm tự mở khóa hay máy chủ xét duyệt. Hủy đơn chờ sẽ trả lại tồn kho và mã thưởng.
 
 Thư viện chỉ dùng bản đọc mẫu trong danh mục 30 đầu sách. Tài khoản demo có sẵn Nhà giả kim, Tâm lý học về tiền, Đắc nhân tâm và đơn mẫu đã hoàn thành cho Dế Mèn phiêu lưu ký. Trang đọc lưu trang gần nhất, cỡ chữ, chế độ tối và dấu trang theo hồ sơ.
+
+## Danh mục địa chỉ
+
+Nguồn [Địa Chỉ Việt](https://diachiviet.com/du-lieu-mo/), [dữ liệu mở đơn vị hành chính](https://github.com/HuyChuong/vietnam-administrative-units/blob/main/data/xa.json), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Bản cập nhật đến 20/09/2026. Website chỉ lấy tên, lược tiền tố tỉnh, thành phố, nhóm theo tỉnh và sắp xếp theo tên tiếng Việt.

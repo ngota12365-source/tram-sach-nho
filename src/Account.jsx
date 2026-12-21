@@ -1,3 +1,4 @@
+import { LocationFields } from './LocationFields'
 import { deliveryDate } from './shipping'
 import { Baubles } from './Noel'
 import { status, pendingLabel, shippingLabel, timing, editions } from './access'
@@ -249,8 +250,7 @@ function Addresses({ account }) {
   const fields = [
     ['name', 'Tên người nhận'],
     ['phone', 'Số điện thoại'],
-    ['city', 'Tỉnh/Thành phố'],
-    ['ward', 'Phường/Xã'],
+    ['location'],
     ['street', 'Địa chỉ nhận hàng'],
   ]
   function save(e) {
@@ -272,7 +272,9 @@ function Addresses({ account }) {
   if (edit)
     return (
       <form className="memberForm" onSubmit={save}>
-        {fields.map(([key, label]) => (
+        {fields.map(([key, label]) => key === 'location' ? (
+          <LocationFields key={key} address={edit} />
+        ) : (
           <label key={key}>
             {label}
             <input

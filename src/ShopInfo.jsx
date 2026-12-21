@@ -4,8 +4,6 @@ import {
   Mail, MessageCircle, Facebook, ChevronRight, ArrowUpRight, Bookmark, Target, Heart,
 } from 'lucide-react'
 import { Brand, Crumbs } from './Store'
-import { money } from './data'
-import { shippingThreshold } from './shipping'
 
 const values = [
   [Award, 'Chất lượng', 'Chú trọng nguồn gốc và chất lượng từng ấn phẩm.'],
@@ -149,7 +147,6 @@ export function Footer({ open }) {
             <h2>Chính sách cửa hàng</h2>
             <button onClick={() => open('Giao hàng')}>
               Giao hàng
-              <small>Miễn phí từ {money(shippingThreshold)}</small>
             </button>
             <button onClick={() => open('Đổi trả')}>Đổi trả</button>
             <button onClick={() => open('Bảo mật và điều khoản')}>Bảo mật – Điều khoản</button>

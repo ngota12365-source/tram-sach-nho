@@ -370,6 +370,7 @@ dialog.invite {
   font-weight: 500;
 }
 .memberForm input,
+.memberForm select,
 .contact select {
   min-width: 0;
   border: 1px solid var(--border);
@@ -378,6 +379,18 @@ dialog.invite {
   font: inherit;
   font-weight: 400;
   margin: 0;
+}
+.memberForm select, .contact select {
+  width: 100%;
+  min-height: 44px;
+  background: #fff;
+  color: var(--spruce);
+  text-overflow: ellipsis;
+  scroll-margin: 150px 0;
+}
+.memberForm select:disabled, .contact select:disabled { background: #f5f6f4; color: #697268 }
+@media (max-width: 650px) {
+  .memberForm select, .contact select { font-size: 16px }
 }
 .memberForm input[type='checkbox'] {
   width: 17px;

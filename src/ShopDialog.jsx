@@ -3,14 +3,12 @@ import React, { useEffect, useRef } from 'react'
 import { X, Minus, Plus, Clock3 } from 'lucide-react'
 import { QuickView } from './Shopping'
 
-import { money } from './data'
-import { shippingThreshold, standardFee, giaLaiFee } from './shipping'
 
 const info = {
   'Hướng dẫn mua hàng':
     'Chọn đầu sách, chọn định dạng rồi thêm vào giỏ hàng. Kiểm tra số lượng và xác nhận đơn. Ebook chỉ được mở sau khi đơn hàng được xác nhận.',
   'Giao hàng':
-    `Sách giấy giao trong ngày tại Gia Lai với phí ${money(giaLaiFee)}. Các tỉnh, thành khác dự kiến nhận sau 3 ngày với phí ${money(standardFee)}. Miễn phí vận chuyển cho đơn từ ${money(shippingThreshold)}. Đơn chỉ có ebook không cần nhập địa chỉ và được miễn phí vận chuyển.`,
+    'Chọn địa chỉ nhận sách giấy để xem phí vận chuyển và ngày giao dự kiến khi thanh toán. Đơn chỉ có ebook không cần địa chỉ giao hàng.',
   'Đổi trả':
     'Nếu nhận nhầm sách hoặc sách bị hư hỏng, hãy liên hệ 1800 9050 và cung cấp mã đơn hàng để được hỗ trợ. Với đơn đang chờ xử lý, bạn có thể chọn Hủy đơn trong mục Đơn hàng.',
   'Bảo mật và điều khoản':
