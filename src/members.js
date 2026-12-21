@@ -89,7 +89,7 @@ export function useMembers() {
   }, [db])
   const id = db.active
   const local = db.people[id]
-  const { orders, ...cloud } = useOrders(id, local.orders)
+  const { orders, ...cloud } = useOrders(id, db.people, save)
   const member = { ...local, orders }
   function update(patch) {
     save((prev) => {

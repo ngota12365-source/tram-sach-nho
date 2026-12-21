@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, signInAnonymously, connectAuthEmulator, browserSessionPersistence, initializeAuth } from 'firebase/auth'
 import { collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, query, setDoc, updateDoc, where } from 'firebase/firestore'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { inventory, shippingThreshold, shippingFee } from './data'
 import { pendingLabel, shippingLabel } from './access'
 import config from './firebase-config.json'
@@ -41,9 +41,26 @@ function watch(ref, next, fail) {
   }, fail)
 }
 
-export function useOrders(profile, local) {
+// Import only pending orders from the pre-Firebase checkout. Never upload profiles.
+async function sendOrder(profile, order, name) {
+  const owner = await ownerId()
+  const { id, createdAt, cart, total, fee, discount, payment, coupon } = order
+  const data = {
+    id, createdAt, total, fee, discount, payment, coupon: coupon || null,
+    cart: cart.map(r => ({ id: r.id, qty: r.qty, d: !!r.d, unitPrice: r.unitPrice })),
+    status: pendingLabel, name: (name || 'Khách').slice(0,100), owner, profile,
+  }
+  const ref = doc(customer.orders, owner + '-' + id)
+  await setDoc(ref, data)
+  return { ...data, key: ref.id }
+}
+
+export function useOrders(profile, people, save) {
+  const local = people[profile].orders
   const [remote, setRemote] = useState([])
   const [sync, setSync] = useState('loading')
+  const attempted = useRef(new Set())
+  const [failedImports, setFailedImports] = useState([])
   useEffect(() => {
     let active = true, stop
     const fail = () => { if (active) setSync('error') }
@@ -55,15 +72,39 @@ export function useOrders(profile, local) {
     }).catch(fail)
     return () => { active = false; stop?.() }
   }, [])
+  useEffect(() => {
+    if (sync !== 'ready') return
+    for (const [key, person] of Object.entries(people)) {
+      for (const order of person.orders) {
+        if (order.cancelled || order.status !== pendingLabel) continue
+        // Remove the local copy only once Firestore has confirmed the same order.
+        if (remote.some(o => o.profile === key && o.id === order.id)) {
+          save(prev => {
+            const current = prev.people[key]
+            const orders = current.orders.filter(o => o.id !== order.id)
+            return { ...prev, people: { ...prev.people, [key]: { ...current, orders } } }
+          })
+          continue
+        }
+        const token = key + ':' + order.id
+        if (attempted.current.has(token)) continue
+        attempted.current.add(token)
+        sendOrder(key, order, person.name).catch(() => setFailedImports(ids => [...ids, token]))
+      }
+    }
+  }, [sync, people, remote, save])
+  const synced = remote.filter(o => o.profile === profile)
   return {
     sync,
-    orders: [...remote.filter(o => o.profile === profile).map(o => ({...o, cancelled: o.status === 'Đã hủy'})), ...local],
+    orders: [
+      ...synced.map(o => ({...o, cancelled: o.status === 'Đã hủy'})),
+      ...local.filter(o => !synced.some(s => s.id === o.id)).map(o => ({
+        ...o, importFailed: failedImports.includes(profile + ':' + o.id),
+      })),
+    ],
     async submitOrder(order, name) {
-      const owner = await ownerId()
-      const data = { ...order, name: (name || 'Khách').slice(0,100), owner, profile }
-      const ref = doc(customer.orders, owner + '-' + order.id)
-      await setDoc(ref, data)
-      setRemote(rows => rows.some(r => r.key === ref.id) ? rows : [{...data,key:ref.id},...rows])
+      const data = await sendOrder(profile, order, name)
+      setRemote(rows => rows.some(r => r.key === data.key) ? rows : [data,...rows])
     },
     cancelOrder: key => updateDoc(doc(customer.orders,key), { status: 'Đã hủy' }),
   }

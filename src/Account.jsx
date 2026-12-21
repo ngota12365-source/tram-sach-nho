@@ -426,6 +426,8 @@ function Orders({ account, open }) {
               {new Date(o.createdAt || o.id).toLocaleString('vi-VN')} ·{' '}
               {o.payment || 'Đơn mô phỏng'}
             </small>
+            {waiting && <p className="waitNotice" role="status">{o.key ? 'Đã gửi đơn cho quản trị viên duyệt.'
+              : o.importFailed ? 'Chưa gửi được đơn cũ. Hãy tải lại trang để thử lại.' : 'Đang gửi đơn cho quản trị viên…'}</p>}
             {waiting && o.cart.some((i) => i.d) && (
               <p className="waitNotice">{timing}</p>
             )}
@@ -476,7 +478,7 @@ function Orders({ account, open }) {
             <div className="between">
               <strong>Tổng tiền {money(o.total)}</strong>
               {waiting ? (
-                <button className="danger" onClick={() => setConfirm(o.id)}>
+                <button className="danger" disabled={!o.key && !o.importFailed} onClick={() => setConfirm(o.id)}>
                   Hủy đơn
                 </button>
               ) : status(o) === shippingLabel ? (

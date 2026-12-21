@@ -90,6 +90,8 @@ export function Admin() {
               <article className="panel adminOrder" key={key}>
                 <div className="between">
                   <strong>TS{order.id} · {name}</strong>
+                  <span className="buyerType">{order.profile === 'guest' ? 'Khách chưa đăng nhập'
+                    : order.profile === 'demo' ? 'Tài khoản mẫu' : 'Thành viên'}</span>
                   <small>{new Date(date).toLocaleString('vi-VN')}</small>
                 </div>
                 {order.cart.map(row => {

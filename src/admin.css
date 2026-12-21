@@ -25,3 +25,4 @@
 .adminLogin form {display:grid;gap:14px;max-width:350px;margin:auto}
 .adminLogin input {width:100%;min-width:0;border:1px solid var(--border);border-radius:9px;padding:13px;font:inherit}
 .adminPage [role=alert] {color:#ab3121}
+.adminOrder .buyerType {padding:3px 10px;border-radius:14px;background:var(--mint);color:var(--forest);font-size:13px;font-weight:600}
