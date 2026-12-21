@@ -1,7 +1,7 @@
-import { accessFor, editions } from './access'
+import { accessFor, editions, pendingLabel, shippingLabel } from './access'
 import { Reader } from './Reader'
 import { SetupQR, canConfigure } from './PaymentQR'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Header, Home, Catalog } from './Store'
 import { About, Footer } from './ShopInfo'
@@ -36,7 +36,20 @@ function App() {
   const [modal, setModal] = useState(null)
   const state = useMembers()
   const { cart, orders, saved } = state.member
-  const { setCart, setOrders, setSaved } = state
+  const previousOrders = useRef([])
+  const [notice, setNotice] = useState(null)
+  useEffect(() => {
+    const approved = orders.find(o => o.key && !o.cancelled && o.status !== pendingLabel &&
+      previousOrders.current.some(old => old.key === o.key && old.status === pendingLabel))
+    previousOrders.current = orders
+    if (approved) setNotice(approved)
+  }, [orders])
+  useEffect(() => {
+    if (!notice) return
+    const timer = setTimeout(() => setNotice(null), 6500)
+    return () => clearTimeout(timer)
+  }, [notice])
+  const { setCart, setSaved } = state
   const account = {
     ...state,
     switchTo(key, member) {
@@ -129,14 +142,14 @@ function App() {
   const name = params.get('name') === 'Tất cả sách' ? all : params.get('name'),
     q = params.get('q') || ''
   const common = { open, browse }
-  const shopping = { cart, setCart, orders, setOrders, saved, setSaved }
+  const shopping = { cart, setCart, orders, saved, setSaved }
   const { owned, pending } = accessFor(state.id, orders)
   useEffect(() => {
     document.title =
       (page === 'admin' ? 'Duyệt đơn hàng' : pageTitle || current?.title || name || 'Sách giấy & Ebook') +
       ' | Trạm Sách Nhỏ'
   }, [pageTitle, current, name, page])
-  if (page === 'admin') return <Admin account={account} />
+  if (page === 'admin') return <Admin />
   if (params.has('read'))
     return (
       <Reader
@@ -152,6 +165,16 @@ function App() {
     <>
       {state.failed && (
         <div role="alert">Không thể lưu dữ liệu trong trình duyệt này.</div>
+      )}
+      {notice && notice.profile === state.id && !modal && (
+        <div role="status" className="cartToast">
+          <span>TS{notice.id} đã duyệt
+            {notice.cart.some(r => r.d) && <small>Đã mở khóa ebook</small>}
+            {notice.status === shippingLabel && <small>{shippingLabel}</small>}
+          </span>
+          <a href="#orders" onClick={() => setNotice(null)}>Xem đơn</a>
+          <button aria-label="Đóng thông báo" onClick={() => setNotice(null)}>×</button>
+        </div>
       )}
       <Header
         key={hash}

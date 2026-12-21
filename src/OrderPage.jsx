@@ -252,6 +252,7 @@ function Delivery({ print, ebooks, fee, member, total, orderId }) {
           {print ? 'Họ và tên người nhận' : 'Họ và tên'}
           <input
             key={address}
+            name="buyer" maxLength={100}
             defaultValue={destination?.name || member.name}
             autoComplete="name"
             required
@@ -372,7 +373,6 @@ export function OrderPage({
   cart,
   setCart,
   orders,
-  setOrders,
   params,
   open,
   browse,
@@ -457,24 +457,32 @@ export function OrderPage({
   )
   const back = () =>
     direct && book ? open('book', book, items[0].d) : open('cart')
-  function place(e) {
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  async function place(e) {
     e.preventDefault()
-    if (bad || !items.length) return
-    const payment = new FormData(e.currentTarget).get('payment')
-    setOrders([
-      {
+    if (bad || !items.length || sending || account.sync !== 'ready') return
+    const form = new FormData(e.currentTarget)
+    const payment = form.get('payment')
+    setSending(true)
+    setError('')
+    try {
+      await account.submitOrder({
         id: orderId,
         createdAt: Date.now(),
         status: pendingLabel,
-        cart: items.map((row) => ({ ...row, unitPrice: price(row) })),
+        cart: items.map((row) => ({ id: row.id, qty: row.qty, d: !!row.d, unitPrice: price(row) })),
         total,
         fee,
         discount,
         payment,
         coupon: discount ? code : null,
-      },
-      ...orders,
-    ])
+      }, form.get('buyer')?.trim() || account.member.name)
+    } catch {
+      setError('Chưa gửi được đơn. Hãy kiểm tra kết nối và thử lại.')
+      setSending(false)
+      return
+    }
     if (direct && discount && coupon === code) setCoupon('')
     if (!direct) {
       setCart(cart.filter((i) => !checked(i)))
@@ -569,12 +577,14 @@ export function OrderPage({
       <div className="confirm">
         <div className="wrap">
           <small>
-            Đơn hàng sẽ ở trạng thái chờ xử lý sau khi xác nhận.
+            {error || (account.sync === 'ready' ? 'Đơn hàng sẽ ở trạng thái chờ xử lý sau khi xác nhận.'
+              : account.sync === 'error' ? 'Không thể kết nối Firebase. Vui lòng tải lại trang.'
+              : 'Đang kết nối với cửa hàng…')}
           </small>
           <div>
             Tổng số tiền<b>{money(total)}</b>
           </div>
-          <button className="primary">Xác nhận đặt hàng</button>
+          <button className="primary" disabled={sending || account.sync !== 'ready'}>{sending ? 'Đang gửi đơn…' : 'Xác nhận đặt hàng'}</button>
         </div>
       </div>
     </form>

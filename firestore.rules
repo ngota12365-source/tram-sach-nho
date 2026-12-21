@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function admin() {
+      return request.auth != null && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+    match /orders/{key} {
+      function owner() { return request.auth != null && resource.data.owner == request.auth.uid; }
+      function valid(d) {
+        return d.keys().hasOnly(['owner','profile','name','id','createdAt','cart','payment','fee','total','discount','coupon','status'])
+          && d.owner == request.auth.uid && d.profile is string && d.profile.size() <= 80
+          && d.name is string && d.name.size() <= 100
+          && d.id is int && d.createdAt is int
+          && d.cart is list && d.cart.size() > 0 && d.cart.size() <= 60
+          && d.payment is string && d.payment.size() <= 80
+          && d.fee is int && d.discount is int && d.total is int && d.total >= 0
+          && (d.coupon == null || d.coupon is string)
+          && d.status == 'Đang chờ xử lý';
+      }
+      allow create: if request.auth != null && valid(request.resource.data);
+      allow read: if owner() || admin();
+      allow update: if resource.data.status == 'Đang chờ xử lý'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && ((owner() && request.resource.data.status == 'Đã hủy')
+          || (admin() && request.resource.data.status in ['Hoàn thành','Đang chờ vận chuyển']));
+    }
+  }
+}

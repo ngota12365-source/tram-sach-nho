@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { pendingLabel, shippingLabel, status } from './access'
+import { useOrders } from './cloud'
 
 const storageKey = 'tram.customers.v1'
 function read(key, fallback) {
@@ -88,18 +88,9 @@ export function useMembers() {
     }
   }, [db])
   const id = db.active
-  const member = db.people[id]
-  function approveOrder(owner, orderId) {
-    save(prev => {
-      const customer = prev.people[owner]
-      if (!customer) return prev
-      const order = customer.orders.find(o => o.id === orderId)
-      if (!order || status(order) !== pendingLabel) return prev
-      const next = order.cart.some(row => !row.d) ? shippingLabel : 'Hoàn thành'
-      const orders = customer.orders.map(o => o === order ? { ...o, status: next } : o)
-      return { ...prev, people: { ...prev.people, [owner]: { ...customer, orders } } }
-    })
-  }
+  const local = db.people[id]
+  const { orders, ...cloud } = useOrders(id, local.orders)
+  const member = { ...local, orders }
   function update(patch) {
     save((prev) => {
       const old = prev.people[id]
@@ -128,7 +119,7 @@ export function useMembers() {
     member,
     id,
     people: db.people,
-    approveOrder,
+    ...cloud,
     update,
     switchTo,
     points,
@@ -136,7 +127,6 @@ export function useMembers() {
     failed,
     setCart: setter('cart'),
     setSaved: setter('saved'),
-    setOrders: setter('orders'),
     setProgress: setter('progress'),
   }
 }

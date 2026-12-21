@@ -362,10 +362,15 @@ function Orders({ account, open }) {
   } = account
   const [confirm, setConfirm] = useState(null),
     [filter, setFilter] = useState('')
-  function modify(order, patch) {
-    update({
-      orders: orders.map((o) => (o.id === order.id ? { ...o, ...patch } : o)),
-    })
+  const [error, setError] = useState('')
+  async function modify(order, patch) {
+    setError('')
+    if (order.key) {
+      try { await account.cancelOrder(order.key) }
+      catch { setError('Không thể hủy đơn. Hãy kiểm tra lại trạng thái và kết nối.') }
+    } else {
+      update(local => ({ orders: local.orders.map(o => o.id === order.id ? { ...o, ...patch } : o) }))
+    }
     setConfirm(null)
   }
   function reorder(items) {
@@ -401,7 +406,9 @@ function Orders({ account, open }) {
         <option>Hoàn thành</option>
         <option>Đã hủy</option>
       </select>
-      {!list.length && <p>Chưa có đơn hàng phù hợp.</p>}
+      {error && <p role="alert">{error}</p>}
+      {account.sync !== 'ready' && <p role="status">{account.sync === 'error' ? 'Lỗi đồng bộ. Vui lòng tải lại trang.' : 'Đang đồng bộ đơn hàng…'}</p>}
+      {account.sync === 'ready' && !list.length && <p>Chưa có đơn hàng phù hợp.</p>}
       {list.map((o) => {
         const waiting = status(o) === pendingLabel
         const print = o.cart.filter(

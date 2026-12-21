@@ -2,7 +2,23 @@
 
 [Truy cập bản demo trên GitHub Pages](https://ngota12365-source.github.io/tram-sach-nho/)
 
-Dùng tài khoản mẫu có sẵn để thử đặt hàng và đọc ebook. Dữ liệu được lưu riêng trong từng trình duyệt. Vui lòng dùng thông tin mẫu và không chuyển tiền thật.
+Dùng tài khoản mẫu có sẵn để thử đặt hàng và đọc ebook. Vui lòng dùng thông tin mẫu và không chuyển tiền thật.
+
+## Đồng bộ đơn hàng
+
+Firebase Authentication cấp một mã khách ẩn danh cho từng trình duyệt. Firestore lưu đơn mới, tên người mua, sản phẩm, số tiền và trạng thái. Hồ sơ khách, địa chỉ, giỏ hàng, tiến độ đọc và các đơn cũ vẫn ở máy khách. Giữ nguyên trình duyệt, dữ liệu trang và hồ sơ khách trên điện thoại để nhận cập nhật. Tài khoản mẫu trên hai máy có mã khách khác nhau.
+
+Mở `#admin` trên máy tính bằng tài khoản quản trị Firebase riêng. Đối chiếu giao dịch trước khi duyệt. Đơn chỉ có ebook chuyển sang Hoàn thành. Đơn có sách giấy chuyển sang Đang chờ vận chuyển. Mọi ebook trong đơn đã duyệt đều mở trong thư viện. Đây là bản demo với nội dung đọc mẫu và giá do trình duyệt gửi lên.
+
+### Chạy thử cục bộ
+
+1. Chạy `firebase emulators:start --project demo-tram --only "auth,firestore"` với Firebase CLI và Java.
+2. Ở cửa sổ khác, chạy `node scripts/emulator-admin.mjs` và `node tests/order-rules.cjs`.
+3. Đặt `VITE_EMULATORS=1` trong `.env.development.local` rồi chạy `npm run dev`. Xóa dòng này khi muốn dùng Firebase thật trên máy. Mở hai phiên trình duyệt riêng biệt để tạo đơn và duyệt. Admin cục bộ dùng `admin@example.com` và `local-testing-only`. Dữ liệu giả lập mất khi tắt emulator.
+
+### Kết nối dự án thật
+
+Đăng ký ứng dụng Web, thay `src/firebase-config.json` bằng cấu hình công khai của ứng dụng. Bật đăng nhập Anonymous và Email/Password. Tạo Firestore, triển khai `firebase deploy --only firestore:rules --project PROJECT_ID`. Tạo người dùng quản trị trong Authentication và thêm tài liệu `admins/UID` trong Firestore bằng Console với UID của người đó. Xóa tài liệu để thu hồi quyền. Không đưa mật khẩu hoặc khóa dịch vụ vào website. Chỉ xuất bản bản dựng đã kết nối đúng dự án thật.
 
 Nhánh `main` chứa mã nguồn. GitHub Pages xuất bản từ thư mục gốc của nhánh `gh-pages`. Để cập nhật bản demo, chạy `npm run build` rồi đẩy nội dung thư mục `dist` lên `gh-pages`.
 

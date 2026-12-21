@@ -1,4 +1,4 @@
-import { pendingLabel, timing } from './access'
+import { pendingLabel, timing, status } from './access'
 import React, { useEffect, useRef } from 'react'
 import { X, Minus, Plus, Clock3 } from 'lucide-react'
 import { QuickView } from './Shopping'
@@ -97,15 +97,16 @@ export function ShopDialog(props) {
         ) : view === 'success' ? (
           <div className="empty">
             <Clock3 size={48} color="#c07b17" />
-            <h2>{pendingLabel}</h2>
-            <p>Mã đơn TS{orders[0].id}</p>
-            {ebooks && (
+            <h2>{orders[0] && status(orders[0])}</h2>
+            <p>Mã đơn TS{orders[0]?.id}</p>
+            {ebooks && status(orders[0]) === pendingLabel && (
               <p>
                 {timing}
                 <br />
                 Ebook vẫn khóa trong thời gian chờ xác nhận.
               </p>
             )}
+            {ebooks && !orders[0].cancelled && status(orders[0]) !== pendingLabel && <p>Ebook đã mở khóa trong thư viện.</p>}
             <button className="primary" onClick={() => open('Đơn hàng')}>
               Xem đơn hàng
             </button>
