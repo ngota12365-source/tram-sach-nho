@@ -1,7 +1,7 @@
 import React from 'react'
 import {
   Award, HeartHandshake, BookOpen, Eye, Check, MapPin, Phone, Clock,
-  Mail, MessageCircle, Facebook, ChevronRight, ArrowUpRight, Sparkle,
+  Mail, MessageCircle, Facebook, ChevronRight, ArrowUpRight, Bookmark, Target, Heart,
 } from 'lucide-react'
 import { Brand, Crumbs } from './Store'
 import { money, shippingThreshold } from './data'
@@ -24,20 +24,18 @@ export function About() {
             <h2>Trao tri thức – Gửi yêu thương</h2>
           </div>
           <div className="shopIllustration" aria-hidden="true">
-            <Sparkle size={32} />
             <img src="./catalog/tiem-sach-nho.webp" alt="" />
-            <Sparkle size={23} />
           </div>
         </div>
         <div className="shopStory">
           <section>
-            <h2>Giới thiệu thương hiệu</h2>
+            <h2><BookOpen aria-hidden="true" />Giới thiệu thương hiệu</h2>
             <p>Trạm Sách Nhỏ là nơi tuyển chọn những đầu sách giá trị thuộc đa dạng thể loại như Văn học, Kinh tế, Tâm lý - Kỹ năng sống, Sách thiếu nhi… Chúng tôi chăm chút từ chất lượng ấn phẩm chính hãng đến sự chỉn chu trong từng khâu đóng gói và phục vụ.</p>
             <p>Với mong muốn đưa tri thức đến gần hơn với mọi người, Trạm Sách Nhỏ xây dựng không gian mua sắm trực tuyến tiện lợi, giúp khách hàng dễ dàng tìm kiếm, lựa chọn và đặt mua những cuốn sách phù hợp với nhu cầu.</p>
             <p>Chúng tôi không chỉ mang đến những sản phẩm sách đa dạng mà còn mong muốn lan tỏa văn hóa đọc, khuyến khích tinh thần học hỏi và khám phá những giá trị mới thông qua từng trang sách.</p>
           </section>
           <section>
-            <h2>Câu chuyện thương hiệu</h2>
+            <h2><Bookmark aria-hidden="true" />Câu chuyện thương hiệu</h2>
             <p>Trạm Sách Nhỏ được xây dựng từ niềm tin rằng sách là một trong những con đường quan trọng giúp con người tiếp cận tri thức và hoàn thiện bản thân.</p>
             <p>Tên gọi Trạm Sách Nhỏ mang ý nghĩa mỗi trang sách được mở ra cũng là lúc một thế giới mới được khám phá. Dù là một tác phẩm văn học, một cuốn sách kinh doanh hay một câu chuyện thiếu nhi, mỗi cuốn sách đều có thể đem đến những bài học và trải nghiệm đáng nhớ.</p>
             <p>Chính vì vậy, chúng tôi mong muốn xây dựng một nhà sách trực tuyến nơi mọi người có thể dễ dàng tìm thấy cuốn sách phù hợp với sở thích và nhu cầu của mình.</p>
@@ -45,11 +43,11 @@ export function About() {
         </div>
         <div className="shopMission">
           <section>
-            <h2>Tầm nhìn</h2>
+            <h2><Eye aria-hidden="true" />Tầm nhìn</h2>
             <p>Trở thành địa chỉ mua sách trực tuyến thân thiện và đáng tin cậy, nơi kết nối độc giả với những cuốn sách giá trị, góp phần xây dựng cộng đồng yêu sách và phát triển văn hóa đọc.</p>
           </section>
           <section>
-            <h2>Sứ mệnh</h2>
+            <h2><Target aria-hidden="true" />Sứ mệnh</h2>
             <ul>
               <li>Tuyển chọn và cung cấp những đầu sách có giá trị thuộc nhiều lĩnh vực.</li>
               <li>Mang đến trải nghiệm mua sắm trực tuyến thuận tiện và dễ dàng.</li>
@@ -82,7 +80,7 @@ export function About() {
             </ul>
           </section>
           <section>
-            <h2>Lời cảm ơn</h2>
+            <h2><Heart aria-hidden="true" />Lời cảm ơn</h2>
             <p>Trạm Sách Nhỏ chân thành cảm ơn bạn đã lựa chọn và đồng hành cùng chúng tôi.</p>
             <p>Hy vọng mỗi cuốn sách bạn tìm thấy tại đây sẽ mở ra một hành trình mới, một góc nhìn mới và những giá trị tích cực trong cuộc sống.</p>
           </section>
