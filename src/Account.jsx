@@ -123,9 +123,7 @@ function Access({ account, page }) {
         >
           Dùng tài khoản mẫu
         </button>
-        {!register && (
-          <a className="secondary accent" href="#admin">Admin demo · Duyệt đơn hàng</a>
-        )}
+        <a className="secondary accent" href="#admin">Admin</a>
       </form>
       <a className="inline" href="#account">
         <ChevronLeft size={16} />
