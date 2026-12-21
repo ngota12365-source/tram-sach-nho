@@ -1,0 +1,72 @@
+.locationRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  min-width: 0;
+}
+.locationRow button.locationFind {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 13px;
+  border: 1px solid var(--edge-green);
+  border-radius: 8px;
+  background: var(--mint);
+  color: var(--brand);
+  font-weight: 600;
+}
+.locationRow .locationFind:disabled { opacity: .5; cursor: default }
+.locationRow .locationFind:enabled:hover { background: #dcefdc }
+dialog.locationDialog {
+  width: min(460px, 94vw);
+  max-height: none;
+  color: var(--forest);
+  margin: auto;
+}
+.locationBox {
+  display: flex;
+  flex-direction: column;
+  height: min(540px, 84dvh);
+  padding: 10px 16px 12px;
+}
+.locationBox .between { font-size: 17px; margin-bottom: 8px }
+.locationBox .between button { display: grid; place-items: center; width: 44px; height: 44px }
+.locationQuery {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--edge-green);
+  flex: none;
+}
+.locationQuery:focus-within { border-color: var(--brand); box-shadow: 0 0 0 2px var(--mint) }
+.locationQuery input { flex: 1; min-width: 0; border: none; outline: none; padding: 0; height: 46px; font-size: 16px }
+.locationQuery input::placeholder { font-size: 14px }
+.locationResults { overflow-y: auto; overscroll-behavior: contain; margin-top: 10px }
+.locationResults button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.locationResults button.current, .locationResults button:hover { background: var(--mint) }
+.locationResults button[aria-selected=true] { color: var(--brand); font-weight: 700 }
+.locationBox p { color: #626762; text-align: center }
+@media (max-width: 650px), (max-height: 550px) {
+  dialog.locationDialog { margin-top: 8px; top: var(--viewport-top, 0px) }
+  .locationBox { height: min(540px, calc(var(--viewport-height, 100dvh) - 20px)); padding: 5px 12px 10px }
+  .locationBox .between { margin-bottom: 3px }
+  .locationRow button.locationFind { padding: 0 10px }
+}
+@media (max-width: 380px) {
+  .locationRow button.locationFind { width: 44px; font-size: 0; gap: 0 }
+}

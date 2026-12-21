@@ -364,6 +364,7 @@ dialog.invite {
   gap: 15px;
   margin: 12px 0;
 }
+.memberForm > .locationField,
 .memberForm label:not(.inline) {
   display: grid;
   gap: 7px;
