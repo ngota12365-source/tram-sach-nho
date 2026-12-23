@@ -81,20 +81,9 @@
 }
 header:has(.head) {
   position: relative;
-  background: linear-gradient(100deg, #eff5e8, #fffdf4 30%, #fffdf7 64%, #f2f6ea);
-  border-bottom: 1px solid #dcc9a1;
+  background: linear-gradient(90deg,#b5d8c9,#e0efe1 16%,#fff9e9 47%,#e0efe1 84%,#b5d8c9);
+  border-bottom: 1px solid #94b7a3;
 }
-header:has(.head)::before, header:has(.head)::after {
-  content: "";
-  position: absolute;
-  top: 48px;
-  width: clamp(30px, (100% - 1230px) / 2, 135px);
-  height: 88px;
-  background: url('./holly.svg') left top / contain no-repeat;
-  pointer-events: none;
-}
-header:has(.head)::before { left: 0 }
-header:has(.head)::after { right: 0; transform: scaleX(-1) }
 .head .headLink.accent {
   text-decoration: none;
   position: relative;
@@ -114,9 +103,6 @@ header:has(.head)::after { right: 0; transform: scaleX(-1) }
 .head .actions b { background: #b42c35; box-shadow: 0 0 0 2px #fffdf5 }
 .head .actions > button:first-child svg { color: #955b0c; fill: #ffe4a6 }
 .head .actions > button:hover { color: #a12b35 }
-@media (max-width: 700px) {
-  header:has(.head)::before, header:has(.head)::after { display: none }
-}
 .winterScene {
   position: relative;
   background: linear-gradient(90deg, #e8edde, transparent 12%, transparent 88%, #e8edde);

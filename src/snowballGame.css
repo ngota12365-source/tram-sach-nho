@@ -1,0 +1,107 @@
+.snowVolley {
+  --size: clamp(59px, calc(40% - 492px), 91px);
+  --lift: -17px;
+  --player-top: calc(28px - var(--size) * .22);
+  --side: max(3px, calc((100% - 1230px) / 4 - var(--size) / 2));
+  --tempo: 6s;
+  position: relative;
+  height: 17px;
+  overflow-x: clip;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(#80b5a969, transparent);
+}
+.snowPlayer {
+  --wool: #cf3842;
+  --trim: #982535;
+  --phase: 0s;
+  position: absolute;
+  width: var(--size);
+  top: var(--player-top);
+  left: var(--side);
+  overflow: visible;
+}
+.snowPlayer.rival {
+  --wool: #108466;
+  --trim: #075542;
+  --phase: calc(var(--tempo) / -2);
+  left: auto;
+  right: var(--side);
+  transform: scaleX(-1);
+}
+.snowPose { transform-origin: 44px 91px }
+.snowArm { transform-origin: 64px 67px; transform: rotate(28deg) }
+.snowCourt {
+  position: absolute;
+  inset-inline: calc(var(--side) + var(--size) * .87);
+  top: 27px;
+}
+.snowFlight i {
+  display: none;
+  position: absolute;
+  width: clamp(10px,1vw,15px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(circle at 36% 25%, white 35%,#d5f3ff 64%,#8abec3);
+  box-shadow: 0 0 0 1px #427b7966, 0 2px 4px #1a635747;
+}
+@media (min-width:1160px) and (max-width:1379px) {
+  header .wrap.head { width: calc(100% - 150px) }
+}
+@media (max-width:1159px) {
+  .snowVolley {
+    --size: 45px;
+    --lift: -8px;
+    --side: 3%;
+    --tempo: 5s;
+    height: 47px;
+    background:
+      radial-gradient(ellipse 24% 20% at 6% 104%, #fffef6 95%,transparent),
+      radial-gradient(ellipse 24% 20% at 94% 104%, #fffef6 95%,transparent),
+      linear-gradient(#94c2b3, #d6e9d9);
+    overflow: hidden;
+  }
+  .snowPlayer { top: 1px }
+  .snowCourt { top: 15px }
+  header:has(.head) { background: linear-gradient(#d6e9d9 50%,#fff9ea) }
+  .snowVolley::before,.snowVolley::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 26% 60%,#fff 1.5px,transparent 2px),
+      radial-gradient(circle at 43% 40%,#fff 1px,transparent 1.5px),
+      radial-gradient(circle at 33% 22%,#fff 1px,transparent 1.5px);
+  }
+  .snowVolley::after { transform: scaleX(-1) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.snowOff) .snowArm { animation: tossArm var(--tempo) ease-in-out var(--phase) infinite }
+  body:not(.snowOff) .snowPose { animation: tossLean var(--tempo) ease-in-out var(--phase) infinite }
+  body:not(.snowOff) .snowFlight { animation: volleyX var(--tempo) linear infinite }
+  body:not(.snowOff) .snowFlight i { display: block; animation: volleyY var(--tempo) linear infinite }
+}
+/* Both players use the same throw/catch cycle, half a period apart. */
+@keyframes tossArm {
+  0%,22%,34%,50%,100% { transform: rotate(28deg) }
+  7% { transform: rotate(44deg) }
+  12%,43% { transform: rotate(0deg) }
+  16% { transform: rotate(-8deg) }
+  46% { transform: rotate(40deg) }
+}
+@keyframes tossLean {
+  0%,12%,22%,43%,53%,100% { transform: none }
+  7% { transform: rotate(-6deg) scaleY(.94) }
+  16% { transform: rotate(5deg) }
+  46% { transform: rotate(-5deg) scaleY(.91) }
+}
+@keyframes volleyX {
+  0%,12%,93%,100% { transform: translateX(0) }
+  43%,62% { transform: translateX(100%) }
+}
+@keyframes volleyY {
+  0%,11%,45%,61%,95%,100% { opacity: 0; transform: scale(.35) }
+  12%,43%,62%,93% { opacity: 1; transform: translateY(0); animation-timing-function: ease-out }
+  27.5%,77.5% { opacity: 1; transform: translateY(var(--lift)); animation-timing-function: ease-in }
+}

@@ -1,4 +1,5 @@
 import { ShelfCover } from './ShelfCover'
+import { SnowballGame } from './SnowballGame'
 import { Baubles, Lights, Pines } from './Noel'
 import { Eye } from 'lucide-react'
 import { BookPrice, CartAction } from './Shopping'
@@ -86,6 +87,7 @@ export function Header({ count, browse, open, home, about, orders }) {
           Mua ngay <ChevronRight size={16} />
         </em>
       </button>
+      <SnowballGame />
       <div
         className="wrap head"
         ref={ref}
