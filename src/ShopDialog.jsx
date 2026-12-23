@@ -95,6 +95,7 @@ export function ShopDialog(props) {
     return () => el.close()
   }, [])
   const labels = {
+    teamPhoto: 'Nhóm 06 · Trạm Sách Nhỏ',
     'Giao hàng': 'Chính sách giao hàng',
     account: 'Tài khoản',
     library: 'Thư viện của tôi',
@@ -106,7 +107,7 @@ export function ShopDialog(props) {
   const ebooks = orders[0]?.cart.some((i) => i.d)
   return (
     <dialog
-      className={view === 'quick' ? 'quickDialog' : undefined}
+      className={view === 'quick' ? 'quickDialog' : view === 'teamPhoto' ? 'teamDialog' : undefined}
       ref={ref}
       onCancel={close}
       onClick={(e) => {
@@ -121,7 +122,10 @@ export function ShopDialog(props) {
             <X />
           </button>
         </div>
-        {view === 'quick' ? (
+        {view === 'teamPhoto' ? (
+          <img className="teamPhoto" src="./team-noel.png" width="621" height="876"
+            alt="Mười một thành viên Nhóm 06 đội mũ Noel và tạo hình trái tim bằng tay" />
+        ) : view === 'quick' ? (
           <QuickView {...props} Stepper={Stepper} />
         ) : view === 'sample' ? (
           <Sample {...props} />

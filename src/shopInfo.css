@@ -154,6 +154,37 @@
 .shopIntro p {
   margin: 0 0 12px;
 }
+.shopIntro .teamLink {
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+  padding: 10px 0;
+  margin: -10px 0;
+}
+.teamLink:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+dialog.teamDialog {
+  width: min(92vw, 621px, calc(108dvh - 80px));
+  background: #fafafa;
+}
+.teamDialog .inside { padding: 0 }
+.teamDialog .top {
+  padding: 6px 8px 6px 16px;
+  margin: 0;
+  font-size: clamp(14px, 4vw, 18px);
+  color: var(--forest);
+}
+.teamDialog .top button { width: 44px; height: 44px; flex: none }
+/* Trim only the empty margins in the portrait photo. */
+.teamDialog .teamPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 621 / 490;
+  object-fit: cover;
+}
 .footerColumns a:not(.brand), .shopContact span {
   display: flex;
   align-items: center;

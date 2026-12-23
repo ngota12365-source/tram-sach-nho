@@ -130,7 +130,12 @@ export function Footer({ open }) {
         <div className="footerColumns">
           <section className="shopIntro">
             <Brand />
-            <h2>Trao tri thức – Gửi yêu thương</h2>
+            <h2>
+              <button className="teamLink" aria-haspopup="dialog" title="Xem ảnh nhóm"
+                onClick={() => open('teamPhoto')}>
+                Trao tri thức – Gửi yêu thương
+              </button>
+            </h2>
             <p>Một cuốn sách hay có thể mở ra một thế giới mới. Hãy bắt đầu hành trình khám phá tri thức cùng Trạm Sách Nhỏ ngay hôm nay!</p>
             <a href="#about">Về chúng tôi <ChevronRight size={16} /></a>
           </section>
