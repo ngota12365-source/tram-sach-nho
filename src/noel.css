@@ -79,45 +79,90 @@
   from {opacity:.7; transform: translateY(5px)}
   to {opacity:1; transform: translateY(0)}
 }
+header:has(.head) {
+  position: relative;
+  background: linear-gradient(100deg, #eff5e8, #fffdf4 30%, #fffdf7 64%, #f2f6ea);
+  border-bottom: 1px solid #dcc9a1;
+}
+header:has(.head)::before, header:has(.head)::after {
+  content: "";
+  position: absolute;
+  top: 48px;
+  width: clamp(30px, (100% - 1230px) / 2, 135px);
+  height: 88px;
+  background: url('./holly.svg') left top / contain no-repeat;
+  pointer-events: none;
+}
+header:has(.head)::before { left: 0 }
+header:has(.head)::after { right: 0; transform: scaleX(-1) }
+.head .headLink.accent {
+  text-decoration: none;
+  position: relative;
+}
+.headLink.accent::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -10px;
+  height: 6px;
+  background: radial-gradient(circle, #bf3438 2.5px, transparent 3px),
+    linear-gradient(90deg, transparent, #d4a347 20% 41%, transparent 42% 58%, #d4a347 59% 80%, transparent) center / 100% 2px no-repeat;
+}
+.head .search { border-color: #c8d6bf; border-radius: 12px }
+.head .search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px #28634015 }
+.head .search > button { background: #154c33; color: #fff2cc; border-radius: 0 11px 11px 0 }
+.head .search > button:hover { background: #246640 }
+.head .actions b { background: #b42c35; box-shadow: 0 0 0 2px #fffdf5 }
+.head .actions > button:first-child svg { color: #955b0c; fill: #ffe4a6 }
+.head .actions > button:hover { color: #a12b35 }
+@media (max-width: 700px) {
+  header:has(.head)::before, header:has(.head)::after { display: none }
+}
+.winterScene {
+  position: relative;
+  background: linear-gradient(90deg, #e8edde, transparent 12%, transparent 88%, #e8edde);
+}
 .winterEdge {
-  position: fixed;
-  z-index: 1;
+  position: absolute;
   pointer-events: none;
   user-select: none;
-  top: 136px;
-  bottom: 175px;
-  width: min(168px, max(4%, (100% - 1230px) / 2));
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  background: url('./christmas-edge.svg') center / 100% 100% no-repeat;
+  top: 0;
+  bottom: 0;
+  width: min(190px, max(4%, (100% - 1230px) / 2));
+  background: url('./christmas-edge.svg') center top / 100% auto repeat-y;
+  overflow: hidden;
 }
 .winterEdge.left { left: 0 }
 .winterEdge.right { right: 0 }
 .winterEdge > svg {
-  position: static;
+  position: absolute;
+  inset: 0 6% auto;
   height: auto;
-  width: 95%;
-  max-height: 23%;
+  width: 88%;
   overflow: visible;
 }
-.winterEdge .winterFriend { width: 88%; max-height: 39% }
+.winterEdge .winterFriend {
+  top: min(31vh, 33%);
+  left: 13%;
+  width: 74%;
+  max-height: 25%;
+  opacity: .9;
+}
+.winterEdge.right .winterFriend { top: min(45vh, 46%) }
 .winterEdge.right .noel { transform: scaleX(-1) }
-.winterEdge .pines { filter: drop-shadow(0 1px 1px #fff8dc) }
+.winterEdge .pines { top: auto; bottom: 5px }
 @media (min-width: 960px) and (max-width: 1350px) {
   main.wrap:not(.adminPage) { width: 92% }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .winterFriend { animation: winterFloat 4s ease-in-out infinite }
+  .winterFriend { animation: winterFloat 6s ease-in-out infinite }
   .right .winterFriend { animation-delay: -2s }
   .winterEyes { transform-origin: 60px 68px; animation: winterBlink 5s infinite }
   .right .winterEyes { animation-delay: -1.75s }
   .winterFriend .waving { transform-origin: 85px 115px; animation: winterWave 4s ease-in-out infinite }
 }
 @keyframes winterFloat {
-  0%,100% { transform: translateY(3px) rotate(-2deg) }
-  50% { transform: translateY(-5px) rotate(2deg) }
+  0%,100% { transform: translateY(2px) rotate(-1deg) }
+  50% { transform: translateY(-2px) rotate(1deg) }
 }
 @keyframes winterBlink {
   0%,44%,49%,100% { transform: scaleY(1) }
@@ -135,16 +180,6 @@
       radial-gradient(circle, #4e865f 2px, transparent 2.5px) center 36px / 100% 188px;
   }
   .winterEdge > svg { display: none }
-}
-@media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
-  .winterEdge {
-    animation: edgeSparkle 3s ease-in-out infinite alternate;
-  }
-  .winterEdge.right { animation-delay: -3s }
-  @keyframes edgeSparkle {
-    from { opacity: .35 }
-    to { opacity: 1 }
-  }
 }
 @media (max-height: 540px) {
   .winterEdge { display: none }

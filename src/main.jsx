@@ -178,7 +178,6 @@ function App() {
           <button aria-label="Đóng thông báo" onClick={() => setNotice(null)}>×</button>
         </div>
       )}
-      <ChristmasEdges />
       <Header
         key={hash}
         {...common}
@@ -188,6 +187,8 @@ function App() {
         count={cart.reduce((n, item) => n + item.qty, 0)}
       />
       <Shopping {...{cart, setCart, orders, owned, pending, close, page}}>
+      <div className="winterScene">
+      <ChristmasEdges />
       <main className="wrap">
         {page === 'about' ? (
           <About />
@@ -231,6 +232,7 @@ function App() {
           <Home {...common} />
         )}
       </main>
+      </div>
       {!pageTitle && !current && !name && (
         <>
           <Invitation
