@@ -1,5 +1,6 @@
 import { accessFor, editions, pendingLabel, shippingLabel } from './access'
 import { Reader } from './Reader'
+import { ChristmasEdges } from './Noel'
 import { SetupQR, canConfigure } from './PaymentQR'
 import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -177,6 +178,7 @@ function App() {
           <button aria-label="Đóng thông báo" onClick={() => setNotice(null)}>×</button>
         </div>
       )}
+      <ChristmasEdges />
       <Header
         key={hash}
         {...common}

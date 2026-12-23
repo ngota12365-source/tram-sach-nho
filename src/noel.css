@@ -79,32 +79,73 @@
   from {opacity:.7; transform: translateY(5px)}
   to {opacity:1; transform: translateY(0)}
 }
-main.wrap:not(.adminPage)::before,
-main.wrap:not(.adminPage)::after {
-  content: "";
+.winterEdge {
   position: fixed;
+  z-index: 1;
   pointer-events: none;
-  z-index: -1;
-  inset: 0 auto 0 0;
-  width: max(2.45%, (100% - 1230px) / 2);
-  background:
-    url('./christmas-edge.svg') left 94px / min(100%, 155px) auto repeat-y,
-    linear-gradient(90deg, #eee7ce80, transparent);
+  user-select: none;
+  top: 136px;
+  bottom: 175px;
+  width: min(168px, max(4%, (100% - 1230px) / 2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: url('./christmas-edge.svg') center / 100% 100% no-repeat;
 }
-main.wrap:not(.adminPage)::after {
-  left: auto;
-  right: 0;
-  transform: scaleX(-1);
-  background-position: left 48px, left top;
+.winterEdge.left { left: 0 }
+.winterEdge.right { right: 0 }
+.winterEdge > svg {
+  position: static;
+  height: auto;
+  width: 95%;
+  max-height: 23%;
+  overflow: visible;
 }
+.winterEdge .winterFriend { width: 88%; max-height: 39% }
+.winterEdge.right .noel { transform: scaleX(-1) }
+.winterEdge .pines { filter: drop-shadow(0 1px 1px #fff8dc) }
 @media (min-width: 960px) and (max-width: 1350px) {
   main.wrap:not(.adminPage) { width: 92% }
-  main.wrap:not(.adminPage)::before, main.wrap:not(.adminPage)::after { width: 4% }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .winterFriend { animation: winterFloat 4s ease-in-out infinite }
+  .right .winterFriend { animation-delay: -2s }
+  .winterEyes { transform-origin: 60px 68px; animation: winterBlink 5s infinite }
+  .right .winterEyes { animation-delay: -1.75s }
+  .winterFriend .waving { transform-origin: 85px 115px; animation: winterWave 4s ease-in-out infinite }
+}
+@keyframes winterFloat {
+  0%,100% { transform: translateY(3px) rotate(-2deg) }
+  50% { transform: translateY(-5px) rotate(2deg) }
+}
+@keyframes winterBlink {
+  0%,44%,49%,100% { transform: scaleY(1) }
+  46% { transform: scaleY(.1) }
+}
+@keyframes winterWave {
+  0%,35%,100% { transform: rotate(0) }
+  9%,27% { transform: rotate(-19deg) }
+  18% { transform: rotate(9deg) }
 }
 @media (max-width: 959px) {
-  main.wrap:not(.adminPage)::before, main.wrap:not(.adminPage)::after {
+  .winterEdge {
+    width: 2.5%;
     background: radial-gradient(circle, #cf9838 1.5px, transparent 2px) center 0 / 100% 94px,
       radial-gradient(circle, #4e865f 2px, transparent 2.5px) center 36px / 100% 188px;
-    opacity: .52;
   }
+  .winterEdge > svg { display: none }
+}
+@media (max-width: 959px) and (prefers-reduced-motion: no-preference) {
+  .winterEdge {
+    animation: edgeSparkle 3s ease-in-out infinite alternate;
+  }
+  .winterEdge.right { animation-delay: -3s }
+  @keyframes edgeSparkle {
+    from { opacity: .35 }
+    to { opacity: 1 }
+  }
+}
+@media (max-height: 540px) {
+  .winterEdge { display: none }
 }

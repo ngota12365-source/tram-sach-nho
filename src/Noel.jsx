@@ -1,5 +1,67 @@
 import React from 'react'
 
+function WinterFriend({ deer }) {
+  return (
+    <svg className="winterFriend" viewBox="0 0 120 160" stroke="#68382b" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">
+      <g fill="none" strokeWidth="6">
+        {deer ? (
+          <path d="M31 58Q10 46 14 18M13 34L4 27M16 42L26 30M89 58Q110 46 106 18M107 34L116 27M104 42L94 30"/>
+        ) : (
+          <>
+            <path d="M38 114L10 96M17 100L18 89"/>
+            <path className="waving" d="M85 115L105 93L104 82M105 93L114 88"/>
+          </>
+        )}
+      </g>
+      <ellipse cx="60" cy="149" rx="44" ry="5" fill="#29412b" opacity=".12" stroke="none"/>
+      <ellipse cx="60" cy="117" rx="33" ry="32" fill={deer ? '#bc6938' : '#e0f3f2'}/>
+      <ellipse cx="60" cy="122" rx="23" ry="22" fill={deer ? '#ffe5b6' : 'white'} stroke="none"/>
+      {deer ? (
+        <>
+          <path fill="#bc6938" d="M32 59Q18 43 3 53Q6 77 31 72M88 59Q102 43 117 53Q114 77 89 72"/>
+          <path fill="#ef9b7c" stroke="none" d="M26 65L11 58Q16 68 26 65M94 65L109 58Q104 68 94 65"/>
+          <g fill="#68382b">
+            <ellipse cx="36" cy="141" rx="12" ry="10"/>
+            <ellipse cx="84" cy="141" rx="12" ry="10"/>
+          </g>
+        </>
+      ) : <path strokeWidth="7" d="M60 119h.1M60 134h.1"/>}
+      <g fill={deer ? '#168363' : '#df3940'}>
+        <path d="M75 96Q92 99 96 127L82 131L69 104Z"/>
+        <path d="M32 85Q22 99 34 105Q60 115 86 105Q98 99 88 85Z"/>
+        <path stroke="#ffe8a4" strokeWidth="4" d="M40 94l-3 9M50 97l-2 9M84 120l9 -3"/>
+      </g>
+      <ellipse cx="60" cy="68" rx="38" ry="31" fill={deer ? '#e7a360' : '#fff'}/>
+      <g fill="#ff9584" stroke="none">
+        <ellipse cx="34" cy="78" rx="7" ry="4"/><ellipse cx="86" cy="78" rx="7" ry="4"/>
+      </g>
+      {deer && <ellipse cx="60" cy="83" rx="20" ry="14" stroke="none" fill="#ffebca"/>}
+      <g fill="#422e2b" stroke="none" className="winterEyes">
+        {[43,77].map(x => <g key={x}><ellipse cx={x} cy="68" rx="4" ry="5.5"/><circle cx={x+1} cy="66" r="1.6" fill="#fff"/></g>)}
+      </g>
+      <path fill="none" d="M53 86Q60 93 67 86"/>
+      {deer ? <><ellipse cx="60" cy="77" rx="10" ry="7" fill="#ed3844"/><path d="M55 75l3 -1" stroke="#fff"/></> :
+        <path fill="#ff912c" d="M57 73Q52 78 58 81L73 76Z"/>}
+      <g transform={deer ? 'translate(120 0) scale(-1 1)' : undefined}>
+        <path fill="#d7333e" d="M27 44Q33 7 63 10Q90 10 100 35L79 27L90 48Z"/>
+        <path fill="#ff6253" stroke="none" d="M36 35Q45 13 62 15Q49 24 49 34Z"/>
+        <path fill="#fff9ed" d="M23 44Q23 37 32 36Q64 31 92 44Q101 48 94 59Q59 47 27 53Q20 53 23 44Z"/>
+        <circle cx="99" cy="34" r="10" fill="#fff9ed"/>
+      </g>
+    </svg>
+  )
+}
+
+export function ChristmasEdges() {
+  return ['left', 'right'].map(side => (
+    <div key={side} className={'winterEdge ' + side} aria-hidden="true">
+      <Baubles />
+      <WinterFriend deer={side === 'right'} />
+      <Pines />
+    </div>
+  ))
+}
+
 function Glint({ x, y, size = 1 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>

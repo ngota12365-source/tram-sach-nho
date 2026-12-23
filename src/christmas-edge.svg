@@ -1,51 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="740" viewBox="0 0 120 740">
-  <defs>
-    <linearGradient id="fir" x2="1" y2="1">
-      <stop stop-color="#124632"/><stop offset="1" stop-color="#628961"/>
-    </linearGradient>
-    <radialGradient id="red" cx=".32" cy=".24" r=".8">
-      <stop stop-color="#ff8c71"/><stop offset=".55" stop-color="#d83c36"/><stop offset="1" stop-color="#922434"/>
-    </radialGradient>
-    <g id="twig" fill="url(#fir)">
-      <path d="M0 2Q34 3 64 0Q36 -4 0 -2Z"/>
-      <path id="needles" d="M4 0Q11 -16 28 -22Q22 -10 10 0M16 0Q25 -17 40 -19Q34 -8 22 0M28 0Q39 -14 50 -15Q44 -5 34 0M40 0Q50 -11 62 -10Q54 -3 46 0M50 0Q64 -7 72 -4Q65 0 55 1"/>
-      <use xlink:href="#needles" transform="translate(3) scale(.95 -1)"/>
-    </g>
-    <g id="sprig">
-      <use xlink:href="#twig" transform="rotate(-22)"/>
-      <use xlink:href="#twig" transform="rotate(53) scale(.88)"/>
-      <use xlink:href="#twig" transform="rotate(15) scale(1.16)"/>
-      <g fill="#b82f30" stroke="#fae9c7" stroke-width="1">
-        <circle cx="24" cy="4" r="6"/><circle cx="33" cy="10" r="6"/><circle cx="23" cy="15" r="6"/>
-      </g>
-    </g>
-    <path id="spark" fill="#dfab47" d="M0 -10Q1 -1 7 0Q1 1 0 10Q-1 1 -7 0Q-1 -1 0 -10"/>
-    <g id="flake" fill="none" stroke="#c49640" stroke-width="1.6" stroke-linecap="round">
-      <path id="arm" d="M0 -18V18M-5 -13L0 -8L5 -13M-5 13L0 8L5 13"/>
-      <use xlink:href="#arm" transform="rotate(60)"/><use xlink:href="#arm" transform="rotate(120)"/>
-    </g>
-    <g id="ornament">
-      <path stroke="#bd8d40" stroke-width="1.6" d="M0 -100V-16"/>
-      <rect fill="#cea048" x="-5" y="-26" width="10" height="8" rx="2"/>
-      <circle fill="url(#red)" r="21"/>
-      <path d="M-20 -4Q0 9 20 -4M-20 2Q0 15 20 2" fill="none" stroke="#ffe6a3" stroke-width="2"/>
-      <ellipse fill="#ffedcf" opacity=".73" cx="-8" cy="-12" rx="4" ry="2.5" transform="rotate(-18)"/>
-    </g>
-  </defs>
-  <use xlink:href="#spark" x="35" y="28"/>
-  <use xlink:href="#ornament" x="53" y="185"/>
-  <use xlink:href="#sprig" transform="translate(-8 82) rotate(6) scale(1.23)"/>
-  <use xlink:href="#spark" x="92" y="157"/>
-  <use xlink:href="#flake" x="23" y="252"/>
-  <use xlink:href="#spark" x="78" y="321"/>
-  <use xlink:href="#sprig" transform="translate(-3 424) rotate(-32) scale(.95)"/>
-  <use xlink:href="#spark" x="43" y="483"/>
-  <use xlink:href="#flake" transform="translate(68 568) scale(1.26)" opacity=".72"/>
-  <use xlink:href="#twig" transform="translate(-19 664) rotate(35)"/>
-  <use xlink:href="#spark" x="88" y="697"/>
-  <g fill="#d6ad5d">
-    <circle cx="75" cy="54" r="3"/><circle cx="13" cy="153" r="3"/><circle cx="68" cy="279" r="2"/>
-    <circle cx="21" cy="366" r="3"/><circle cx="84" cy="451" r="2"/><circle cx="17" cy="527" r="3"/>
-    <circle cx="35" cy="616" r="2"/><circle cx="63" cy="657" r="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 500" preserveAspectRatio="none">
+  <g fill="#ffc64b" stroke="#fff9da" stroke-width="1.5">
+    <path d="M22 98L26 111L36 115L26 119L22 132L18 119L8 115L18 111Z"/>
+    <path d="M76 348L79 358L88 362L79 366L76 376L73 366L64 362L73 358Z"/>
+  </g>
+  <g fill="#fffcf2" stroke="#b9d9ce" stroke-width="1">
+    <circle cx="77" cy="83" r="4"/><circle cx="61" cy="150" r="3"/>
+    <circle cx="19" cy="380" r="4"/><circle cx="38" cy="336" r="3"/>
+    <circle cx="90" cy="418" r="3"/><circle cx="9" cy="163" r="3"/>
   </g>
 </svg>
