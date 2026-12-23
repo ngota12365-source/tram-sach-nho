@@ -79,3 +79,32 @@
   from {opacity:.7; transform: translateY(5px)}
   to {opacity:1; transform: translateY(0)}
 }
+main.wrap:not(.adminPage)::before,
+main.wrap:not(.adminPage)::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: max(2.45%, (100% - 1230px) / 2);
+  background:
+    url('./christmas-edge.svg') left 94px / min(100%, 155px) auto repeat-y,
+    linear-gradient(90deg, #eee7ce80, transparent);
+}
+main.wrap:not(.adminPage)::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+  background-position: left 48px, left top;
+}
+@media (min-width: 960px) and (max-width: 1350px) {
+  main.wrap:not(.adminPage) { width: 92% }
+  main.wrap:not(.adminPage)::before, main.wrap:not(.adminPage)::after { width: 4% }
+}
+@media (max-width: 959px) {
+  main.wrap:not(.adminPage)::before, main.wrap:not(.adminPage)::after {
+    background: radial-gradient(circle, #cf9838 1.5px, transparent 2px) center 0 / 100% 94px,
+      radial-gradient(circle, #4e865f 2px, transparent 2.5px) center 36px / 100% 188px;
+    opacity: .52;
+  }
+}

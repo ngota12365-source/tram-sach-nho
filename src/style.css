@@ -546,9 +546,10 @@ dialog .reader article {
 .benefits {
   display: flex;
   align-items: center;
-  background: #fffdf5;
-  border: 1px solid #d6dfce;
-  border-radius: 12px;
+  background: linear-gradient(110deg, #edf4e7, #fffbeb 45%, #f2f5e6);
+  border: 1px solid #d2dbc4;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 8px #273d2108;
   color: var(--forest);
   overflow: hidden;
 }
@@ -561,7 +562,7 @@ dialog .reader article {
 .benefitWindow ul {
   display: flex;
   flex: 0 0 100%;
-  min-width: 960px;
+  min-width: 1024px;
   list-style: none;
   margin: 0;
   padding: 12px 0;
@@ -573,13 +574,32 @@ dialog .reader article {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  border-right: 1px solid #d6dfce;
+  position: relative;
   line-height: 1.5;
   font-size: 14px;
 }
-.benefitWindow svg { width: 32px; height: 32px; color: var(--brand) }
+.benefitWindow li::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  width: 11px;
+  height: 16px;
+  background: #c29038;
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+}
+.benefitWindow svg {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 50%;
+  color: #ffedb6;
+  background: var(--forest);
+  box-shadow: 0 0 0 2px #fffaf0, 0 0 0 3px #dbc995;
+}
+.benefitWindow li:nth-child(even) svg { background: #943935 }
 .benefitWindow span { display: block; color: #47584c; font-size: 13px }
 .benefits button { display: grid; place-items: center; width: 44px; height: 44px }
+.benefits button svg { background: #ffffffa8; border: 1px solid #d4dfcd; border-radius: 50%; width: 32px; height: 32px; padding: 7px }
 @keyframes scrollBenefits { to { transform: translateX(-100%) } }
 .benefitWindow[data-paused="true"] ul { animation-play-state: paused }
 @media (hover: hover) {
@@ -587,7 +607,7 @@ dialog .reader article {
 }
 @media (max-width: 650px) {
   .benefitWindow ul { padding: 10px 0; animation-duration: 42s }
-  .benefitWindow svg { width: 28px; height: 28px }
+  .benefitWindow svg { width: 38px; height: 38px; padding: 8px }
 }
 @media (prefers-reduced-motion: reduce) {
   .benefitWindow { overflow-x: auto }
