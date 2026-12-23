@@ -1,6 +1,13 @@
 import React from 'react'
 import './snowballGame.css'
 
+// Particle endpoints in the snowman's 100 × 100 coordinate system.
+const flakes = [
+  [-23, -12, 3], [-9, -23, 2], [8, -21, 3.4], [23, -15, 2.6],
+  [36, -5, 2], [28, 8, 4], [15, 18, 2.4], [6, 27, 3],
+  [-13, 15, 2.5], [-28, 4, 2],
+]
+
 function Snowman({ right }) {
   return (
     <svg className={right ? 'snowPlayer rival' : 'snowPlayer'} viewBox="0 0 100 100">
@@ -23,7 +30,7 @@ function Snowman({ right }) {
           <rect x="17" y="22" width="51" height="10" rx="5" fill="var(--wool)" stroke="var(--trim)" strokeWidth="1.6"/>
           <path d="M23 27h39" stroke="#ffe09d" strokeDasharray="3 5" strokeWidth="3"/>
         </g>
-        <path d="M41 38v1m17-3v1" stroke="#243d36" strokeWidth="4.8" />
+        <path className="volleyEyes" d="M41 38v1m17-3v1" stroke="#243d36" strokeWidth="4.8" />
         <path d="m50 40 17 2-17 4Z" fill="#f58c26" stroke="#db6b18" strokeWidth="1.5" />
         <ellipse cx="35" cy="45" rx="5" ry="3" fill="#ffb1a0"/>
         <path d="M43 48q6 6 12 0" stroke="#47302a" strokeWidth="2" fill="none" />
@@ -31,7 +38,15 @@ function Snowman({ right }) {
           <path d="M64 67 78 55 84 37" stroke="#754632" strokeWidth="4.2" fill="none"/>
           <path d="M79 42Q70 31 74 28Q77 26 79 30Q80 18 89 21Q98 24 88 44Z" fill="var(--wool)" stroke="var(--trim)" strokeWidth="1.6"/>
           <path d="m78 40 10 4" stroke="#ffda82" strokeWidth="5"/>
+          <circle className="heldSnow" cx="85" cy="18" r="9" fill="white" stroke="#8dbabc" />
         </g>
+      </g>
+      <g transform="translate(65 28)" fill="#fff" stroke="#8ebfc5" strokeWidth=".8">
+        <circle className="powderPuff" r="13" />
+        {flakes.map(([x,y,r]) => (
+          <circle key={x} className="snowChip" r={r}
+            style={{ '--dx': x + 'px', '--dy': y + 'px' }} />
+        ))}
       </g>
     </svg>
   )
@@ -43,6 +58,7 @@ export function SnowballGame() {
       <Snowman />
       <Snowman right />
       <div className="snowCourt"><div className="snowFlight"><i /></div></div>
+      <div className="snowCourt rival"><div className="snowFlight"><i /></div></div>
     </div>
   )
 }
