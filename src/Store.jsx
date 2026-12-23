@@ -6,6 +6,10 @@ import {
   Bell,
   Gift,
   TrendingUp,
+  Truck,
+  ShieldCheck,
+  Tag,
+  Headset,
   Menu,
   Pause,
   Play,
@@ -422,11 +426,44 @@ function Flash({ open, browse }) {
     </section>
   )
 }
+const benefits = [
+  [Truck, 'Giao hàng toàn quốc', 'Nhận sách sau 3 ngày'],
+  [ShieldCheck, 'Sách chính hãng', 'Đảm bảo chất lượng'],
+  [Tag, 'Ưu đãi hấp dẫn', 'Giảm giá đến 40%'],
+  [Headset, 'Hỗ trợ 24/7', 'Luôn sẵn sàng đồng hành'],
+]
+
+function Benefits() {
+  const [paused, setPaused] = useState(false)
+  const Control = paused ? Play : Pause
+  return (
+    <section className="benefits" aria-label="Quyền lợi khi mua sách">
+      <div className="benefitWindow" data-paused={paused}>
+        {[0, 1].map(copy => (
+          <ul key={copy} aria-hidden={copy === 1}>
+            {benefits.map(([Icon, title, detail]) => (
+              <li key={title}>
+                <Icon aria-hidden="true" strokeWidth={1.8} />
+                <div><strong>{title}</strong><span>{detail}</span></div>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <button type="button" onClick={() => setPaused(!paused)}
+        aria-label={paused ? 'Tiếp tục chạy thông tin' : 'Tạm dừng chạy thông tin'}>
+        <Control size={16} />
+      </button>
+    </section>
+  )
+}
+
 export function Home({ browse, open }) {
   const [tab, set] = useState('Xu hướng theo ngày')
   return (
     <>
       <Promo browse={browse} />
+      <Benefits />
       <Flash {...{ open, browse }} />
       <section className="panel">
         <h2 className="sectionTitle">

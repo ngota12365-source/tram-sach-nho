@@ -543,6 +543,57 @@ dialog .reader article {
   box-shadow: 0 0 0 100vmax #1b5836;
   clip-path: inset(0 -100vmax);
 }
+.benefits {
+  display: flex;
+  align-items: center;
+  background: #fffdf5;
+  border: 1px solid #d6dfce;
+  border-radius: 12px;
+  color: var(--forest);
+  overflow: hidden;
+}
+.benefitWindow {
+  display: flex;
+  overflow: hidden;
+  flex: 1;
+  mask-image: linear-gradient(90deg, transparent, black 14px, black calc(100% - 14px), transparent);
+}
+.benefitWindow ul {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 960px;
+  list-style: none;
+  margin: 0;
+  padding: 12px 0;
+  animation: scrollBenefits 36s linear infinite;
+}
+.benefitWindow li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-right: 1px solid #d6dfce;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.benefitWindow svg { width: 32px; height: 32px; color: var(--brand) }
+.benefitWindow span { display: block; color: #47584c; font-size: 13px }
+.benefits button { display: grid; place-items: center; width: 44px; height: 44px }
+@keyframes scrollBenefits { to { transform: translateX(-100%) } }
+.benefitWindow[data-paused="true"] ul { animation-play-state: paused }
+@media (hover: hover) {
+  .benefitWindow:hover ul { animation-play-state: paused }
+}
+@media (max-width: 650px) {
+  .benefitWindow ul { padding: 10px 0; animation-duration: 42s }
+  .benefitWindow svg { width: 28px; height: 28px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .benefitWindow { overflow-x: auto }
+  .benefitWindow ul { animation: none }
+  .benefitWindow ul[aria-hidden="true"], .benefits button { display: none }
+}
 .sale.panel {
   background: var(--cream);
 }
