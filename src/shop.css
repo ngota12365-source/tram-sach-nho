@@ -142,8 +142,9 @@ button:disabled {
   text-align: left;
   border-bottom: 1px solid var(--border);
 }
-.line img {
+.line .shelfCover {
   width: 52px;
+  height: 76px;
   max-height: 82px;
   object-fit: contain;
 }
@@ -224,7 +225,7 @@ button:disabled {
   .line {
     font-size: 12px;
   }
-  .line img {
+  .line .shelfCover {
     width: 40px;
   }
   .line .step button {

@@ -1,3 +1,4 @@
+import { ShelfCover } from './ShelfCover'
 import { LocationFields, savedCity } from './LocationFields'
 import { pendingLabel, timing } from './access'
 import { PaymentQR } from './PaymentQR'
@@ -172,7 +173,7 @@ function Lines({ cart, setCart, orders, open, readonly = false }) {
                 disabled={!b.code}
                 onClick={() => open('book', b, item.d)}
               >
-                <img src={b.cover} alt="" />
+                <ShelfCover src={b.cover} alt="" />
                 <span>
                   {b.title}
                   <small>

@@ -200,8 +200,9 @@ input {
 .popover button:hover {
   background: var(--mint);
 }
-.popover img {
+.popover .shelfCover {
   width: 30px;
+  height: 42px;
 }
 main.wrap {
   display: grid;

@@ -1,3 +1,4 @@
+import { ShelfCover } from './ShelfCover'
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Headset, MessageCircle, Phone, ShoppingCart, X } from 'lucide-react'
 import { money, remaining } from './data'
@@ -133,7 +134,7 @@ export function QuickView({ b, digital, open, orders, cart, owned, pending, Step
     ? owned.includes(b.id) ? 'Đã có trong thư viện' : pending.includes(b.id) ? 'Đang chờ xử lý' : ''
     : stock === 0 ? 'Hết sách giấy' : available <= 0 ? 'Đã thêm tối đa vào giỏ' : ''
   return <div className="quickBook">
-    <img className="cover" src={b.cover} alt={b.title} />
+    <ShelfCover className="cover" src={b.cover} alt={b.title} />
     <div>
       <small>{b.category} · {b.code}</small>
       <h2>{b.title}</h2>

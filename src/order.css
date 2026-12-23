@@ -135,7 +135,7 @@
   align-items: stretch;
   font-weight: 400;
 }
-.rowbook img {
+.rowbook .shelfCover {
   width: 104px;
   height: 122px;
   object-fit: contain;
@@ -383,7 +383,7 @@
   grid-template-columns: minmax(0, 1fr) 80px 140px;
   padding: 12px 0;
 }
-.review .rowbook img {
+.review .rowbook .shelfCover {
   height: 92px;
   width: 73px;
 }
@@ -441,7 +441,7 @@
   .rowbook {
     gap: 10px;
   }
-  .rowbook img {
+  .rowbook .shelfCover {
     width: 78px;
     height: 112px;
   }
@@ -505,8 +505,8 @@
     grid-row: 1;
     font-size: 13px;
   }
-  .rowbook img,
-  .review .rowbook img {
+  .rowbook .shelfCover,
+  .review .rowbook .shelfCover {
     width: 68px;
     height: 99px;
   }

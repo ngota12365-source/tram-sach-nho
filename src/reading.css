@@ -133,9 +133,10 @@
   align-items: flex-start;
   gap: 7px;
 }
-.bookcase img,
-.readingDesk aside img {
+.bookcase .shelfCover,
+.readingDesk aside .shelfCover {
   width: 100%;
+  height: auto;
   aspect-ratio: 0.662;
   object-fit: cover;
   box-shadow:
@@ -144,7 +145,7 @@
   border-radius: 3px 6px 6px 3px;
   margin-bottom: 10px;
 }
-.bookcase a:hover img {
+.bookcase a:hover .shelfCover {
   transform: translateY(-3px);
 }
 .bookcase strong {
@@ -263,7 +264,7 @@
   text-align: center;
   padding: 14px 0;
 }
-.readingDesk aside img {
+.readingDesk aside .shelfCover {
   width: 142px;
 }
 .readingDesk aside h2 {

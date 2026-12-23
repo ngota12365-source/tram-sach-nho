@@ -9,7 +9,7 @@
 .adminOrder {padding:22px;border:1px solid var(--border)}
 .adminOrder h2 {color:var(--brand);margin-top:4px}
 .adminItem {display:flex;align-items:center;gap:12px;margin:14px 0;padding-top:14px;border-top:1px solid var(--border)}
-.adminItem img {width:46px;height:60px;object-fit:contain}
+.adminItem .shelfCover {width:46px;height:60px;object-fit:contain}
 .adminItem small {display:block}
 .adminConfirm,.adminResult {border-radius:10px;padding:14px;background:var(--mint);color:var(--forest)}
 .adminConfirm {margin-top:16px}

@@ -1,3 +1,4 @@
+import { ShelfCover } from './ShelfCover'
 import React, { useState, useEffect } from 'react'
 import {
   ArrowLeft,
@@ -117,7 +118,7 @@ function Reading({ book, account }) {
       )}
       <div className="readingDesk">
         <aside className={menu ? 'expanded' : ''}>
-          <img src={cover} alt="" />
+          <ShelfCover src={cover} alt="" />
           <h2>{title}</h2>
           <small>{type} · Trạm Sách Nhỏ</small>
           <nav aria-label="Mục lục">

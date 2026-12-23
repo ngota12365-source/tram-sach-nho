@@ -1,3 +1,4 @@
+import { ShelfCover } from './ShelfCover'
 import { Pines } from './Noel'
 import React, { useState } from 'react'
 import {
@@ -69,7 +70,7 @@ export function Product({
       </Crumbs>
       <article className="product">
         <section className="panel showcase">
-          <img className="cover" src={b.cover} alt={b.title} />
+          <ShelfCover className="cover" src={b.cover} alt={b.title} />
           {sample}
           {controls}
           <h3>Chính sách của Trạm Sách Nhỏ</h3>

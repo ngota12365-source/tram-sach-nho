@@ -1,3 +1,4 @@
+import { ShelfCover } from './ShelfCover'
 import { LocationFields } from './LocationFields'
 import { deliveryDate } from './shipping'
 import { Baubles } from './Noel'
@@ -458,7 +459,7 @@ function Orders({ account, open }) {
               const unlocked = readable(row)
               return (
                 <div className="orderBook" key={b.id + String(row.d)}>
-                  <img src={b.cover} alt="" />
+                  <ShelfCover src={b.cover} alt="" />
                   <div>
                     <strong>{b.title}</strong>
                     <small>{row.d ? 'Ebook' : 'Sách giấy'} × {row.qty}</small>
@@ -538,7 +539,7 @@ function Shelf({ library, owned, pending, account, open, browse }) {
                   : Math.min(savedPage, b.pages.length - 1)
               return (
                 <a key={id} href={'#read=' + id}>
-                  <img src={b.cover} alt="" />
+                  <ShelfCover src={b.cover} alt="" />
                   <strong>{b.title}</strong>
                   <small>{b.type}</small>
                   <progress
@@ -570,7 +571,7 @@ function Shelf({ library, owned, pending, account, open, browse }) {
   return list.length ? (
     list.map((b) => (
       <div className="line shelf" key={b.id}>
-        <img src={b.cover} alt="" />
+        <ShelfCover src={b.cover} alt="" />
         <div>
           <strong>{b.title}</strong>
           <small>{b.author}</small>
@@ -774,7 +775,7 @@ export function AccountPage(props) {
             <h3>Đơn hàng gần nhất</h3>
             {m.orders.length ? (
               <button className="line" onClick={() => open('Đơn hàng')}>
-                <img
+                <ShelfCover
                   src={
                     inventory.find((b) => b.id === m.orders[0].cart[0].id).cover
                   }

@@ -1,0 +1,157 @@
+:root {
+  --winter-paper: #fffaf0;
+  --winter-line: #a2bfaa;
+  --winter-shadow: 0 3px 10px #143c2c0a;
+  --winter-art: radial-gradient(ellipse at 50% 75%,#e2efe0,#c2ddcf 72%,#afcfc2);
+}
+
+/* Shared surfaces. Preserve the existing campaign and home section colours. */
+:is(.listing,.product,.members,.basket,.payment,.adminPage,.aboutShop,.play,.access,.quickDialog) {
+  --border: #d1dfcf;
+  --mint: #e0f0e3;
+}
+.winterScene :is(.filters,.summary,.quantity,.specs,.access,.members aside,.memberBody.panel,
+  .basket .panel,.payment > .panel,.shopStory section,.shopValues,.shopClosing section,.tabletop),
+.adminPage .panel, .orderPage .history,
+dialog:not(.teamDialog,.invite) {
+  background-color: var(--winter-paper);
+  border: 1px solid var(--winter-line);
+  border-radius: 14px;
+  box-shadow: var(--winter-shadow);
+}
+.winterScene :is(.results,.related,.showcase) { border-radius: 14px }
+.winterScene .sort {
+  background: var(--winter-paper);
+  border-radius: 13px 13px 0 0;
+  border-bottom: 1px solid var(--winter-line);
+}
+.winterScene :is(.filters strong,.sort h2,.summary h1,.product h2,.memberBody h1,.payment h2,.voucher h2),
+.adminPage h1:not(.adminHeading *) { color: var(--forest) }
+.winterScene :is(.filters,.summary,.members,.basket,.payment,.access) :is(select,input:not([type=checkbox],[type=radio]),.step),
+.quickBook .step,.adminLogin input {
+  border-color: var(--winter-line);
+  background-color: #fffefa;
+}
+.winterScene :is(.formats button,.secondary),.quickBook .secondary { background-color: #fff6de }
+:is(.product,.quickBook) .formats button[aria-pressed=true],
+.winterScene .secondary[aria-pressed=true] { background: #d3ead7; border-color: var(--brand) }
+.winterScene .step { border-radius: 9px }
+.winterScene .buy button,.quickBook .buy button { min-height: 44px }
+.winterScene .product .showcase { background-color: #eef5e9 }
+.showcase > .cover,.quickBook .cover,.bookcase .shelfCover {
+  background: var(--winter-art);
+  border-radius: 11px;
+  padding: 12px;
+  box-shadow: inset 0 0 0 1px #71958052;
+}
+.quickBook .cover { height: min(360px,40vh); filter: none }
+.product .specs dt { color: #49614f }
+.product .specs dl > div:nth-child(odd) { background: #edf3e6 }
+.product .specs dl > div { padding-inline: 8px; border-radius: 6px }
+.shelfCover { flex-shrink: 0 }
+
+/* Cart lines stay on the same grid as their column headings. */
+.basket h1,.payment h1 {
+  color: var(--forest);
+  text-transform: none;
+  font-size: clamp(21px,2vw,28px);
+  font-weight: 700;
+}
+.basket .lines > .panel:not(.rowhead),.review .panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.basket .lines .cartrow {
+  background: var(--winter-paper);
+  border: 1px solid var(--winter-line);
+  border-radius: 13px;
+  box-shadow: var(--winter-shadow);
+}
+.basket .cartrow + .cartrow { margin-top: 10px }
+.basket .panel.rowhead { background: #eaf4e8 }
+.winterScene .amounts > div:last-child {
+  background-color: #fff0cb;
+  border-radius: 9px;
+  padding: 12px 10px;
+  color: var(--forest);
+}
+.confirm {
+  background: #fffbf1;
+  border-top: 1px solid var(--winter-line);
+  box-shadow: 0 -4px 15px #143c2c10, 0 0 0 100vmax #fffbf1;
+}
+.payment .choice { border-radius: 9px; padding-inline: 8px }
+.payment .choice:has(input:checked) { background: #e4f1e3; box-shadow: inset 0 0 0 1px #95baa1 }
+.transfer img { background-color: white }
+
+/* Account, library and orders */
+.members .identity,.orderSummary,.members .compactAccount { background-color: #e4f0e1 }
+.members .stats a,.members .offers > div,.members .pointsBox { border: 1px solid #b0cbb2 }
+.orderPage .orderFilters { gap: 8px; border: none; padding-block: 4px }
+.orderFilters button {
+  background: var(--winter-paper);
+  border: 1px solid var(--winter-line);
+  border-radius: 10px;
+  padding: 9px 14px;
+  min-height: 44px;
+}
+.orderFilters button[aria-pressed=true] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: white;
+}
+.orderBadge.pendingOrder { background: #ffda83; color: #613907 }
+.orderBadge.doneOrder { background: #c9e8c5; color: #114828 }
+.orderPage .orderSummary { border-top: 1px solid #cadcc9 }
+.bookcase a {
+  border: 1px solid var(--winter-line);
+  border-radius: 13px;
+  background: #fff3d9;
+  padding: 9px;
+  min-width: 0;
+}
+.bookcase .shelfCover { margin-bottom: 2px; padding: 8px }
+.readingRoom:not(.night) {
+  --ground: #dceadd;
+  --edge: #bfd3bf;
+  --paper: #fffaf0;
+}
+body:has(.adminPage) { min-height: 100svh; background: linear-gradient(115deg,#b6d4c5,#edf4e6) }
+.tabletop .gameStatus { color: var(--forest) }
+.tabletop .gameStatus button { color: var(--ochre) }
+.adminPage .adminHeading { background: linear-gradient(125deg,#103f25,#24634b) }
+.adminPage .panel { overflow-wrap: anywhere }
+.adminHeading .wordmark { color: var(--winter-paper) }
+.winterScene .shopMission { background: #fff1ce; border-color: #cfb982 }
+.winterScene .shopClosing section:last-child { background: #e4f2e4 }
+
+/* Use the existing snow animation only on non-interactive outer edges. */
+.winterScene :is(.summary,.filters,.shopValues) { position: relative }
+@media(max-width:700px) {
+  .winterScene :is(.summary,.quantity,.specs,.basket .panel,.payment > .panel,.access,.memberBody.panel) {
+    border-radius: 11px;
+  }
+  .winterScene .sort { flex-wrap: wrap; gap: 8px }
+  .winterScene .sort select { max-width: 100% }
+  .orderFilters button { padding-inline: 10px }
+  .payment .choice { padding-inline: 5px }
+  .winterScene :is(.payment,.memberForm,.access) input:not([type=checkbox],[type=radio]),
+  .locationQuery input,.adminLogin input { font-size: 16px }
+  .quickBook .cover { padding: 6px }
+  .winterScene .rowbook { min-width: 0; overflow-wrap: anywhere }
+  .winterScene .rowbook > span { min-width: 0 }
+}
+@media(max-width:650px) {
+  .payheading { gap: 9px; flex-wrap: wrap }
+  .payment .payheading h1 { padding-left: 9px; font-size: 19px; white-space: nowrap }
+  .payheading button { font-size: 12px; min-height: 38px }
+  .payment .confirm .wrap { padding-right: 46px; column-gap: 8px }
+  .payment .confirm small { margin-right: -46px }
+  .payment .confirm button { font-size: clamp(12px,3.6vw,14px) }
+  body:has(.payment) .contactFloat { bottom: 11px; right: 8px }
+}
+@media(max-width:355px) {
+  .payheading { flex-direction: column; align-items: flex-start; gap: 2px }
+  .payment .payheading h1 { padding-left: 0; border: 0 }
+}

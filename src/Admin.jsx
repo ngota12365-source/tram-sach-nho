@@ -1,3 +1,4 @@
+import { ShelfCover } from './ShelfCover'
 import { deliveryDate } from './shipping'
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { admin, approve, watchQueue, checkTotal } from './cloud'
@@ -98,7 +99,7 @@ export function Admin() {
                 {order.cart.map(row => {
                   const book = inventory.find(b => b.id === row.id)
                   return <div className="adminItem" key={row.id + ':' + row.d}>
-                    {book && <img src={book.cover} alt="" />}
+                    {book && <ShelfCover src={book.cover} alt="" />}
                     <div><b>{book?.title || 'Sách đã ngừng bán'}</b>
                       <small>{row.d ? 'Ebook' : 'Sách giấy'} × {row.qty}</small>
                     </div>

@@ -34,6 +34,7 @@ import { Shopping } from './Shopping'
 import './shopping.css'
 import './snowfall.css'
 import './orders.css'
+import './winterPages.css'
 
 function App() {
   const [hash, setHash] = useState(location.hash)
