@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="260" height="980" viewBox="0 0 260 980">
+  <defs>
+    <linearGradient id="hill" x2="0" y2="1">
+      <stop stop-color="#95b7a8"/><stop offset="1" stop-color="#f5f7ec" stop-opacity="0"/>
+    </linearGradient>
+    <g id="pine">
+      <path fill="#527e6b" d="M0 -164L-18 -118L-10 -120L-31 -87L-18 -91L-39 -54L-21 -59L-49 -17L-5 -23V0H5V-23L49 -17L21 -59L39 -54L18 -91L31 -87L10 -120L18 -118Z"/>
+      <path fill="#fbffff" d="M0 -165L-17 -120L-5 -129L0 -126L6 -131L17 -120Z M-12 -114L-30 -88L-8 -96L-5 -93L5 -100L28 -89L11 -114L15 -105L2 -112L-12 -104Z M-19 -86L-38 -55L-23 -63L-17 -61L0 -72L12 -66L17 -69L39 -55L19 -86L22 -78L6 -84L-5 -80L-20 -75Z M-23 -55L-48 -18L-31 -24L-23 -23L-6 -35L3 -30L16 -35L31 -26L45 -20L24 -54L27 -44L11 -50L0 -46L-13 -50L-28 -39Z"/>
+    </g>
+    <g id="copse">
+      <use xlink:href="#pine" transform="translate(38 0) scale(.9)"/>
+      <use xlink:href="#pine" transform="translate(117 -14) scale(.52)"/>
+      <use xlink:href="#pine" transform="translate(82 6) scale(.71)"/>
+      <use xlink:href="#pine" transform="translate(158 7) scale(.48)"/>
+    </g>
+    <g id="ridge">
+      <path fill="url(#hill)" d="M0 0Q32 34 55 34T123 56Q155 60 260 118V241H0Z"/>
+      <use xlink:href="#copse" transform="translate(15 146)" opacity=".56"/>
+      <use xlink:href="#copse" transform="translate(140 162) scale(.55)" opacity=".32"/>
+      <path fill="url(#hill)" d="M0 104Q144 147 260 157V290H0Z"/>
+    </g>
+  </defs>
+  <use xlink:href="#ridge" y="155" opacity=".42"/>
+  <use xlink:href="#ridge" y="410" opacity=".6"/>
+  <use xlink:href="#pine" transform="translate(10 660) scale(1.55)" opacity=".62"/>
+  <use xlink:href="#pine" transform="translate(80 702) scale(.86)" opacity=".5"/>
+  <use xlink:href="#copse" y="780" opacity=".66"/>
+  <path d="M0 715Q118 792 260 785V948H0Z" fill="url(#hill)" opacity=".6"/>
+  <path d="M0 714Q118 784 260 785Q102 791 0 737Z" fill="#fff" opacity=".78"/>
+</svg>

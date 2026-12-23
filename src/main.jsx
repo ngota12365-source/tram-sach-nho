@@ -1,6 +1,7 @@
 import { accessFor, editions, pendingLabel, shippingLabel } from './access'
 import { Reader } from './Reader'
 import { ChristmasEdges } from './Noel'
+import { Snowfall } from './Snowfall'
 import { SetupQR, canConfigure } from './PaymentQR'
 import React, { useState, useEffect, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -31,6 +32,7 @@ import './noel.css'
 import './shopInfo.css'
 import { Shopping } from './Shopping'
 import './shopping.css'
+import './snowfall.css'
 import './orders.css'
 
 function App() {
@@ -186,6 +188,7 @@ function App() {
         orders={orders}
         count={cart.reduce((n, item) => n + item.qty, 0)}
       />
+      <Snowfall quiet={page === 'checkout' || page === 'cart' || isMemberPage || page === 'game'} />
       <Shopping {...{cart, setCart, orders, owned, pending, close, page}}>
       <div className="winterScene">
       <ChristmasEdges />
