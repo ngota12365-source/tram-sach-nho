@@ -2,13 +2,44 @@ import { pendingLabel, timing, status } from './access'
 import React, { useEffect, useRef } from 'react'
 import { X, Minus, Plus, Clock3 } from 'lucide-react'
 import { QuickView } from './Shopping'
+import { giaLaiFee, standardFee, shippingThreshold } from './shipping'
 
+function ShippingPolicy() {
+  const amount = value => value.toLocaleString('vi-VN') + 'đ'
+  const threshold = amount(shippingThreshold)
+  return (
+    <table className="shippingPolicy" aria-labelledby="heading">
+      <thead>
+        <tr>
+          <th scope="col">Khu vực giao hàng</th>
+          <th scope="col">Giá trị đơn hàng</th>
+          <th scope="col">Phí giao hàng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Nội thành tỉnh Gia Lai</th>
+          <td>Dưới {threshold}</td>
+          <td>{amount(giaLaiFee)}</td>
+        </tr>
+        <tr>
+          <th scope="row">Ngoại thành tỉnh Gia Lai</th>
+          <td>Dưới {threshold}</td>
+          <td>{amount(standardFee)}</td>
+        </tr>
+        <tr>
+          <th scope="row">Toàn tỉnh (nội &amp; ngoại thành)</th>
+          <td>Từ {threshold} trở lên</td>
+          <td>Miễn phí (0đ)</td>
+        </tr>
+      </tbody>
+    </table>
+  )
+}
 
 const info = {
   'Hướng dẫn mua hàng':
     'Chọn đầu sách, chọn định dạng rồi thêm vào giỏ hàng. Kiểm tra số lượng và xác nhận đơn. Ebook chỉ được mở sau khi đơn hàng được xác nhận.',
-  'Giao hàng':
-    'Chọn địa chỉ nhận sách giấy để xem phí vận chuyển và ngày giao dự kiến khi thanh toán. Đơn chỉ có ebook không cần địa chỉ giao hàng.',
   'Đổi trả':
     'Nếu nhận nhầm sách hoặc sách bị hư hỏng, hãy liên hệ 1800 9050 và cung cấp mã đơn hàng để được hỗ trợ. Với đơn đang chờ xử lý, bạn có thể chọn Hủy đơn trong mục Đơn hàng.',
   'Bảo mật và điều khoản':
@@ -64,6 +95,7 @@ export function ShopDialog(props) {
     return () => el.close()
   }, [])
   const labels = {
+    'Giao hàng': 'Chính sách giao hàng',
     account: 'Tài khoản',
     library: 'Thư viện của tôi',
 
@@ -110,6 +142,8 @@ export function ShopDialog(props) {
               Xem đơn hàng
             </button>
           </div>
+        ) : view === 'Giao hàng' ? (
+          <ShippingPolicy />
         ) : (
           <p>{info[view]}</p>
         )}
