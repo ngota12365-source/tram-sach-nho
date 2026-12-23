@@ -34,7 +34,7 @@ body:has(.snowfall) .campaign .snow { display: none }
 .winterScene.melting .winterEdge .winterFriend { animation-play-state: paused }
 .winterScene {
   isolation: isolate;
-  background: linear-gradient(90deg,#dbe8df, #f9f8f0 22% 78%, #dbe8df);
+  background: linear-gradient(90deg,#9dbfaf, #d6e6d9 25% 75%, #9dbfaf);
 }
 .winterScene::before, .winterScene::after {
   content: '';
@@ -57,7 +57,8 @@ body:has(.snowfall) .campaign .snow { display: none }
 .winterScene .winterEdge .baubles { max-width: 110px }
 .winterScene main > .panel, .winterScene .results, .winterScene .showcase,
 .winterScene .related, .winterScene .memberBody.panel {
-  border: 1px solid #e1e5d7;
+  background-color: #e5efe4;
+  border: 1px solid #9abdaa;
   box-shadow: 0 4px 14px #20391a08;
 }
 .winterScene .sectionTitle, .winterScene .related h2 { color: var(--forest) }
@@ -71,6 +72,9 @@ body:has(.snowfall) .campaign .snow { display: none }
 .winterScene .memberBody.panel:has(.baubles) { background-image: none }
 .winterScene .showcase { background-position: top left }
 .winterScene .shopHero, .winterScene main > section.panel { position: relative }
+.winterScene .flash { background: linear-gradient(120deg,#104936,#267055) }
+.winterScene .rail { padding-top: 8px; margin-top: -8px }
+.winterScene .card::before,
 .winterScene :is(.carousel,.flash,.shopHero,main > section.panel)::before,
 .winterScene :is(.carousel,.flash,.shopHero,main > section.panel)::after {
   content: '';
@@ -93,7 +97,17 @@ body:has(.snowfall) .campaign .snow { display: none }
   scale: -1 1;
   width: 28%;
 }
+.winterScene .card::before {
+  left: -1px;
+  top: -6px;
+  width: 88%;
+  height: 19px;
+  filter: drop-shadow(0 2px 1px #23544866);
+}
+.winterScene .card:nth-child(3n)::before { width: 76% }
+.winterScene .card:nth-child(3n+2)::before { width: 96% }
 .winterScene .carousel::before, .winterScene .carousel::after { top: -8px }
+:is(.snowOff, .melting) .card::before,
 :is(.snowOff, .melting) :is(.carousel,.flash,.shopHero,main > section.panel)::before,
 :is(.snowOff, .melting) :is(.carousel,.flash,.shopHero,main > section.panel)::after {
   transform: scaleY(.04);
@@ -101,6 +115,7 @@ body:has(.snowfall) .campaign .snow { display: none }
   transition: transform .32s ease-in, opacity .36s;
 }
 @starting-style {
+  .winterScene .card::before,
   .winterScene :is(.carousel,.flash,.shopHero,main > section.panel)::before,
   .winterScene :is(.carousel,.flash,.shopHero,main > section.panel)::after {
     opacity: .25;
@@ -115,6 +130,7 @@ body:has(.snowfall) .campaign .snow { display: none }
   .winterScene::before, .winterScene::after { width: 21%; opacity: .56 }
 }
 @media (max-width: 700px) {
+  .winterScene .card::before { height: 15px; top: -5px }
   .snowSwitch { width: 33px; height: 33px; top: 2px; right: 4px }
   .snowSwitch svg { width: 16px }
   header .campaign { padding-inline: 38px; font-size: clamp(11px, 3.7vw, 16px) }

@@ -43,6 +43,8 @@ export function Snowfall({ quiet }) {
       last = time
       ctx.clearRect(0, 0, width, height)
       ctx.fillStyle = '#fff'
+      ctx.strokeStyle = 'rgba(37,94,79,.36)'
+      ctx.lineWidth = .8
       wind *= 0.92
       for (const f of particles) {
         f.y += (16 + f.radius * 13 + Math.abs(wind) * .35) * dt
@@ -54,16 +56,23 @@ export function Snowfall({ quiet }) {
         ctx.beginPath()
         ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2)
         ctx.fill()
+        ctx.stroke()
       }
+    }
+    function melt() {
+      scene.classList.add('melting')
+      clearTimeout(wake)
+      wake = setTimeout(() => scene.classList.remove('melting'), 650)
+    }
+    function slide(e) {
+      if (e.target.matches('.rail, .related .grid')) melt()
     }
     function scroll() {
       const delta = window.scrollY - previous
       previous = window.scrollY
       if (!delta) return
       wind = Math.max(-70, Math.min(70, wind + delta * .5))
-      scene.classList.add('melting')
-      clearTimeout(wake)
-      wake = setTimeout(() => scene.classList.remove('melting'), 650)
+      melt()
     }
     function visibility() {
       cancelAnimationFrame(frame)
@@ -78,6 +87,7 @@ export function Snowfall({ quiet }) {
     visibility()
     window.addEventListener('resize', resize)
     window.addEventListener('scroll', scroll, { passive: true })
+    scene.addEventListener('scroll', slide, { capture: true, passive: true })
     document.addEventListener('visibilitychange', visibility)
     return () => {
       cancelAnimationFrame(frame)
@@ -86,6 +96,7 @@ export function Snowfall({ quiet }) {
       scene.classList.remove('melting')
       window.removeEventListener('resize', resize)
       window.removeEventListener('scroll', scroll)
+      scene.removeEventListener('scroll', slide, true)
       document.removeEventListener('visibilitychange', visibility)
     }
   }, [enabled, quiet])

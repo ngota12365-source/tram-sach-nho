@@ -678,29 +678,42 @@ dialog .reader article {
   padding: 14px;
 }
 .card {
-  background: white;
-  border: 1px solid #d4e2d5;
-  border-radius: 8px;
+  --inset: 12px;
+  background: linear-gradient(#fffbec, #fff1d4);
+  border: 1px solid #729b85;
+  border-radius: 13px;
   display: flex;
   align-items: flex-start;
   flex-direction: column;
   gap: 6px;
   text-align: left;
   font-weight: 400;
-  padding: 12px;
+  padding: var(--inset);
   scroll-snap-align: start;
   min-width: 0;
 }
 .card:hover {
-  border-color: #8bb396;
-  box-shadow: 0 2px 14px #17193521;
+  border-color: var(--forest);
+  box-shadow: 0 3px 12px #163d2826;
 }
+.bookArt {
+  display: grid;
+  align-self: stretch;
+  margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) 3px;
+  padding: max(15px, var(--inset)) var(--inset) 10px;
+  border-radius: 12px 12px 0 0;
+  background: radial-gradient(ellipse at 50% 78%, #e2efe0, #c2ddcf 65%, #afcfc2);
+  border-bottom: 1px solid #a4beaa;
+}
+.bookLink .title { font-weight: 600; color: var(--forest) }
 .card img {
+  display: block;
+  min-width: 0;
   width: 100%;
   height: 184px;
   object-fit: scale-down;
   transition: transform 0.22s;
-  margin-bottom: 4px;
+  margin: 0;
 }
 .card:hover img,
 .groups button:hover img {
@@ -1003,7 +1016,7 @@ select {
   gap: 8px;
 }
 .related .card {
-  padding: 5px;
+  --inset: 5px;
   font-size: 12px;
 }
 .related img {
@@ -1269,7 +1282,7 @@ select {
     grid-auto-columns: 44%;
   }
   .card {
-    padding: 9px;
+    --inset: 9px;
     gap: 5px;
     font-size: 13px;
   }
@@ -1378,7 +1391,7 @@ select {
     grid-auto-columns: 49%;
   }
   .card {
-    padding: 7px;
+    --inset: 7px;
   }
   .tabs {
     padding: 8px;

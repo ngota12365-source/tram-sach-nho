@@ -347,7 +347,7 @@ export function Card({ b, open, digital = false, flash = false }) {
   return (
     <article className="card">
       <button className="bookLink" onClick={() => open('book', b, digital)}>
-      <img src={b.cover} alt="" />
+      <span className="bookArt"><img src={b.cover} alt="" /></span>
       <span className="title">
         {!digital && b.sale && <FS />}
         {digital && <span className="tag">Ebook</span>}
