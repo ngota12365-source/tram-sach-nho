@@ -4,7 +4,7 @@ import { collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, qu
 import { useEffect, useRef, useState } from 'react'
 import { inventory } from './data'
 import { deliveryFee } from './shipping'
-import { pendingLabel, shippingLabel } from './access'
+import { pendingLabel, shippingLabel, initialStatus } from './access'
 import config from './firebase-config.json'
 
 const emulate = import.meta.env.DEV && import.meta.env.VITE_EMULATORS === '1'
@@ -50,7 +50,7 @@ async function sendOrder(profile, order, name) {
     ...(typeof order.giaLai === 'boolean' ? { giaLai: order.giaLai } : {}),
     id, createdAt, total, fee, discount, payment, coupon: coupon || null,
     cart: cart.map(r => ({ id: r.id, qty: r.qty, d: !!r.d, unitPrice: r.unitPrice })),
-    status: pendingLabel, name: (name || 'Khách').slice(0,100), owner, profile,
+    status: initialStatus(payment, cart), name: (name || 'Khách').slice(0,100), owner, profile,
   }
   const ref = doc(customer.orders, owner + '-' + id)
   await setDoc(ref, data)

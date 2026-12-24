@@ -1,6 +1,6 @@
 import { ShelfCover } from './ShelfCover'
 import { LocationFields, savedCity } from './LocationFields'
-import { pendingLabel, timing } from './access'
+import { cashPayment, timing, shippingLabel } from './access'
 import { PaymentQR } from './PaymentQR'
 import React, { useState } from 'react'
 import {
@@ -221,8 +221,7 @@ function Lines({ cart, setCart, orders, open, readonly = false }) {
     </div>
   )
 }
-function Delivery({ print, ebooks, fee, member, total, orderId, city, setCity, giaLai, voucher }) {
-  const [method, setMethod] = useState(ebooks ? 0 : 2)
+function Delivery({ print, ebooks, fee, member, total, orderId, city, setCity, giaLai, voucher, method, setMethod }) {
   const [address, selectAddress] = useState(0)
   const destination = print ? member.addresses[address] : null
   return (
@@ -328,7 +327,7 @@ function Delivery({ print, ebooks, fee, member, total, orderId, city, setCity, g
           [Wallet, 'Ví MoMo'],
           [CreditCard, 'Thẻ ATM / Internet Banking'],
           ...(!ebooks
-            ? [[Banknote, 'Thanh toán bằng tiền mặt khi nhận hàng']]
+            ? [[Banknote, cashPayment]]
             : []),
         ].map(([Icon, title], i) => (
           <label key={title} className="choice">
@@ -404,6 +403,8 @@ export function OrderPage({
   const print = items.some((i) => !i.d),
     ebooks = items.some((i) => i.d)
   const [city, setCity] = useState(() => savedCity(account.member.addresses[0]))
+  const [selectedMethod, setMethod] = useState(ebooks ? 0 : 2)
+  const method = ebooks && selectedMethod === 2 ? 0 : selectedMethod
   const giaLai = isGiaLai(city)
   const fee = deliveryFee(sum, print && !!city, giaLai)
   const code = direct ? buyCode : coupon
@@ -461,7 +462,6 @@ export function OrderPage({
         id: orderId,
         createdAt: Date.now(),
         ...(print ? { giaLai } : {}),
-        status: pendingLabel,
         cart: items.map((row) => ({ id: row.id, qty: row.qty, d: !!row.d, unitPrice: price(row) })),
         total,
         fee,
@@ -551,7 +551,7 @@ export function OrderPage({
       </div>
       <Delivery
         member={account.member}
-        {...{ print, ebooks, fee, total, orderId, city, setCity, giaLai, voucher }}
+        {...{ print, ebooks, fee, total, orderId, city, setCity, giaLai, voucher, method, setMethod }}
       />
       <section className="panel">
         <h2>Kiểm tra đơn hàng ({count(items)} sản phẩm)</h2>
@@ -561,7 +561,9 @@ export function OrderPage({
       <div className="confirm">
         <div className="wrap">
           <small>
-            {error || (account.sync === 'ready' ? 'Đơn hàng sẽ ở trạng thái chờ xử lý sau khi xác nhận.'
+            {error || (account.sync === 'ready' ? (method === 2
+              ? `Đơn hàng sẽ chuyển thẳng sang “${shippingLabel}” sau khi xác nhận.`
+              : 'Đơn hàng sẽ ở trạng thái chờ xử lý sau khi xác nhận.')
               : account.sync === 'error' ? 'Không thể kết nối Firebase. Vui lòng tải lại trang.'
               : 'Đang kết nối với cửa hàng…')}
           </small>

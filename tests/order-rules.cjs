@@ -15,6 +15,15 @@ const a=await buyer('a'),b=await buyer('b')
 const ref=doc(collection(a.db,'orders'))
 const item={id:Date.now(),name:'Test',profile:'demo',owner:a.owner,cart:[{id:1001,d:true,qty:1,unitPrice:33000}],total:33000,fee:0,discount:0,coupon:null,createdAt:Date.now(),payment:'Ví MoMo',status:'Đang chờ xử lý'}
 const denied=p=>assert.rejects(p,e=>e.code==='permission-denied')
+const cash={...item,payment:'Thanh toán bằng tiền mặt khi nhận hàng',status:'Đang chờ vận chuyển'}
+const paper={...item.cart[0],d:false}
+const create=order=>setDoc(doc(collection(a.db,'orders')),order)
+await create({...cash,cart:[paper]})
+await create({...cash,cart:Array(60).fill(paper)})
+await denied(create(cash))
+await denied(create({...cash,cart:[...Array(59).fill(paper),item.cart[0]]}))
+await denied(create({...cash,cart:[paper],payment:'Ví MoMo'}))
+await denied(create({...cash,cart:[paper],payment:'Thẻ ATM / Internet Banking'}))
 await denied(setDoc(ref,{...item,status:'Hoàn thành'}))
 await setDoc(ref,item)
 await denied(getDoc(doc(b.db,ref.path)))

@@ -6,6 +6,73 @@ service cloud.firestore {
     }
     match /orders/{key} {
       function owner() { return request.auth != null && resource.data.owner == request.auth.uid; }
+      // The checkout accepts at most 60 lines. Check every line before skipping review.
+      function cashShipment(d) {
+        let rows = d.cart;
+        let n = rows.size();
+        return d.payment == 'Thanh toán bằng tiền mặt khi nhận hàng'
+          && d.status == 'Đang chờ vận chuyển'
+          && (n <= 0 || rows[0].d == false)
+          && (n <= 1 || rows[1].d == false)
+          && (n <= 2 || rows[2].d == false)
+          && (n <= 3 || rows[3].d == false)
+          && (n <= 4 || rows[4].d == false)
+          && (n <= 5 || rows[5].d == false)
+          && (n <= 6 || rows[6].d == false)
+          && (n <= 7 || rows[7].d == false)
+          && (n <= 8 || rows[8].d == false)
+          && (n <= 9 || rows[9].d == false)
+          && (n <= 10 || rows[10].d == false)
+          && (n <= 11 || rows[11].d == false)
+          && (n <= 12 || rows[12].d == false)
+          && (n <= 13 || rows[13].d == false)
+          && (n <= 14 || rows[14].d == false)
+          && (n <= 15 || rows[15].d == false)
+          && (n <= 16 || rows[16].d == false)
+          && (n <= 17 || rows[17].d == false)
+          && (n <= 18 || rows[18].d == false)
+          && (n <= 19 || rows[19].d == false)
+          && (n <= 20 || rows[20].d == false)
+          && (n <= 21 || rows[21].d == false)
+          && (n <= 22 || rows[22].d == false)
+          && (n <= 23 || rows[23].d == false)
+          && (n <= 24 || rows[24].d == false)
+          && (n <= 25 || rows[25].d == false)
+          && (n <= 26 || rows[26].d == false)
+          && (n <= 27 || rows[27].d == false)
+          && (n <= 28 || rows[28].d == false)
+          && (n <= 29 || rows[29].d == false)
+          && (n <= 30 || rows[30].d == false)
+          && (n <= 31 || rows[31].d == false)
+          && (n <= 32 || rows[32].d == false)
+          && (n <= 33 || rows[33].d == false)
+          && (n <= 34 || rows[34].d == false)
+          && (n <= 35 || rows[35].d == false)
+          && (n <= 36 || rows[36].d == false)
+          && (n <= 37 || rows[37].d == false)
+          && (n <= 38 || rows[38].d == false)
+          && (n <= 39 || rows[39].d == false)
+          && (n <= 40 || rows[40].d == false)
+          && (n <= 41 || rows[41].d == false)
+          && (n <= 42 || rows[42].d == false)
+          && (n <= 43 || rows[43].d == false)
+          && (n <= 44 || rows[44].d == false)
+          && (n <= 45 || rows[45].d == false)
+          && (n <= 46 || rows[46].d == false)
+          && (n <= 47 || rows[47].d == false)
+          && (n <= 48 || rows[48].d == false)
+          && (n <= 49 || rows[49].d == false)
+          && (n <= 50 || rows[50].d == false)
+          && (n <= 51 || rows[51].d == false)
+          && (n <= 52 || rows[52].d == false)
+          && (n <= 53 || rows[53].d == false)
+          && (n <= 54 || rows[54].d == false)
+          && (n <= 55 || rows[55].d == false)
+          && (n <= 56 || rows[56].d == false)
+          && (n <= 57 || rows[57].d == false)
+          && (n <= 58 || rows[58].d == false)
+          && (n <= 59 || rows[59].d == false);
+      }
       function valid(d) {
         return d.keys().hasOnly(['owner','profile','name','id','createdAt','cart','payment','fee','total','discount','coupon','status','giaLai'])
           && d.get('giaLai', false) is bool
@@ -16,7 +83,7 @@ service cloud.firestore {
           && d.payment is string && d.payment.size() <= 80
           && d.fee is int && d.discount is int && d.total is int && d.total >= 0
           && (d.coupon == null || d.coupon is string)
-          && d.status == 'Đang chờ xử lý';
+          && (d.status == 'Đang chờ xử lý' || cashShipment(d));
       }
       allow create: if request.auth != null && valid(request.resource.data);
       allow read: if owner() || admin();
