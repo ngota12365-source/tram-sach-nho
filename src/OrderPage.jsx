@@ -221,7 +221,7 @@ function Lines({ cart, setCart, orders, open, readonly = false }) {
     </div>
   )
 }
-function Delivery({ print, ebooks, fee, member, total, orderId, city, setCity, giaLai }) {
+function Delivery({ print, ebooks, fee, member, total, orderId, city, setCity, giaLai, voucher }) {
   const [method, setMethod] = useState(ebooks ? 0 : 2)
   const [address, selectAddress] = useState(0)
   const destination = print ? member.addresses[address] : null
@@ -321,6 +321,7 @@ function Delivery({ print, ebooks, fee, member, total, orderId, city, setCity, g
           </p>
         </section>
       )}
+      {voucher}
       <section className="panel">
         <h2>Phương thức thanh toán</h2>
         {[
@@ -550,9 +551,8 @@ export function OrderPage({
       </div>
       <Delivery
         member={account.member}
-        {...{ print, ebooks, fee, total, orderId, city, setCity, giaLai }}
+        {...{ print, ebooks, fee, total, orderId, city, setCity, giaLai, voucher }}
       />
-      {voucher}
       <section className="panel">
         <h2>Kiểm tra đơn hàng ({count(items)} sản phẩm)</h2>
         <Lines cart={items} readonly {...{ orders, open }} />
