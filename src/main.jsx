@@ -148,7 +148,7 @@ function App() {
     q = params.get('q') || ''
   const common = { open, browse }
   const shopping = { cart, setCart, orders, saved, setSaved }
-  const { owned, pending } = accessFor(state.id, orders)
+  const { owned, pending } = accessFor(state.id, orders, state.member.resetSample)
   useEffect(() => {
     document.title =
       (page === 'admin' ? 'Duyệt đơn hàng' : pageTitle || current?.title || name || 'Sách giấy & Ebook') +

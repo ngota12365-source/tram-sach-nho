@@ -1,6 +1,7 @@
 import { pendingLabel, timing, status } from './access'
 import React, { useEffect, useRef } from 'react'
-import { X, Minus, Plus, Clock3 } from 'lucide-react'
+import { X, Minus, Plus } from 'lucide-react'
+import OrderProgress from './OrderProgress'
 import { QuickView } from './Shopping'
 import { giaLaiFee, standardFee, shippingThreshold } from './shipping'
 
@@ -104,7 +105,8 @@ export function ShopDialog(props) {
     quick: 'Xem nhanh',
     success: 'Đặt hàng thành công',
   }
-  const ebooks = orders[0]?.cart.some((i) => i.d)
+  const order = view === 'success' && orders.find(o => o.id === props.b?.id)
+  const ebooks = order && order.cart.some(i => i.d)
   return (
     <dialog
       className={view === 'quick' ? 'quickDialog' : view === 'teamPhoto' ? 'teamDialog' : undefined}
@@ -130,18 +132,17 @@ export function ShopDialog(props) {
         ) : view === 'sample' ? (
           <Sample {...props} />
         ) : view === 'success' ? (
-          <div className="empty">
-            <Clock3 size={48} color="#c07b17" />
-            <h2>{orders[0] && status(orders[0])}</h2>
-            <p>Mã đơn TS{orders[0]?.id}</p>
-            {ebooks && status(orders[0]) === pendingLabel && (
+          <div className="orderSuccess">
+            <strong>Mã đơn TS{props.b?.id}</strong>
+            {order && <OrderProgress order={order}/>}
+            {ebooks && status(order) === pendingLabel && (
               <p>
                 {timing}
                 <br />
                 Ebook vẫn khóa trong thời gian chờ xác nhận.
               </p>
             )}
-            {ebooks && !orders[0].cancelled && status(orders[0]) !== pendingLabel && <p>Ebook đã mở khóa trong thư viện.</p>}
+            {ebooks && !order.cancelled && status(order) !== pendingLabel && <p>Ebook đã mở khóa trong thư viện.</p>}
             <button className="primary" onClick={() => open('Đơn hàng')}>
               Xem đơn hàng
             </button>

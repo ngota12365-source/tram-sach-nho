@@ -1,4 +1,5 @@
 import { ShelfCover } from './ShelfCover'
+import OrderProgress from './OrderProgress'
 import { LocationFields } from './LocationFields'
 import { deliveryDate } from './shipping'
 import { Baubles } from './Noel'
@@ -368,6 +369,19 @@ const orderStates = {
 }
 
 function Orders({ account, open }) {
+  const [reset, setReset] = useState(null)
+  const [busy, setBusy] = useState(false)
+  async function resetHistory() {
+    setBusy(true)
+    setError('')
+    try {
+      await account.resetDemoOrders(reset)
+      setFilter('')
+      setReset(null)
+    } catch {
+      setError('Chưa thể đặt lại đơn hàng. Hãy kiểm tra kết nối và trạng thái đơn rồi thử lại.')
+    } finally { setBusy(false) }
+  }
   const {
     member: { orders, cart },
     update,
@@ -406,6 +420,15 @@ function Orders({ account, open }) {
   const list = orders.filter(o => !filter || status(o) === filter)
   return (
     <>
+      {account.id === 'demo' && <div className="demoReset">
+        {reset ? <div role="group" aria-label="Xác nhận đặt lại">
+          <strong>Đặt lại {reset.length} đơn của tài khoản mẫu?</strong>
+          <p>Hủy đơn đang chờ xử lý và xóa lịch sử hiển thị trên trình duyệt này. Thư viện sẽ trở về các ebook mẫu. Giỏ hàng, địa chỉ và điểm thưởng được giữ nguyên.</p>
+          <button className="orderAction" disabled={busy} onClick={()=>setReset(null)}>Quay lại</button>
+          <button className="orderAction danger" disabled={busy} onClick={resetHistory}>{busy?'Đang đặt lại…':'Xác nhận đặt lại'}</button>
+        </div> : <button className="orderAction" disabled={!orders.length || account.sync !== 'ready' || orders.some(o=>!o.key && status(o)===pendingLabel && !o.importFailed)}
+          onClick={()=>{setConfirm(null);setReset(orders)}}>Đặt lại đơn hàng mẫu</button>}
+      </div>}
       <div className="orderFilters" role="group" aria-label="Lọc theo trạng thái đơn hàng">
         {Object.entries(orderStates).map(([value, [label]]) => {
           const count = value ? orders.filter(o => status(o) === value).length : orders.length
@@ -444,6 +467,7 @@ function Orders({ account, open }) {
               <time>{date.toLocaleDateString('vi-VN', {day:'2-digit',month:'2-digit',year:'numeric'})} · {date.toLocaleTimeString('vi-VN', {hour:'2-digit',minute:'2-digit'})}</time>
               <span role="status" className={'orderBadge ' + tone}><Icon size={16}/>{state}</span>
             </div>
+            {hasPaper && !cancelled && <OrderProgress order={o}/>}
             {waiting && <p className="orderInfo" role="status">{o.key ? 'Đã gửi đơn cho quản trị viên duyệt.'
               : o.importFailed ? 'Chưa gửi được đơn cũ. Hãy tải lại trang để thử lại.' : 'Đang gửi đơn cho quản trị viên…'} {hasEbook && o.key && timing}</p>}
             {hasPaper && !cancelled && state !== 'Hoàn thành' && (
@@ -487,6 +511,8 @@ function Orders({ account, open }) {
               {(waiting || (state === 'Đang xử lý' && !hasEbook)) && (
                 <button className="orderAction danger" disabled={waiting && !o.key && !o.importFailed} onClick={() => setConfirm(o.id)}>Hủy đơn</button>
               )}
+              {account.id === 'demo' && state === shippingLabel && <button className="orderAction readNow"
+                onClick={()=>update(local=>({receivedOrders:[...(local.receivedOrders || []),o.id]}))}>Đã nhận hàng</button>}
               {state === 'Đang xử lý' && <button className="orderAction" onClick={() => modify(o, { status: 'Hoàn thành' })}>Đã nhận hàng</button>}
               {(cancelled || state === 'Hoàn thành') && print.length > 0 && (
                 <button className="orderAction" onClick={() => reorder(print)}><ShoppingCart size={18}/>{hasEbook ? 'Mua lại sách giấy' : 'Mua lại'}</button>

@@ -1,3 +1,37 @@
+.orderSuccess { text-align:center; padding:12px 0 18px; color:var(--forest) }
+.orderSuccess > strong { display:block; font-size:16px; overflow-wrap:anywhere }
+.orderSuccess .primary { margin-top:12px; min-height:44px }
+.orderSteps {
+  display:flex; margin:22px auto; padding:0; list-style:none;
+  max-width:570px; font-size:14px; line-height:1.45; font-weight:500;
+}
+.orderSteps li {
+  position:relative; flex:1 1 0; text-align:center; color:#626b63;
+  padding-inline:4px; text-wrap:balance;
+}
+.orderSteps li span {
+  display:grid; place-items:center; width:42px; height:42px; margin:0 auto 9px;
+  border-radius:50%; background:#edf0e9; border:1px solid #bac6bb;
+}
+.orderSteps li + li::before {
+  content:''; position:absolute; top:20px; right:calc(50% + 24px);
+  width:calc(100% - 48px); height:3px; background:#ced9ce; border-radius:4px;
+}
+.orderSteps li[aria-current] {color:#895000;font-weight:700}
+.orderSteps li[aria-current] span {background:#ffe4a0;border-color:#cf8e25;box-shadow:0 0 0 4px #f8b93d26}
+.orderSteps li.reached {color:var(--forest);font-weight:700}
+.orderSteps li.reached span {background:var(--brand); color:white; border-color:var(--brand)}
+.orderSteps li:is(.reached,[aria-current])::before {background:var(--brand)}
+.demoReset {display:flex; justify-content:flex-end; margin:6px 0 12px}
+.demoReset > div {padding:14px; width:100%; background:#fff8e8; border:1px solid #cda862; border-radius:12px}
+.demoReset > div button {display:inline-flex; margin:4px 8px 0 0; padding-inline:12px}
+.demoReset p {margin:8px 0}
+@media(max-width:600px) {
+  .orderSteps {font-size:12px;margin:18px auto}
+  .orderSteps li {padding-inline:2px}
+  .orderSuccess > strong {font-size:14px}
+  .demoReset > button {width:100%}
+}
 .memberBody.orderPage {
   container-type: inline-size;
   min-width: 0;

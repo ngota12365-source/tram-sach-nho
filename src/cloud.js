@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth, signInAnonymously, connectAuthEmulator, browserSessionPersistence, initializeAuth } from 'firebase/auth'
-import { collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, query, setDoc, updateDoc, where } from 'firebase/firestore'
+import { collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, query, setDoc, updateDoc, where, writeBatch } from 'firebase/firestore'
 import { useEffect, useRef, useState } from 'react'
 import { inventory } from './data'
 import { deliveryFee } from './shipping'
@@ -96,14 +96,37 @@ export function useOrders(profile, people, save) {
     }
   }, [sync, people, remote, save])
   const synced = remote.filter(o => o.profile === profile)
+  const hidden = new Set(profile === 'demo' ? people.demo.hiddenOrders : [])
+  const received = new Set(profile === 'demo' ? people.demo.receivedOrders : [])
   return {
     sync,
+    async resetDemoOrders(orders) {
+      if (profile !== 'demo' || sync !== 'ready') throw Error('Not ready')
+      const ids = new Set(orders.map(o => o.id))
+      const pending = synced.filter(o => ids.has(o.id) && o.status === pendingLabel)
+      if (pending.length) {
+        const batch = writeBatch(customer.orders.firestore)
+        for (const o of pending) batch.update(doc(customer.orders,o.key), {status:'Đã hủy'})
+        await batch.commit()
+      }
+      save(prev => {
+        const demo = prev.people.demo
+        return { ...prev, people: { ...prev.people, demo: {
+          ...demo,
+          orders: demo.orders.filter(o => !ids.has(o.id)),
+          hiddenOrders: [...new Set([...(demo.hiddenOrders || []), ...ids])],
+          receivedOrders: (demo.receivedOrders || []).filter(id => !ids.has(id)),
+          resetSample: true,
+        }}}
+      })
+    },
     orders: [
       ...synced.map(o => ({...o, cancelled: o.status === 'Đã hủy'})),
       ...local.filter(o => !synced.some(s => s.id === o.id)).map(o => ({
         ...o, importFailed: failedImports.includes(profile + ':' + o.id),
       })),
-    ],
+    ].filter(o => !hidden.has(o.id)).map(o => received.has(o.id) && o.status === shippingLabel
+      ? {...o, status:'Hoàn thành'} : o),
     async submitOrder(order, name) {
       const data = await sendOrder(profile, order, name)
       setRemote(rows => rows.some(r => r.key === data.key) ? rows : [data,...rows])

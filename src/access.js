@@ -18,7 +18,7 @@ const editionIds = new Set(editions.map((book) => book.id))
 const demoBooks = editions.filter((book) =>
   ['VH003', 'KT002', 'TL001'].includes(book.code),
 )
-export function accessFor(user, orders) {
+export function accessFor(user, orders, resetSample = false) {
   const owned = new Set()
   const pending = new Set()
   for (const order of orders) {
@@ -29,6 +29,7 @@ export function accessFor(user, orders) {
     }
   }
   if (user === 'demo') {
+    if (resetSample) owned.add(1019)
     for (const book of demoBooks) {
       if (!pending.has(book.id)) owned.add(book.id)
     }

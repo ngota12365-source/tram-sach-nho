@@ -480,7 +480,7 @@ export function OrderPage({
     } else if (ebooks) {
       setCart(cart.filter((row) => !row.d || row.id !== book.id))
     }
-    open('success')
+    open('success', { id: orderId })
   }
   const title = (
     <h1>
