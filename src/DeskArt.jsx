@@ -59,7 +59,9 @@ const art = [
     <rect x="16" y="6" width="65" height="79" rx="5" fill={green}/>
     <path d="M25 8V83M32 14H74V76H32Z" stroke="#ddb86f" strokeWidth="1.5" fill="none"/>
     <path d="M51 83V98L58 93 64 98V83" fill="#ba4630"/>
-    <path d="M44 60Q68 52 65 26 40 31 44 60L59 35 47 55Z"/>
+    <g transform="translate(3 -6)" fill="none" stroke="#ffda81" strokeWidth="2.3">
+      {repeat(6,60,<path d="M50 50V31M44 35L50 41 56 35"/>)}
+    </g>
   </g>,
   <g transform="rotate(33 50 50)">
     <rect x="42" y="5" width="16" height="68" rx="7" fill={green}/>
@@ -106,7 +108,11 @@ const art = [
     <ellipse cx="81" cy="47" rx="14" ry="13" fill="none" stroke="#f9d795" strokeWidth="7"/>
     <path d="M11 31Q16 79 45 76Q76 78 79 31Z" fill={paper}/>
     <ellipse cx="45" cy="31" rx="34" ry="13"/><ellipse cx="45" cy="32" rx="28" ry="9" fill="#9d411d"/>
-    <path d="M18 46Q45 60 73 46M38 57 45 63 52 57" fill="none" stroke={green} strokeWidth="4"/>
+    <path d="M18 46Q45 56 73 46" fill="none" stroke={green} strokeWidth="2"/>
+    <path d="M45 61Q42 53 30 54Q31 64 45 61Q58 64 60 54Q48 53 45 61" fill={green} stroke="none"/>
+    <g fill="#ca2625" stroke="#8e2612" strokeWidth="1">
+      <circle cx="42" cy="61" r="3"/><circle cx="48" cy="61" r="3"/><circle cx="45" cy="66" r="3"/>
+    </g>
   </g>,
   <g>
     <rect x="15" y="6" width="70" height="88" rx="3"/><rect x="22" y="13" width="56" height="74" fill={paper}/>

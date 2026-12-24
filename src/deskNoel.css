@@ -1,0 +1,112 @@
+.bookDesk {
+  --ribbon: url('./deskBow.svg') center/contain no-repeat;
+  --pine: url('./deskPine.svg') center/contain no-repeat;
+  --corner: clamp(70px,8vw,112px);
+  margin-block: 5px;
+  padding: 5px;
+  border-color: #113b2d;
+  border-radius: 21px;
+  box-shadow: inset 0 0 0 2px #e8bc61, inset 0 0 0 4px #33513a,0 4px 9px #19352030;
+}
+.deskTrim,.deskLights,.deskHat,.deskPick::after {
+  position:absolute;pointer-events:none;user-select:none;
+}
+.deskTrim {inset:0;z-index:3}
+.deskTrim i {position:absolute;width:var(--corner);aspect-ratio:140/89;background:var(--pine)}
+.deskTrim i:first-child {top:-7px;left:-7px}
+.deskTrim i:nth-child(2) {left:-7px;bottom:-7px;scale:1 -1}
+.deskTrim i:nth-child(3) {top:-7px;right:-6px;scale:-1 1}
+.deskTrim i:last-child {bottom:-7px;right:-6px;scale:-1}
+.bookDesk:has(.deskLayout) .deskTrim i:nth-child(n+3) {display:none}
+.deskTrim::before,.deskPick::after {
+  content:"";background:var(--ribbon);aspect-ratio:100/74;filter:drop-shadow(0 2px 2px #55160d55);
+}
+.deskTrim::before {
+  position:absolute;left:50%;top:-10px;translate:-50%;width:clamp(50px,5vw,73px);
+  transform-origin:50% 28%;animation:bowSway 6s ease-in-out infinite;
+}
+.deskNote > div:first-child {position:relative;color:#9e6419;margin-top:10px}
+.deskHat {top:-15px;left:51%;width:36px;rotate:3deg}
+.deskNote {padding-block:32px}
+.deskNote p {max-width:19em}
+.bookDesk h2 {text-wrap:balance}
+.deskNote .deskHint {border-color:#b37c2b}
+.deskWood {
+  padding:30px 39px 11px 14px;
+  background:
+    radial-gradient(ellipse 45% 90% at var(--lamp-x,22%) var(--lamp-y,24%),#ffbd503d,transparent),
+    linear-gradient(115deg,#40180469,#61270844 36%,#2a0e0775),
+    url('./deskWood.svg') center/640px 300px repeat;
+  box-shadow:inset 0 0 26px #240f06ac;
+}
+.deskLights {
+  inset:0 48px auto 10px;display:flex;height:24px;
+  filter:drop-shadow(0 0 3px #ffac12) drop-shadow(0 0 6px #ff9124);
+}
+.deskLights svg {width:25%;height:100%;overflow:visible}
+.deskLights circle {fill:#fff8c6;animation:deskTwinkle 3s ease-in-out infinite}
+.deskAudio {top:11px;right:11px}
+.deskResultHead {padding:35px 86px 19px 37px}
+.deskResultHead h2:focus {outline:none}
+.bookDesk:has(.deskBooks) .deskAudio {top:29px;right:28px}
+.bookDesk:has(.deskBooks) .deskTrim i {width:74px}
+.deskBooks {padding:5px 25px 28px}
+.deskPick {position:relative;transform-origin:50% 82%}
+.deskPick::after {top:0;left:1%;width:min(19%,45px);rotate:-24deg;z-index:2}
+.deskPick .bookArt {padding-top:19px}
+@keyframes deskTwinkle {0%,100%{opacity:.58}50%{opacity:1}}
+@keyframes bowSway {0%,60%,100%{rotate:0deg}70%{rotate:4deg}85%{rotate:-3deg}}
+@keyframes giftReveal {
+  from {opacity:0;transform:translateY(9px) scale(.94) rotate(-2deg)}
+  75% {opacity:1;transform:scale(1.01)}
+  to {transform:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .deskPick {animation-name:giftReveal}
+}
+@media(max-width:1100px) {
+  .deskNote h2 {font-size:26px}
+  .deskNote {padding-inline:6%}
+  .deskTrim::before {width:50px}
+}
+@media(max-width:920px) {
+  .deskNote {padding:16px 55px 10px}
+  .deskNote h2 {font-size:24px}
+  .deskNote p {max-width:none}
+  .deskWood {padding:24px 9px 7px}
+  .deskLights {inset-inline:12px;height:19px}
+  .bookDesk:has(.deskLayout) .deskTrim::before {top:auto;bottom:-8px;width:34px}
+  .deskTrim i:nth-child(2) {width:46px}
+  .deskBooks {padding:3px 11px 22px}
+  .deskResultHead {padding-left:24px}
+  .deskPick::after {width:25px}
+}
+@media(max-width:740px) {
+  .bookDesk {--corner:55px}
+  .deskResultHead {padding:27px 10px 13px}
+  .bookDesk:has(.deskBooks) .deskAudio {top:24px;right:12px}
+  .bookDesk:has(.deskBooks) .deskTrim i {width:45px}
+  .deskTrim::before {width:40px}
+  .deskLights svg {width:33.33%}
+  .deskLights svg:last-child {display:none}
+  .deskPick::after {width:22px;left:2px;top:1px}
+}
+@media(max-width:560px) {
+  .deskNote {padding:12px 3px 10px}
+  .deskNote h2 {padding-inline:28px 39px;font-size:clamp(18px,5vw,24px)}
+  .deskNote p {max-width:20em;padding-inline:6px}
+  .deskAudio {right:5px;top:5px}
+  .deskWood {padding:21px 5px 10px}
+  .deskLights {height:16px}
+  .deskLights svg {width:50%}
+  .deskLights svg:nth-child(3) {display:none}
+  .deskBooks {padding-inline:4px;gap:12px 6px}
+  .deskPick .bookArt {padding-top:16px}
+  .deskPick .title {height:auto;min-height:2.9em;-webkit-line-clamp:3}
+  .deskPick > span b {padding-inline:5px}
+  .deskResultHead h2 {font-size:20px}
+  .deskTrim i:nth-child(2) {width:35px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .deskTrim::before {animation:none}
+}

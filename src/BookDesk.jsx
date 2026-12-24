@@ -4,6 +4,18 @@ import { books } from './data'
 import DeskArt, { DeskPaint } from './DeskArt'
 import { items, recommend } from './deskRules'
 import './bookDesk.css'
+import './deskNoel.css'
+
+function FairyLights() {
+  return <div className="deskLights" aria-hidden="true">
+    {[0,1,2,3].map(n => <svg key={n} viewBox="0 0 200 26" preserveAspectRatio="none">
+      <path d="M0 1Q100 40 200 1" stroke="#edbe67" strokeWidth="1.2" fill="none"/>
+      {[8,17,21,17,8].map((y,i) =>
+        <circle key={i} cx={20+i*40} cy={y} r="3.6" style={{animationDelay: -(n*5+i)*.53+'s'}}/>
+      )}
+    </svg>)}
+  </div>
+}
 
 // Item, rotation, horizontal and vertical offsets, size.
 const layout = [
@@ -114,6 +126,7 @@ export default function BookDesk({ renderBook }) {
   const choices = picked.map(id=>items[id-1]).join(' + ')
   const Speaker = enabled ? Volume2 : VolumeX
   return <section className="bookDesk" ref={section} aria-label="Bàn sách duyên lành">
+    <div className="deskTrim" aria-hidden="true"><i/><i/><i/><i/></div>
     {available && <button className="deskAudio" title={enabled?'Tắt âm thanh':'Bật âm thanh'}
       aria-label="Âm thanh trò chơi" aria-pressed={enabled} onClick={toggle}><Speaker size={19}/></button>}
     {results ? <>
@@ -136,7 +149,14 @@ export default function BookDesk({ renderBook }) {
       </div>
     </> : <div className="deskLayout">
       <div className="deskNote">
-        <div aria-hidden="true"><BookOpen size={38} strokeWidth={1.4}/></div>
+        <div aria-hidden="true"><BookOpen size={42} strokeWidth={1.4}/>
+          <svg className="deskHat" viewBox="0 0 48 36">
+            <path d="M4 20Q13-8 32 7Q40 13 42 27L30 19 30 26Z" fill="#c32422" stroke="#82190f"/>
+            <path d="M30 24Q28 16 22 11Q33 15 37 23Z" fill="#84141c"/>
+            <path d="M5 16Q24 16 33 25Q36 33 29 33Q18 25 4 25Q-2 22 5 16" fill="ivory" stroke="#c1ac8d"/>
+            <circle cx="41" cy="28" r="6" fill="ivory" stroke="#c1ac8d"/>
+          </svg>
+        </div>
         <h2>Bàn sách duyên lành</h2>
         <p>Chạm hai món bạn thích để tìm bốn cuốn sách hợp gu.</p>
         <div className="deskHint" role="status">{choices || 'Chọn món đầu tiên'}</div>
@@ -144,6 +164,7 @@ export default function BookDesk({ renderBook }) {
       <div className="deskWood" ref={desk} onPointerDown={lamp}
         onPointerMove={e=>{if(e.pointerType==='mouse')lamp(e)}}>
         <DeskPaint/>
+        <FairyLights/>
         {thread && <svg className="deskThread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d={thread} pathLength="1" vectorEffect="non-scaling-stroke"/>
         </svg>}
