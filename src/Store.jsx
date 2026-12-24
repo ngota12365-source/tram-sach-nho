@@ -1,4 +1,5 @@
 import { ShelfCover } from './ShelfCover'
+import BookDesk from './BookDesk'
 import { SnowballGame } from './SnowballGame'
 import { Baubles, Lights, Pines } from './Noel'
 import { Eye } from 'lucide-react'
@@ -484,6 +485,7 @@ export function Home({ browse, open }) {
           ))}
         </nav>
       </section>
+      <BookDesk renderBook={book => <Card b={book} open={open} />} />
       <section className="panel">
         <h2 className="sectionTitle tinted">
           <TrendingUp />
